@@ -57,7 +57,7 @@ $p(1) = (12, -6)$.
 nothing                                                                        # hide
 ```
 
-## Passing a typed law
+## [Passing a typed law](@id flows-from-ocp-typed-law)
 
 `Flow(ocp, law)` wraps the function in a `DynClosedLoop` law: a feedback on the state and
 the costate. Writing it explicitly gives the same flow:

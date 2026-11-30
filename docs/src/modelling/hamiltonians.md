@@ -111,8 +111,8 @@ h(x, p)                     # p₁v + p₂²/2 = 6 + 8
 ```
 
 The law is a plain function with the natural arity of the problem (`u(x, p)`,
-`u(t, x, p)`, `u(x, p, v)` or `u(t, x, p, v)`), or a typed law, see
-[Passing a typed law](@ref flows-from-ocp). The keyword `p0` applies as for the
+`u(t, x, p)`, `u(x, p, v)` or `u(t, x, p, v)`), or a `DynClosedLoop` law, see
+[Passing a typed law](@ref flows-from-ocp-typed-law). The keyword `p0` applies as for the
 pseudo-Hamiltonian.
 
 A [control-free problem](@ref modelling-without-control) has a Hamiltonian and no
