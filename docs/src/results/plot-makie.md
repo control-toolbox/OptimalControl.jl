@@ -106,18 +106,21 @@ sol_c = solve(ocp_c; display=false)
 Makie.plot(sol_c, :state, :costate, :control, :path, :dual)
 ```
 
-Every keyword documented on [Plot](@ref results-plot) — `layout`, `control`, `time`, the
-`*_style`/`*_bounds_style` keywords, `size`, `plot!` for overlay — works here unchanged. Only
+Every keyword documented on [Plot with Plots](@ref results-plot) — `layout`, `control`, `time`, the
+`*_style`/`*_bounds_style` keywords, the [switching keywords](@ref results-plot-switching)
+(`jumps`, `switching_style`, `phase_labels`, `phase_labels_style`), `size`, `plot!` for
+overlay — works here unchanged. Only
 the call itself, and how you customise beyond it, differ.
 
 ## What differs
 
 | | Plots | Makie |
-| --- | --- | --- |
+| :--- | :--- | :--- |
 | the call | `plot(sol)` | `Makie.plot(sol)` — always qualified |
 | returns | `Plots.Plot` | `Makie.Figure` |
 | reaching one panel | `plt[i]` | `f.content[i]` (an `Axis`) |
 | annotating a panel | `Plots.plot!(plt[i], …)`, `hline!` | `lines!(ax, …)`, `hlines!`, `text!` |
+| backend attributes passed to `plot` | any Plots attribute | a fixed list (see [Attributes](@ref results-plot-makie-attributes)) |
 | `*_style` contents | any Plots attribute | Makie attributes only — an unknown one throws |
 | a solution into an axis you built | `plot!(plt[i], sol)` | not supported — `Makie.plot!` is figure-level (see below) |
 
@@ -128,7 +131,31 @@ raises instead of being silently dropped:
 Makie.plot(sol, :state; state_style=(markershape=:circle,))
 ```
 
-## Annotating the figure
+## [Attributes](@id results-plot-makie-attributes)
+
+`Makie.plot` does not forward every Makie attribute: it takes a fixed list, and drops any
+other keyword without a warning. `grid=false`, a Plots name, has no effect here; the Makie
+name is `xgridvisible=false` (and `ygridvisible`).
+
+| Kind | Applies to | Keywords | Full description |
+| :--- | :--- | :--- | :--- |
+| Figure | the whole figure | `size` | |
+| Axis | every panel (an `Axis`) | `legend`, `ylims`, `xgridvisible`, `ygridvisible`, `xticks`, `yticks`, `xticksvisible`, `yticksvisible`, `xticklabelsvisible`, `yticklabelsvisible`, `xscale`, `yscale`, `xreversed`, `yreversed`, `xautolimitmargin`, `yautolimitmargin`, `aspect` | [Axis attributes](https://docs.makie.org/stable/reference/blocks/axis) |
+| Series | every curve of the solution | `color`, `linewidth`, `linestyle`, `alpha`, `marker`, `markersize`, `label` | [lines attributes](https://docs.makie.org/stable/reference/plots/lines) |
+
+As with Plots, a series attribute reaches the curves of the solution, not the vertical lines
+at the initial and final times, nor the lines of the constraints.
+
+```@example main
+Makie.plot(sol; xgridvisible=false, ygridvisible=false, linestyle=:dash)
+```
+
+The `*_style` keywords are not limited to this list: they take any attribute of the Makie
+plotting function that draws the group (`lines!` for a curve). Anything else, such as the
+background or the fonts, is set on the returned figure, whose panels are `Axis` objects (see
+[Annotating the figure](@ref results-plot-makie-annotate)).
+
+## [Annotating the figure](@id results-plot-makie-annotate)
 
 `plot`/`plot!` build a whole figure in one call — a convenience on top of the backend, not the
 backend itself. To add something of your own, reach into the figure and use Makie directly. A
@@ -161,8 +188,8 @@ f
 
 The switching time is read off the control: the first grid point where u becomes positive.
 
-```@example main
-u_bb = control(sol_bb)
+```@repl main
+u_bb = control(sol_bb);
 t_switch = first(t for t in time_grid(sol_bb) if u_bb(t) > 0)
 ```
 
@@ -215,7 +242,7 @@ component's label — so you can check you grabbed the right one instead of coun
 [(title=string(ax.title[]), ylabel=string(ax.ylabel[])) for ax in f.content]
 ```
 
-Same ordering [Plot](@ref results-plot) documents for `plt[i]`.
+Same ordering [Plot with Plots](@ref results-plot) documents for `plt[i]`.
 
 ## Building a figure from scratch
 
@@ -271,7 +298,7 @@ CairoMakie.Makie.plot!(::CairoMakie.Makie.Figure, ::CTModels.Solution, ::Symbol.
 
 ## See also
 
-- [Plot](@ref results-plot) — the Plots backend and the full keyword reference; every keyword
+- [Plot with Plots](@ref results-plot) — the Plots backend and the full keyword reference; every keyword
   there applies here too.
 - [The logo](@ref examples-logo) — a whole figure built from the accessors, Makie throughout.
 - [Flows](@ref flows-overview) — building the `Flow` used in the last section.
