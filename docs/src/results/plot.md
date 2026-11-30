@@ -27,6 +27,7 @@ The table below lists the arguments of `plot`, and the section where each is exp
 | [The control](@ref results-plot-control) | `control` |
 | [Normalised time](@ref results-plot-time) | `time` |
 | [Constraints](@ref results-plot-constraints) | `state_bounds_style`, `control_bounds_style`, `path_style`, `path_bounds_style`, `dual_style` |
+| [Switching times and phases](@ref results-plot-switching) | `jumps`, `switching_style`, `phase_labels`, `phase_labels_style` |
 
 To overlay a second solution, see [Adding to an existing plot](@ref results-plot-add). To build
 your own figure from the trajectories, see [Custom plots](@ref results-plot-custom).
