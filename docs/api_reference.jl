@@ -23,346 +23,374 @@ const API_THEMES = [
     (
         id="modelling",
         title="Modelling",
-        symbols=[
-            Symbol("@def"),
-            Symbol("@init"),
-            :time!,
-            :state!,
-            :control!,
-            :variable!,
-            :dynamics!,
-            :objective!,
-            Symbol("CTModels.Building.constraint!"),
-            :time_dependence!,
-            :build,
-            :build_initial_guess,
+        groups=[
+            nothing => [
+                Symbol("@def"),
+                Symbol("@init"),
+                :time!,
+                :state!,
+                :control!,
+                :variable!,
+                :dynamics!,
+                :objective!,
+                Symbol("CTModels.Building.constraint!"),
+                :time_dependence!,
+                :build,
+                :build_initial_guess,
+            ],
         ],
     ),
     (
         id="problem",
         title="Problem",
-        symbols=[
-            # Dimensions and names
-            :state_dimension,
-            :state_name,
-            :state_components,
-            :control_dimension,
-            :control_name,
-            :control_components,
-            :variable_dimension,
-            :variable_name,
-            :variable_components,
-            :components,
-            :dimension,
-            :name,
-            # Generic component accessors
-            :index,
-            :expression,
-            :criterion,
-            # Times
-            :initial_time,
-            :final_time,
-            :times,
-            :time_name,
-            :initial_time_name,
-            :final_time_name,
-            :has_fixed_initial_time,
-            :has_free_initial_time,
-            :has_fixed_final_time,
-            :has_free_final_time,
-            :is_initial_time_fixed,
-            :is_initial_time_free,
-            :is_final_time_fixed,
-            :is_final_time_free,
-            # Dynamics and cost
-            :dynamics,
-            :mayer,
-            :lagrange,
-            :has_mayer_cost,
-            :has_lagrange_cost,
-            :is_mayer_cost_defined,
-            :is_lagrange_cost_defined,
-            # Constraints
-            Symbol("CTModels.Models.constraint"),
-            :constraints,
-            :path_constraints_nl,
-            :boundary_constraints_nl,
-            :state_constraints_box,
-            :control_constraints_box,
-            :variable_constraints_box,
-            :dim_path_constraints_nl,
-            :dim_boundary_constraints_nl,
-            :dim_state_constraints_box,
-            :dim_control_constraints_box,
-            :dim_variable_constraints_box,
-            # Definition
-            :definition,
-            :has_abstract_definition,
-            :is_abstractly_defined,
-            # Traits
-            :is_autonomous,
-            :is_nonautonomous,
-            :is_variable,
-            :is_nonvariable,
-            :has_variable,
-            :has_control,
-            :is_control_free,
+        groups=[
+            "Dimensions and names" => [
+                :state_dimension,
+                :state_name,
+                :state_components,
+                :control_dimension,
+                :control_name,
+                :control_components,
+                :variable_dimension,
+                :variable_name,
+                :variable_components,
+                :components,
+                :dimension,
+                :name,
+            ],
+            "Generic component accessors" => [
+                :index,
+                :expression,
+                :criterion,
+            ],
+            "Times" => [
+                :initial_time,
+                :final_time,
+                :times,
+                :time_name,
+                :initial_time_name,
+                :final_time_name,
+                :has_fixed_initial_time,
+                :has_free_initial_time,
+                :has_fixed_final_time,
+                :has_free_final_time,
+                :is_initial_time_fixed,
+                :is_initial_time_free,
+                :is_final_time_fixed,
+                :is_final_time_free,
+            ],
+            "Dynamics and cost" => [
+                :dynamics,
+                :mayer,
+                :lagrange,
+                :has_mayer_cost,
+                :has_lagrange_cost,
+                :is_mayer_cost_defined,
+                :is_lagrange_cost_defined,
+            ],
+            "Constraints" => [
+                Symbol("CTModels.Models.constraint"),
+                :constraints,
+                :path_constraints_nl,
+                :boundary_constraints_nl,
+                :state_constraints_box,
+                :control_constraints_box,
+                :variable_constraints_box,
+                :dim_path_constraints_nl,
+                :dim_boundary_constraints_nl,
+                :dim_state_constraints_box,
+                :dim_control_constraints_box,
+                :dim_variable_constraints_box,
+            ],
+            "Definition" => [
+                :definition,
+                :has_abstract_definition,
+                :is_abstractly_defined,
+            ],
+            "Traits" => [
+                :is_autonomous,
+                :is_nonautonomous,
+                :is_variable,
+                :is_nonvariable,
+                :has_variable,
+                :has_control,
+                :is_control_free,
+            ],
         ],
     ),
     (
         id="solving",
         title="Solving",
-        symbols=[
-            # `solve` and `methods` are bare-name qualified below (Pair form): both are
-            # generic functions the wider Julia/SciML ecosystem extends heavily, and a
-            # bare `:solve`/`:methods` pulls in every loaded package's docstring for the
-            # binding, not just ours (traced in the Phase D campaign report — e.g. Base's
-            # own `methods` docstring cross-references `which`/`@which`/`methodswith`,
-            # none of which resolve in this build).
-            :solve => "solve(::CTModels.AbstractModel, ::Symbol...)",
-            :solve =>
-                "solve(::CTModels.AbstractModel, ::CTModels.AbstractInitialGuess, " *
-                "::CTSolvers.DOCP.AbstractDiscretizer, " *
-                "::CTSolvers.Modelers.AbstractNLPModeler, " *
-                "::CTSolvers.Solvers.AbstractNLPSolver)",
-            :methods => "methods()",
-            :discretize,
-            :ocp_model,
-            :nlp_model,
-            :ocp_solution,
-            :get_build_examodel,
+        groups=[
+            nothing => [
+                # `solve` and `methods` are bare-name qualified below (Pair form): both are
+                # generic functions the wider Julia/SciML ecosystem extends heavily, and a
+                # bare `:solve`/`:methods` pulls in every loaded package's docstring for the
+                # binding, not just ours (traced in the Phase D campaign report — e.g. Base's
+                # own `methods` docstring cross-references `which`/`@which`/`methodswith`,
+                # none of which resolve in this build).
+                :solve => "solve(::CTModels.AbstractModel, ::Symbol...)",
+                :solve =>
+                    "solve(::CTModels.AbstractModel, ::CTModels.AbstractInitialGuess, " *
+                    "::CTSolvers.DOCP.AbstractDiscretizer, " *
+                    "::CTSolvers.Modelers.AbstractNLPModeler, " *
+                    "::CTSolvers.Solvers.AbstractNLPSolver)",
+                :methods => "methods()",
+                :discretize,
+                :ocp_model,
+                :nlp_model,
+                :ocp_solution,
+                :get_build_examodel,
+            ],
         ],
     ),
     (
         id="options",
         title="Options and strategies",
-        symbols=[
-            :route_to,
-            :bypass,
-            :force,
-            :options,
-            :option_names,
-            :option_type,
-            :option_default,
-            :option_defaults,
-            :option_description,
-            :option_value,
-            :option_source,
-            :has_option,
-            :is_user,
-            :is_default,
-            :is_computed,
-            :id,
-            :metadata,
-            :create_registry,
-            :strategy_ids,
-            :type_from_id,
-            Symbol("CTBase.Strategies.parameter"),
-            :default_parameter,
-            :available_parameters,
-            :CPU,
-            :GPU,
-            :describe,
+        groups=[
+            nothing => [
+                :route_to,
+                :bypass,
+                :force,
+                :options,
+                :option_names,
+                :option_type,
+                :option_default,
+                :option_defaults,
+                :option_description,
+                :option_value,
+                :option_source,
+                :has_option,
+                :is_user,
+                :is_default,
+                :is_computed,
+                :id,
+                :metadata,
+                :create_registry,
+                :strategy_ids,
+                :type_from_id,
+                Symbol("CTBase.Strategies.parameter"),
+                :default_parameter,
+                :available_parameters,
+                :CPU,
+                :GPU,
+                :describe,
+            ],
         ],
     ),
     (
         id="solution",
         title="Solution",
-        symbols=[
-            # Trajectories
-            :state,
-            :control,
-            :costate,
-            Symbol("CTModels.Solutions.variable"),
-            :time_grid,
-            # Objective
-            Symbol("CTModels.Solutions.objective"),
-            # Status
-            :status,
-            :message,
-            :successful,
-            :iterations,
-            :constraints_violation,
-            :infos,
-            :model,
-            # Emptiness
-            :is_empty_time_grid,
-            # Duals
-            :dual,
-            :path_constraints_dual,
-            :boundary_constraints_dual,
-            :state_constraints_lb_dual,
-            :state_constraints_ub_dual,
-            :control_constraints_lb_dual,
-            :control_constraints_ub_dual,
-            :variable_constraints_lb_dual,
-            :variable_constraints_ub_dual,
-            :dim_dual_state_constraints_box,
-            :dim_dual_control_constraints_box,
-            :dim_dual_variable_constraints_box,
-            # Switching structure
-            :switching_times,
-            :phase_labels,
-            :has_switching,
-            :left_limit,
-            :right_limit,
+        groups=[
+            "Trajectories and objective" => [
+                :state,
+                :control,
+                :costate,
+                Symbol("CTModels.Solutions.variable"),
+                :time_grid,
+                :is_empty_time_grid,
+                Symbol("CTModels.Solutions.objective"),
+            ],
+            "Status" => [
+                :status,
+                :message,
+                :successful,
+                :iterations,
+                :constraints_violation,
+                :infos,
+                :model,
+            ],
+            "Duals" => [
+                :dual,
+                :path_constraints_dual,
+                :boundary_constraints_dual,
+                :state_constraints_lb_dual,
+                :state_constraints_ub_dual,
+                :control_constraints_lb_dual,
+                :control_constraints_ub_dual,
+                :variable_constraints_lb_dual,
+                :variable_constraints_ub_dual,
+                :dim_dual_state_constraints_box,
+                :dim_dual_control_constraints_box,
+                :dim_dual_variable_constraints_box,
+            ],
+            "Switching structure" => [
+                :switching_times,
+                :phase_labels,
+                :has_switching,
+                :left_limit,
+                :right_limit,
+            ],
         ],
     ),
     (
         id="flows",
         title="Flows",
-        symbols=[
-            :Flow,
-            :control_law,
-            :pseudo_hamiltonian,
-            :hamiltonian,
-            :hamiltonian_vector_field,
-            :vector_field,
-            :hamiltonian_gradient,
-            :variable_gradient,
-            :pseudo_hamiltonian_gradient,
-            :pseudo_variable_gradient,
-            :MultiPhaseFlow,
-            :MultiPhaseStateFlow,
-            :MultiPhaseHamiltonianFlow,
-            :AnyMultiPhaseFlow,
-            :n_phases,
-            :phase_flows,
-            :jumps,
-            :system,
-            :integrator,
-            :SciML,
-            :AbstractIntegrator,
-            :AbstractIntegrationResult,
-            :final_state,
-            :evaluate_at,
+        groups=[
+            nothing => [
+                :Flow,
+                :control_law,
+                :pseudo_hamiltonian,
+                :hamiltonian,
+                :hamiltonian_vector_field,
+                :vector_field,
+                :hamiltonian_gradient,
+                :variable_gradient,
+                :pseudo_hamiltonian_gradient,
+                :pseudo_variable_gradient,
+                :MultiPhaseFlow,
+                :MultiPhaseStateFlow,
+                :MultiPhaseHamiltonianFlow,
+                :AnyMultiPhaseFlow,
+                :n_phases,
+                :phase_flows,
+                :jumps,
+                :system,
+                :integrator,
+                :SciML,
+                :AbstractIntegrator,
+                :AbstractIntegrationResult,
+                :final_state,
+                :evaluate_at,
+            ],
         ],
     ),
     (
         id="geometry",
         title="Geometry",
-        symbols=[
-            :ad,
-            :Lift,
-            :Poisson,
-            Symbol("∂ₜ"),
-            :dg_ad_backend,
-            Symbol("dg_ad_backend!"),
-            Symbol("@Lie"),
+        groups=[
+            nothing => [
+                :ad,
+                :Lift,
+                :Poisson,
+                Symbol("∂ₜ"),
+                :dg_ad_backend,
+                Symbol("dg_ad_backend!"),
+                Symbol("@Lie"),
+            ],
         ],
     ),
     (
         id="types",
         title="Types",
-        symbols=[
-            # Vector fields
-            :AbstractVectorField,
-            :VectorField,
-            :AbstractControlledVectorField,
-            :ControlledVectorField,
-            :ComposedVectorField,
-            :controlled_vector_field,
-            # Hamiltonians
-            :AbstractHamiltonian,
-            :Hamiltonian,
-            :ComposedHamiltonian,
-            :AbstractHamiltonianVectorField,
-            :HamiltonianVectorField,
-            :AbstractPseudoHamiltonian,
-            :PseudoHamiltonian,
-            # Pseudo-Hamiltonian fields
-            :AbstractPseudoHamiltonianVectorField,
-            :PseudoHamiltonianVectorField,
-            # Control laws
-            :AbstractControlLaw,
-            :ControlLaw,
-            :OpenLoop,
-            :ClosedLoop,
-            :DynClosedLoop,
-            # Constraints and multipliers
-            :AbstractPathConstraint,
-            :PathConstraint,
-            :StateConstraint,
-            :ControlConstraint,
-            :MixedConstraint,
-            :AbstractMultiplier,
-            :Multiplier,
+        groups=[
+            "Vector fields" => [
+                :AbstractVectorField,
+                :VectorField,
+                :AbstractControlledVectorField,
+                :ControlledVectorField,
+                :ComposedVectorField,
+                :controlled_vector_field,
+            ],
+            "Hamiltonians" => [
+                :AbstractHamiltonian,
+                :Hamiltonian,
+                :ComposedHamiltonian,
+                :AbstractHamiltonianVectorField,
+                :HamiltonianVectorField,
+                :AbstractPseudoHamiltonian,
+                :PseudoHamiltonian,
+            ],
+            "Pseudo-Hamiltonian fields" => [
+                :AbstractPseudoHamiltonianVectorField,
+                :PseudoHamiltonianVectorField,
+            ],
+            "Control laws" => [
+                :AbstractControlLaw,
+                :ControlLaw,
+                :OpenLoop,
+                :ClosedLoop,
+                :DynClosedLoop,
+            ],
+            "Constraints and multipliers" => [
+                :AbstractPathConstraint,
+                :PathConstraint,
+                :StateConstraint,
+                :ControlConstraint,
+                :MixedConstraint,
+                :AbstractMultiplier,
+                :Multiplier,
+            ],
         ],
     ),
     (
         id="io",
         title="Plotting and I/O",
-        symbols=[:plot, Symbol("plot!"), :export_ocp_solution, :import_ocp_solution],
+        groups=[nothing => [:plot, Symbol("plot!"), :export_ocp_solution, :import_ocp_solution]],
     ),
     (
         id="qualified",
         title="Qualified access",
-        symbols=[
-            Symbol("CTModels.Building.PreModel"),
-            Symbol("CTModels.Models.AbstractModel"),
-            Symbol("CTModels.Models.Model"),
-            Symbol("CTModels.Solutions.Solution"),
-            Symbol("CTModels.Solutions.AbstractSolution"),
-            Symbol("CTModels.Init.AbstractInitialGuess"),
-            Symbol("CTModels.Init.InitialGuess"),
-            Symbol("CTSolvers.Modelers.ADNLP"),
-            Symbol("CTSolvers.Modelers.Exa"),
-            Symbol("CTSolvers.Solvers.Ipopt"),
-            Symbol("CTSolvers.Solvers.MadNLP"),
-            Symbol("CTSolvers.Solvers.MadNCL"),
-            Symbol("CTSolvers.Solvers.Knitro"),
-            Symbol("CTSolvers.Solvers.Uno"),
-            Symbol("CTSolvers.DOCP.AbstractDiscretizer"),
-            Symbol("CTSolvers.DOCP.DiscretizedModel"),
-            Symbol("CTSolvers.Optimization.build_model"),
-            Symbol("CTSolvers.Optimization.BuiltModel"),
-            Symbol("CTSolvers.Modelers.AbstractNLPModeler"),
-            Symbol("CTSolvers.Solvers.AbstractNLPSolver"),
-            :LiftedHamiltonianFunction,
-            Symbol("CTFlows.Configs.UniformGrid"),
-            Symbol("CTFlows.Configs.AdaptiveGrid"),
-            Symbol("CTBase.Exceptions.CTException"),
-            Symbol("CTBase.Exceptions.IncorrectArgument"),
-            Symbol("CTBase.Exceptions.PreconditionError"),
-            Symbol("CTBase.Exceptions.NotImplemented"),
-            Symbol("CTBase.Exceptions.ParsingError"),
-            Symbol("CTBase.Exceptions.AmbiguousDescription"),
-            Symbol("CTBase.Exceptions.ExtensionError"),
-            Symbol("CTBase.Exceptions.SolverFailure"),
-            Symbol("CTBase.Core.NotProvided"),
-            Symbol("CTBase.Core.NotProvidedType"),
-            Symbol("CTBase.Core.ctNumber"),
-            Symbol("CTBase.Differentiation.DifferentiationInterface"),
-            Symbol("CTBase.Differentiation.AbstractADBackend"),
-            Symbol("CTBase.Strategies.AbstractStrategy"),
-            Symbol("CTBase.Strategies.StrategyRegistry"),
-            Symbol("CTBase.Strategies.StrategyMetadata"),
-            Symbol("CTBase.Strategies.StrategyOptions"),
-            Symbol("CTBase.Strategies.RoutedOption"),
-            Symbol("CTBase.Strategies.BypassValue"),
-            Symbol("CTBase.Strategies.AbstractStrategyParameter"),
-            Symbol("CTBase.Options.OptionDefinition"),
-            Symbol("CTBase.Options.OptionValue"),
+        groups=[
+            nothing => [
+                Symbol("CTModels.Building.PreModel"),
+                Symbol("CTModels.Models.AbstractModel"),
+                Symbol("CTModels.Models.Model"),
+                Symbol("CTModels.Solutions.Solution"),
+                Symbol("CTModels.Solutions.AbstractSolution"),
+                Symbol("CTModels.Init.AbstractInitialGuess"),
+                Symbol("CTModels.Init.InitialGuess"),
+                Symbol("CTSolvers.Modelers.ADNLP"),
+                Symbol("CTSolvers.Modelers.Exa"),
+                Symbol("CTSolvers.Solvers.Ipopt"),
+                Symbol("CTSolvers.Solvers.MadNLP"),
+                Symbol("CTSolvers.Solvers.MadNCL"),
+                Symbol("CTSolvers.Solvers.Knitro"),
+                Symbol("CTSolvers.Solvers.Uno"),
+                Symbol("CTSolvers.DOCP.AbstractDiscretizer"),
+                Symbol("CTSolvers.DOCP.DiscretizedModel"),
+                Symbol("CTSolvers.Optimization.build_model"),
+                Symbol("CTSolvers.Optimization.BuiltModel"),
+                Symbol("CTSolvers.Modelers.AbstractNLPModeler"),
+                Symbol("CTSolvers.Solvers.AbstractNLPSolver"),
+                :LiftedHamiltonianFunction,
+                Symbol("CTFlows.Configs.UniformGrid"),
+                Symbol("CTFlows.Configs.AdaptiveGrid"),
+                Symbol("CTBase.Exceptions.CTException"),
+                Symbol("CTBase.Exceptions.IncorrectArgument"),
+                Symbol("CTBase.Exceptions.PreconditionError"),
+                Symbol("CTBase.Exceptions.NotImplemented"),
+                Symbol("CTBase.Exceptions.ParsingError"),
+                Symbol("CTBase.Exceptions.AmbiguousDescription"),
+                Symbol("CTBase.Exceptions.ExtensionError"),
+                Symbol("CTBase.Exceptions.SolverFailure"),
+                Symbol("CTBase.Core.NotProvided"),
+                Symbol("CTBase.Core.NotProvidedType"),
+                Symbol("CTBase.Core.ctNumber"),
+                Symbol("CTBase.Differentiation.DifferentiationInterface"),
+                Symbol("CTBase.Differentiation.AbstractADBackend"),
+                Symbol("CTBase.Strategies.AbstractStrategy"),
+                Symbol("CTBase.Strategies.StrategyRegistry"),
+                Symbol("CTBase.Strategies.StrategyMetadata"),
+                Symbol("CTBase.Strategies.StrategyOptions"),
+                Symbol("CTBase.Strategies.RoutedOption"),
+                Symbol("CTBase.Strategies.BypassValue"),
+                Symbol("CTBase.Strategies.AbstractStrategyParameter"),
+                Symbol("CTBase.Options.OptionDefinition"),
+                Symbol("CTBase.Options.OptionValue"),
+            ],
         ],
     ),
     (
         id="deprecated",
         title="Deprecated",
-        symbols=[
-            :Lie,
-            Symbol("⋅"),
-            :HamiltonianLift,
-            :get_hamiltonian_gradient,
-            :get_variable_gradient,
-            :get_pseudo_hamiltonian_gradient,
-            :get_pseudo_variable_gradient,
-            :get_flow,
-            :get_flows,
-            :get_switching_time,
-            :get_switching_times,
-            :get_jump,
-            :get_jumps,
-            :get_labels,
+        groups=[
+            nothing => [
+                :Lie,
+                Symbol("⋅"),
+                :HamiltonianLift,
+                :get_hamiltonian_gradient,
+                :get_variable_gradient,
+                :get_pseudo_hamiltonian_gradient,
+                :get_pseudo_variable_gradient,
+                :get_flow,
+                :get_flows,
+                :get_switching_time,
+                :get_switching_times,
+                :get_jump,
+                :get_jumps,
+                :get_labels,
+            ],
         ],
     ),
 ]
@@ -383,10 +411,27 @@ _bare_name(p::Pair) = _bare_name(first(p))
 _doc_entry(s::Symbol) = s
 _doc_entry(p::Pair) = last(p)
 
+# A theme is a list of groups, `title => entries`. A titled group becomes a `##` section
+# of the page, each entry under it a `###` heading, so the outline of the page lists the
+# groups and their functions; a theme with a single `nothing => entries` group has no
+# sections, and its entries are `##` headings. Every check below reads the flat list.
+_symbols(theme) = reduce(vcat, [collect(last(g)) for g in theme.groups])
+
+# The same entry twice, in one theme or in two, would document it twice: the coverage
+# check above compares sets and cannot see it, so it is checked here. Two `Pair` entries
+# with the same key but different signatures (the two methods of `solve`) are distinct.
+let
+    entries = [string(_doc_entry(s)) for t in API_THEMES for s in _symbols(t)]
+    dups = sort!(unique(e for e in entries if count(==(e), entries) > 1))
+    if !isempty(dups)
+        error("API reference lists these entries more than once: $dups")
+    end
+end
+
 const _COVERED_BARE_NAMES = let
     covered = Set{Symbol}()
     for theme in API_THEMES
-        for s in theme.symbols
+        for s in _symbols(theme)
             push!(covered, _bare_name(s))
         end
     end
@@ -401,7 +446,7 @@ let
     # (they are only reachable as `OptimalControl.X`), so they are excluded
     # from the stale check.
     qualified_bare = Set(
-        _bare_name(s) for s in first(t.symbols for t in API_THEMES if t.id == "qualified")
+        _bare_name(s) for s in first(_symbols(t) for t in API_THEMES if t.id == "qualified")
     )
     stale_syms = setdiff(covered, union(exported, qualified_bare))
 
@@ -480,7 +525,7 @@ end
 
 let
     qualified_theme = Set(
-        _bare_name(s) for s in first(t.symbols for t in API_THEMES if t.id == "qualified")
+        _bare_name(s) for s in first(_symbols(t) for t in API_THEMES if t.id == "qualified")
     )
     qualified = Set(_qualified_names())
     unclassified = setdiff(qualified, qualified_theme, QUALIFIED_WITHOUT_DOCS)
@@ -504,7 +549,7 @@ _level_link(p::Pair, theme) = "[`$(_bare_name(p))`](@ref api-$(theme.id))"
 function _level_list(io, theme; qualify=false)
     seen = Set{Symbol}()
     links = String[]
-    for s in theme.symbols
+    for s in _symbols(theme)
         bare = _bare_name(s)
         bare in seen && continue
         push!(seen, bare)
@@ -550,11 +595,11 @@ its documentation.
   `import OptimalControl` alone, so a user never needs `CTModels` or `CTBase` in scope.""",
         )
         println(io)
-        n1 = sum(length(Set(_bare_name(s) for s in t.symbols)) for t in level1)
+        n1 = sum(length(Set(_bare_name(s) for s in _symbols(t))) for t in level1)
         println(io, "## Level 1: exported ($n1 names)")
         println(io)
         for t in level1
-            n = length(Set(_bare_name(s) for s in t.symbols))
+            n = length(Set(_bare_name(s) for s in _symbols(t)))
             println(io, "::: details $(t.title) ($n)")
             println(io)
             println(io, "Documented on the page [$(t.title)](@ref api-$(t.id)).")
@@ -564,7 +609,7 @@ its documentation.
             println(io, ":::")
             println(io)
         end
-        n2 = length(Set(_bare_name(s) for s in qualified.symbols))
+        n2 = length(Set(_bare_name(s) for s in _symbols(qualified)))
         println(io, "## Level 2: qualified ($n2 names)")
         println(io)
         println(io, "Documented on the page [Qualified access](@ref api-qualified).")
@@ -641,13 +686,69 @@ function _generate_theme_page(docs_src, theme)
             )
             println(io)
         end
-        println(io, "```@docs; canonical=true")
-        for s in theme.symbols
-            println(io, _doc_entry(s))
+        seen = Set{String}()
+        for (title, entries) in theme.groups
+            level = title === nothing ? "##" : "###"
+            if title !== nothing
+                gid = _group_id(theme, title)
+                gid in seen && error("API reference: two headings of $(theme.id) get the id $gid")
+                push!(seen, gid)
+                println(io, "## [", title, "](@id ", gid, ")")
+                println(io)
+            end
+            _write_entries(io, theme, collect(entries), level, seen)
         end
-        return println(io, "```")
     end
     return theme.title => "api/$(theme.id).md"
+end
+
+# The heading of an entry is the name a user writes: the bare name, prefixed with
+# `OptimalControl.` on the page of the qualified names.
+function _entry_heading(theme, s)
+    name = string(_bare_name(s))
+    return theme.id == "qualified" ? "OptimalControl.$name" : name
+end
+
+# The anchor of an entry's heading, explicit and prefixed with the theme: a bare heading
+# `` `GPU` `` would take the slug `GPU`, which clashes with `@ref GPU`, the link to the
+# docstring. A character other than a letter, a digit or `_` becomes `-` and its code
+# point (`@def` → `-40def`, `∂ₜ` → `-2202-209c`): a bare `-` would be stripped at the end
+# of a slug, and the id of `⋅` would fall back on `api-deprecated`, the page's own anchor.
+_entry_id(theme, name) =
+    "api-$(theme.id)-" *
+    replace(string(name), r"[^A-Za-z0-9_]" => c -> "-" * string(Int(c[1]); base=16))
+
+# The anchor of a group's heading: its title in lower case, words joined by `-`
+# (`Dimensions and names` → `api-problem-group-dimensions-and-names`). `group-` keeps it
+# apart from the id of a function of the same name (the group `Times`, the function `times`).
+_group_id(theme, title) =
+    "api-$(theme.id)-group-" * strip(lowercase(replace(title, r"[^A-Za-z0-9]+" => "-")), '-')
+
+# One heading and one `@docs` block per name. Consecutive entries with the same name (the
+# two methods of `solve`) share them, so that no two headings of a page are the same.
+function _write_entries(io, theme, entries, level, seen)
+    i = 1
+    while i <= length(entries)
+        name = _bare_name(entries[i])
+        j = i
+        while j < length(entries) && _bare_name(entries[j + 1]) == name
+            j += 1
+        end
+        println(io, level, " [`", _entry_heading(theme, entries[i]), "`](@id ", _entry_id(theme, name), ")")
+        # two names may map to the same id once sanitised: refuse rather than clash
+        id = _entry_id(theme, name)
+        id in seen && error("API reference: two headings of $(theme.id) get the id $id")
+        push!(seen, id)
+        println(io)
+        println(io, "```@docs; canonical=true")
+        for s in entries[i:j]
+            println(io, _doc_entry(s))
+        end
+        println(io, "```")
+        println(io)
+        i = j + 1
+    end
+    return nothing
 end
 
 function generate_api_reference(src_dir::String, ext_dir::String)
