@@ -164,6 +164,11 @@ xf9, pf9 = f9(t0, x0, [12, 6], tf)                                              
 nothing                                                                           # hide
 ```
 
+The vector field of the Hamiltonian is computed by automatic differentiation, with the
+backend of the family `:di`: ForwardDiff on the CPU by default. Its option `ad_backend`, a
+backend type of [ADTypes](https://github.com/SciML/ADTypes.jl), is passed when you build a
+flow, as the integrator options are:
+
 ::: details `describe(:di)`
 
 ```@repl main
@@ -171,6 +176,21 @@ describe(:di)
 ```
 
 :::
+
+Here ForwardDiff with a chunk size of one; the package DifferentiationInterface re-exports
+the ADTypes backend types (see [AD backend](@ref geometry-ad-backend)):
+
+```@repl main
+using DifferentiationInterface: AutoForwardDiff
+f_ad = Flow(ocp, (x, p) -> p[2]; ad_backend=AutoForwardDiff(chunksize=1));
+f_ad(t0, x0, [12, 6], tf)
+```
+
+```@example main
+xf_ad, pf_ad = f_ad(t0, x0, [12, 6], tf)                                                  # hide
+@assert isapprox(xf_ad, [0, 0]; atol=1e-8) && isapprox(pf_ad, [12, -6]; atol=1e-8)        # hide
+nothing                                                                                   # hide
+```
 
 ## CPU and GPU
 

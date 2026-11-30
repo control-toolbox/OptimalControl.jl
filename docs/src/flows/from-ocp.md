@@ -164,7 +164,7 @@ and so does passing `variable` to the flow of a problem without a variable:
 f(t0, x0, p0, tf; variable=1)
 ```
 
-### Two other formulations of a free final time
+## Two other formulations of a free final time
 
 The final time can also be taken out of the time interval, in two ways.
 
@@ -310,7 +310,14 @@ is built, the initial costate when it is called.
 
 ```@repl main
 f_abnormal = Flow(ocp, (x, p) -> p[2]; p0=0);
-hamiltonian(f_abnormal)([-1, 0], [12, 6])   # p₁v + p₂²: no cost term
+hamiltonian(f_abnormal)([-1, 0], [12, 6])   # p₁v + p₂² = 0 + 36: no cost term
+hamiltonian(f)([-1, 0], [12, 6])            # p₁v + p₂²/2 = 0 + 18 in the normal case
+```
+
+```@example main
+@assert hamiltonian(f_abnormal)([-1, 0], [12, 6]) ≈ 36   # hide
+@assert hamiltonian(f)([-1, 0], [12, 6]) ≈ 18            # hide
+nothing                                                  # hide
 ```
 
 ```@repl main
@@ -360,7 +367,8 @@ $t_0$, down to $t_f$. Here from the end of the extremal, $x(1) = (0, 0)$ and
 $p(1) = (12, -6)$, back to $x(0) = (-1, 0)$ and $p(0) = (12, 6)$:
 
 ```@example main
-@show f(tf, [0, 0], [12, -6], t0)
+xb, pb = f(tf, [0, 0], [12, -6], t0)
+@show xb pb
 nothing # hide
 ```
 
@@ -375,7 +383,6 @@ nothing # hide
 ```
 
 ```@example main
-xb, pb = f(tf, [0, 0], [12, -6], t0)                                                # hide
 @assert isapprox(xb, x0; atol=1e-8) && isapprox(pb, p0; atol=1e-8)                   # hide
 @assert time_grid(sol_back)[[1, end]] == [t0, tf]                                    # hide
 @assert isapprox(objective(sol_back), 6; atol=1e-8)                                  # hide
