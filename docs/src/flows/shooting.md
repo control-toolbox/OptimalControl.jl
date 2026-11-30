@@ -35,6 +35,12 @@ The structure of the extremal, the sequence of its arcs, is not an unknown: it i
 first, from the maximum principle or from a direct solution, and the shooting function is
 written for it.
 
+The simplest structure is a single arc between fixed times: the only unknown is the initial
+costate, and the shooting function is the flow from $(x_0, p_0)$ minus the target. The
+example [Energy minimisation](@ref examples-double-integrator-energy-indirect) solves it in a
+few lines. This page takes a structure with two arcs and a free final time, where a
+switching time and $t_f$ join the unknowns.
+
 ## The shooting function
 
 The problem of this page is the minimum-time transfer of the double integrator, whose extremal

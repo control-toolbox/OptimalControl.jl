@@ -106,7 +106,7 @@ $v(1) = b - a/2 = 0$ and $q(1) = -1 + b/2 - a/6 = 0$, give $a = 12$ and $b = 6$:
 p(0) = (12, 6), \qquad u(t) = 6 - 12t, \qquad J = \frac12 \int_0^1 (6 - 12t)^2 \, \mathrm{d}t = 6.
 ```
 
-## Indirect method
+## [Indirect method](@id examples-double-integrator-energy-indirect)
 
 The indirect method, by [shooting](@ref flows-shooting), computes the extremal from its
 initial costate. The flow of the Hamiltonian system, with the maximising control in feedback
