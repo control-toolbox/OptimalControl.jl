@@ -24,7 +24,7 @@ f(0, 0.0, 2)   # constant until t = 1, then one unit of slope 1
 
 More arcs are added the same way: `f1 * (t1, f2) * (t2, f3)`.
 
-## Jumps
+## [Jumps](@id flows-multi-phase-jumps)
 
 A jump at the switching time is given between the time and the second flow. On a flow of the
 state, `f1 * (t1, j, f2)` applies `x ← j(x)`, or `x ← x + j` when `j` is a vector:
@@ -183,58 +183,99 @@ The structure is saved and loaded with the solution (see [Save & load](@ref resu
 
 ### [The horizon of a call](@id flows-multi-phase-horizon)
 
-A concatenation can be called on any horizon $[t_0, t_f]$: it may start after a switching
-time, end before one, lie inside a single phase, or be **backward**, $t_0 > t_f$. Only the
-phases the horizon meets are integrated, each on its part of the horizon, the first phase
-holding before $t_1$ and the last one after the last switching time. The rules:
+`f_bb` switches at $t_1 = 1$, and this time is part of the flow: it does not move with the
+horizon $[t_0, t_f]$ of a call. The horizon only decides which phases are integrated: those
+it meets, each on its part of the horizon, `f_plus` before $t_1$ and `f_minus` after it. A
+concatenation can therefore be called on any horizon, not only on the one of the extremal.
 
-- a **jump** is applied only at a switching time **strictly inside** the horizon;
-- at a bound equal to a switching time $t_i$, the given and the returned values are **those on
-  the side of the horizon**: `f(tᵢ, x0, p0, tf)` starts the phase after $t_i$ from
-  $(x_0, p_0)$, with no jump, and `f(t0, x0, p0, tᵢ)` returns the end of the phase before
-  $t_i$;
-- on a **backward** horizon, the jumps crossed are **inverted**: a jump given as a vector is
-  subtracted; a jump given as a function has no known inverse, and crossing it backward raises
-  an `IncorrectArgument`;
-- so calling back from $t_f$ with the values reached at $t_f$ gives the initial values back.
+The calls below start from a point of the extremal and land on another one. Along it,
+$p(t) = (1, 1 - t)$, and:
 
-On the bang–bang extremal, $p(t) = (1, 1 - t)$, $(q, v)(0.5) = (-0.875, 0.5)$ and
-$(q, v)(1.5) = (-0.125, 0.5)$:
+| $t$ | $0$ | $0.5$ | $1$ | $1.5$ | $2$ |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| $(q, v)(t)$ | $(-1, 0)$ | $(-0.875, 0.5)$ | $(-0.5, 1)$ | $(-0.125, 0.5)$ | $(0, 0)$ |
+| $p(t)$ | $(1, 1)$ | $(1, 0.5)$ | $(1, 0)$ | $(1, -0.5)$ | $(1, -1)$ |
 
-```@example main
-@show f_bb(0, [-1, 0], [1, 1], 0.5; variable=tf)           # the first phase only
-@show f_bb(1.5, [-0.125, 0.5], [1, -0.5], tf; variable=tf)  # the second phase only
-@show f_bb(tf, [0, 0], [1, -1], 0; variable=tf)             # backward, back to the start
-nothing # hide
+**Inside one phase.** The horizon $[0, 0.5]$ ends before the switch: only `f_plus` is
+integrated.
+
+```@repl main
+x_a, p_a = f_bb(0, [-1, 0], [1, 1], 0.5; variable=tf);
+x_a   # (q, v)(0.5)
+p_a   # p(0.5)
 ```
 
-A trajectory is returned **in increasing time**, whatever the direction of integration: the
-solution of a backward call is the same as the one of the forward call over the same interval,
-with its switching times, the labels of its phases and its objective, the cost of the arc:
+**After the switch.** The horizon $[1.5, 2]$ starts after the switch: only `f_minus` is
+integrated, from the values at $t = 1.5$.
 
-```@example main
-sol_back = f_bb((tf, 0), [0, 0], [1, -1]; variable=tf)
-@show time_grid(sol_back)[[1, end]] switching_times(sol_back) phase_labels(sol_back)
-@show objective(sol_back)
-nothing # hide
+```@repl main
+x_b, p_b = f_bb(1.5, [-0.125, 0.5], [1, -0.5], tf; variable=tf);
+x_b   # (q, v)(2), the target
+p_b   # p(2)
+```
+
+**A bound at the switching time.** When the horizon starts or ends at $t_1$, the values
+given or returned are those on the side of the horizon. `f_bb(t1, x, p, tf)` starts
+`f_minus` from $(x, p)$, and `f_bb(0, x0, p0, t1)` returns the end of `f_plus`. A jump at
+$t_1$ would not be applied: a jump is applied only at a switching time **strictly inside**
+the horizon.
+
+```@repl main
+x_c, p_c = f_bb(t1, [-0.5, 1], [1, 0], tf; variable=tf);
+x_c   # (q, v)(2): f_minus alone reaches the target
+```
+
+**Backward.** With $t_0 > t_f$, the phases are integrated in reverse order: `f_minus` from
+$2$ down to $1$, then `f_plus` down to $0$. Called from the end of the extremal, the flow
+goes back to its start:
+
+```@repl main
+x_d, p_d = f_bb(tf, [0, 0], [1, -1], 0; variable=tf);
+x_d   # (q, v)(0)
+p_d   # p(0)
+```
+
+**Jumps on a backward horizon.** A jump crossed backward is inverted, so that calling back
+from the end still gives the start. A jump given as a vector is subtracted. On `h_jump`,
+which adds $(10, 0)$ to the costate at $t = 0.5$ (see [Jumps](@ref flows-multi-phase-jumps)):
+
+```@repl main
+x_j, p_j = h_jump(0, [-1, 0], [12, 6], 1);
+p_j            # p₁ = 12 + 10, after the jump
+x_back, p_back = h_jump(1, x_j, p_j, 0);
+p_back         # the jump is subtracted: back to (12, 6)
+```
+
+A jump given as a function has no known inverse: crossing it backward raises an
+`IncorrectArgument`. The costate jumps of a boundary arc are vectors, so the flows of
+[Constrained arcs](@ref flows-constrained-arcs) are integrated backward as well.
+
+**The trajectory of a backward call.** It is returned **in increasing time**, whatever the
+direction of integration. The solution is the same as the one of the forward call over the
+same interval: same time grid, switching times, labels of the phases, and objective, the cost
+of the arc.
+
+```@repl main
+sol_back = f_bb((tf, 0), [0, 0], [1, -1]; variable=tf);
+time_grid(sol_back)[[1, end]]
+switching_times(sol_back)
+phase_labels(sol_back)
+objective(sol_back)
 ```
 
 ```@example main
-x05, p05 = f_bb(0, [-1, 0], [1, 1], 0.5; variable=tf)                                # hide
-@assert isapprox(x05, [-0.875, 0.5]; atol=1e-8) && isapprox(p05, [1, 0.5]; atol=1e-8)  # hide
-x2, p2 = f_bb(1.5, [-0.125, 0.5], [1, -0.5], tf; variable=tf)                          # hide
-@assert isapprox(x2, [0, 0]; atol=1e-8) && isapprox(p2, [1, -1]; atol=1e-8)           # hide
-xb, pb = f_bb(tf, [0, 0], [1, -1], 0; variable=tf)                                     # hide
-@assert isapprox(xb, [-1, 0]; atol=1e-8) && isapprox(pb, [1, 1]; atol=1e-8)           # hide
+@assert isapprox(x_a, [-0.875, 0.5]; atol=1e-8) && isapprox(p_a, [1, 0.5]; atol=1e-8)   # hide
+@assert isapprox(x_b, [0, 0]; atol=1e-8) && isapprox(p_b, [1, -1]; atol=1e-8)           # hide
+@assert isapprox(x_c, [0, 0]; atol=1e-8) && isapprox(p_c, [1, -1]; atol=1e-8)           # hide
+@assert isapprox(x_d, [-1, 0]; atol=1e-8) && isapprox(p_d, [1, 1]; atol=1e-8)           # hide
+@assert isapprox(p_j, [22, -11]; atol=1e-8)                                             # hide
+@assert isapprox(x_back, [-1, 0]; atol=1e-8) && isapprox(p_back, [12, 6]; atol=1e-8)    # hide
 @assert time_grid(sol_back)[[1, end]] == [0, tf] && switching_times(sol_back) == [t1]   # hide
 @assert phase_labels(sol_back) == ["u = +1", "u = -1"]                                 # hide
 @assert isapprox(objective(sol_back), tf; atol=1e-8)                                   # hide
 @assert isapprox(state(sol_back)(0.5), [-0.875, 0.5]; atol=1e-8)                      # hide
 nothing                                                                                # hide
 ```
-
-The costate jumps of a boundary arc are vectors, so the flows of
-[Constrained arcs](@ref flows-constrained-arcs) are integrated backward as well.
 
 ## Example: off arc, then bang
 
