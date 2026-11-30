@@ -99,17 +99,31 @@ Main.CTBase.DevTools.repl_without_extensions(
 
 With every group shown, the figure is a grid: the state components on the left, the costate
 components on the right, and the control at the bottom. The dashed vertical lines mark the
-initial and final times. Plots.jl attributes apply to the whole figure:
+initial and final times.
+
+`plot` also takes the attributes of Plots.jl, as keyword arguments. Plots sorts its
+attributes into four kinds, and each kind applies at its own level of the figure:
+
+| Kind | Applies to | Examples | Full list |
+| :--- | :--- | :--- | :--- |
+| Plot | the whole figure | `size`, `dpi`, `background_color` | [plot attributes](https://docs.juliaplots.org/stable/generated/attributes_plot/) |
+| Subplot | every subplot | `legend`, `framestyle`, `titlefontsize` | [subplot attributes](https://docs.juliaplots.org/stable/generated/attributes_subplot/) |
+| Axis | the axes of every subplot | `grid`, `xticks`, `xlims` | [axis attributes](https://docs.juliaplots.org/stable/generated/attributes_axis/) |
+| Series | every curve of the solution | `color`, `linestyle`, `markershape` | [series attributes](https://docs.juliaplots.org/stable/generated/attributes_series/) |
+
+A series attribute reaches the curves of the solution, not the vertical lines at the initial
+and final times, nor the lines of the [constraints](@ref results-plot-constraints): each has
+its own `*_style` keyword. Here one attribute of each kind:
 
 ```@example main
 plot(
     sol, :state, :costate, :control;
-    size=(700, 450), legend=:bottomright, grid=false, linewidth=2,
+    size=(700, 450), framestyle=:box, grid=false, markershape=:circle, markersize=2,
 )
 ```
 
-`state_style`, `costate_style` and `control_style` set the attributes of one group, as a
-`NamedTuple`:
+`state_style`, `costate_style` and `control_style` set the series attributes of one group,
+as a `NamedTuple`; they take precedence over the same attribute passed to `plot`:
 
 ```@example main
 plot(sol, :state, :costate, :control;
@@ -144,8 +158,9 @@ plt_check = plot(sol, :state; xlabel="s")                     # hide
 nothing                                                       # hide
 ```
 
-To look up a Plots.jl attribute and its aliases, use `plotattr("linestyle")` (or any other
-name) once Plots is loaded.
+Once Plots is loaded, `plotattr(:Series)` lists the attributes of one kind (`:Plot`,
+`:Subplot`, `:Axis` or `:Series`), and `plotattr("linestyle")` describes one attribute and
+its aliases.
 
 ## [Choosing what to draw](@id results-plot-select)
 
@@ -348,6 +363,9 @@ plt = plot(sol, :state, :costate, :control; label="sol1", size=(800, 710), legen
 plot!(plt, sol2, :state, :costate, :control; label="sol2", linestyle=:dash)
 plot!(plt; subplot=1, legend=:best)   # one legend, on the first subplot
 ```
+
+`plot!` adds curves and leaves the subplots as they are: of the Plots.jl attributes, only
+the series ones count. Set a subplot or axis attribute afterwards, as the last line does.
 
 ## [Custom plots](@id results-plot-custom)
 
