@@ -144,8 +144,15 @@ tf_bang = time_grid(traj_bang2)[end]
 rf_bang = state(traj_bang2)(tf_bang)[1]
 
 r_opt_f = objective(sol_cold)
-println("Bang-bang: r(tf) = ", round(rf_bang; digits=6), ", tf = ", round(tf_bang; digits=4))
-println("Optimal:   r(tf) = ", round(r_opt_f; digits=6), ", tf = ", round(variable(sol_cold); digits=4))
+println(
+    "Bang-bang: r(tf) = ", round(rf_bang; digits=6), ", tf = ", round(tf_bang; digits=4)
+)
+println(
+    "Optimal:   r(tf) = ",
+    round(r_opt_f; digits=6),
+    ", tf = ",
+    round(variable(sol_cold); digits=4),
+)
 
 gain = 100 * (r_opt_f - rf_bang) / (rf_bang - r0)   # gain above r0, in %
 println("Extra altitude gain of the optimal strategy: ", round(gain; digits=1), " %")
@@ -153,7 +160,10 @@ println("Extra altitude gain of the optimal strategy: ", round(gain; digits=1), 
 # assemble the bang-bang altitude as (t, r) for plotting
 t1_grid, t2_grid = time_grid(traj_bang1), time_grid(traj_bang2)
 t_bang = [t1_grid; t2_grid]
-r_bang = [[state(traj_bang1)(t)[1] for t in t1_grid]; [state(traj_bang2)(t)[1] for t in t2_grid]]
+r_bang = [
+    [state(traj_bang1)(t)[1] for t in t1_grid];
+    [state(traj_bang2)(t)[1] for t in t2_grid]
+]
 
 # the optimal altitude, read from the solution on its time grid
 t_opt = time_grid(sol_cold)
@@ -174,8 +184,12 @@ plt = plot(
 )
 plot!(plt, t_bang, r_bang; label="bang-bang", linestyle=:dash, linewidth=2)
 hline!(plt, [r0]; color=:gray, linewidth=0.8, label="")
-plot!(plt, [tf_opt, tf_opt], [r0, r_opt_f]; color=1, linestyle=:dot, linewidth=1.2, label="")
-plot!(plt, [tf_bang, tf_bang], [r0, rf_bang]; color=2, linestyle=:dot, linewidth=1.2, label="")
+plot!(
+    plt, [tf_opt, tf_opt], [r0, r_opt_f]; color=1, linestyle=:dot, linewidth=1.2, label=""
+)
+plot!(
+    plt, [tf_bang, tf_bang], [r0, rf_bang]; color=2, linestyle=:dot, linewidth=1.2, label=""
+)
 scatter!(plt, [tf_opt], [r_opt_f]; color=1, markersize=5, label="")
 scatter!(plt, [tf_bang], [rf_bang]; color=2, markersize=5, label="")
 
@@ -201,9 +215,16 @@ scatter!(plt[2], [tf_opt], [r_opt_f]; color=1, markersize=4)
 scatter!(plt[2], [tf_bang], [rf_bang]; color=2, markersize=4)
 t_ref = 0.203
 plot!(plt[2], [tf_opt, t_ref], [r_opt_f, r_opt_f]; color=:gray, linestyle=:dot, linewidth=1)
-plot!(plt[2], [tf_bang, t_ref], [rf_bang, rf_bang]; color=:gray, linestyle=:dot, linewidth=1)
+plot!(
+    plt[2], [tf_bang, t_ref], [rf_bang, rf_bang]; color=:gray, linestyle=:dot, linewidth=1
+)
 plot!(plt[2], [t_ref, t_ref], [rf_bang, r_opt_f]; color=:black, linewidth=1.5)
-annotate!(plt[2], t_ref + 0.0008, (rf_bang + r_opt_f) / 2, text("+$(round(gain; digits=1)) %", 8, :left))
+annotate!(
+    plt[2],
+    t_ref + 0.0008,
+    (rf_bang + r_opt_f) / 2,
+    text("+$(round(gain; digits=1)) %", 8, :left),
+)
 
 using MadNLPGPU
 using CUDA
