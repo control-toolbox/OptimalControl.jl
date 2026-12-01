@@ -213,9 +213,7 @@ function test_flow_api()
         end
 
         Test.@testset "multiplier accepts a Data object" begin
-            f = Flow(
-                ocp, (x, p) -> 0.0; multipliers=:vmax => Multiplier((x, p) -> p[1])
-            )
+            f = Flow(ocp, (x, p) -> 0.0; multipliers=:vmax => Multiplier((x, p) -> p[1]))
             Test.@test f(T0, X0, P0, TF) isa Tuple
         end
 
@@ -229,7 +227,8 @@ function test_flow_api()
 
         Test.@testset "the keywords constraint and multiplier are removed" begin
             # CTFlows 0.20 (CTFlows.jl#543): the error gives the rewrite
-            for kw in ((; constraint=:vmax, multiplier=(x, p) -> p[1]), (; constraint=:vmax))
+            for kw in
+                ((; constraint=:vmax, multiplier=(x, p) -> p[1]), (; constraint=:vmax))
                 err = try
                     Flow(ocp, (x, p) -> 0.0; kw...)
                 catch e
