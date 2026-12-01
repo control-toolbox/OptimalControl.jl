@@ -29,7 +29,7 @@ The functional API uses `OptimalControl.PreModel` as a mutable builder, populate
     solve(ocp, :collocation, :exa, :ipopt)
     ```
 
-    See [Solve overview](@ref solve-overview) for modeler details.
+    See [Choosing a method](@ref solve-choosing-a-method) for the modelers.
 
 ## When you want this
 
@@ -141,7 +141,7 @@ ocp = build(pre)
 
 ## Worked problems
 
-Seven problems, each shown as [`@def`](@ref) (left) and the equivalent functional API (right). Every one has a full worked story — direct *and* indirect solution — on its [example gallery](@ref examples-gallery) page; here the focus is the model, built both ways and solved once to check the two agree. The callbacks follow the scalar convention of [Shapes in callbacks](@ref modelling-functional-api-shapes): a dimension-1 `x`, `u` or `v` is a `Real`, only the in-place output buffers (`dx`, `val`) are written by index.
+Seven problems, each in two tabs: [`@def`](@ref) and the equivalent functional API. Every one has a full worked story — direct *and* indirect solution — on its [example gallery](@ref examples-gallery) page; here the focus is the model, built both ways and solved once to check the two agree. The callbacks follow the scalar convention of [Shapes in callbacks](@ref modelling-functional-api-shapes): a dimension-1 `x`, `u` or `v` is a `Real`, only the in-place output buffers (`dx`, `val`) are written by index.
 
 The examples load two packages:
 
@@ -150,7 +150,7 @@ using OptimalControl   # define the problem and solve it
 using NLPModelsIpopt   # NLP solver of the direct method
 ```
 
-Browse the tabs below: each one defines a problem — [`@def`](@ref) and functional API side by side — and solves it once with the direct method. The labels are kept short for the tab bar; each maps to a worked example of the gallery:
+Browse the tabs below: each one defines a problem — [`@def`](@ref) and functional API, in two inner tabs — and solves it once with the direct method. The labels are kept short for the tab bar; each maps to a worked example of the gallery:
 
 - **Energy** — [Energy minimisation](@ref examples-double-integrator-energy)
 - **Time** — [Time minimisation (bang–bang)](@ref examples-double-integrator-time)

@@ -114,6 +114,11 @@ otherwise, and an empty vector when the problem has no variable, as here:
 variable(sol)
 ```
 
+The functions of a problem, its Hamiltonians and the control laws of a flow receive
+`nothing` instead, for a problem without a variable (see
+[Notation and conventions](@ref modelling-formulation-conventions)): the empty vector is only
+what a solution returns.
+
 !!! note "The costate is shifted by half a step"
 
     The costate of a direct solve is the multiplier of the discretised dynamics: with the
@@ -127,9 +132,9 @@ variable(sol)
 
     The difference vanishes as the grid is refined. With the Gauss–Legendre schemes, the
     shift is a full step: `p(t)` is close to the exact costate at t + h
-    ([CTDirect#640](https://github.com/control-toolbox/CTDirect.jl/issues/640)). For an
-    accurate initial costate, for instance to start a [shooting method](@ref flows-shooting),
-    the multiplier of the initial condition is better: see
+    ([CTDirect#640](https://github.com/control-toolbox/CTDirect.jl/issues/640)). This is
+    accurate enough to start a [shooting method](@ref flows-shooting); for an accurate
+    initial costate, the multiplier of the initial condition is better: see
     [Dual variables](@ref results-solution-duals).
 
 ```@example main

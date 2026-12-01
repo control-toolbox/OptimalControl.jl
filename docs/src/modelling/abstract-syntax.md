@@ -327,8 +327,9 @@ nothing # hide
 There is no dedicated syntax for "no control": omitting the control declaration entirely *is*
 the syntax — do not declare a dummy `u ∈ R, control` with `u(t) == 0`, and never write
 `control!(pre, 0)` on the [functional API](@ref modelling-functional-api), which is rejected
-as an error. See [Control-free problems](@ref modelling-without-control) for the full
-worked examples above, solved by both the direct and the indirect method.
+as an error. See [Control-free problems](@ref modelling-without-control) for how to solve
+them, and [Parameter estimation without a control](@ref examples-control-free) for the two
+problems above, solved by both the direct and the indirect method.
 
 ## [Dynamics](@id modelling-abstract-syntax-dynamics)
 
@@ -903,5 +904,5 @@ nothing                                                                         
 
 - [Formulation](@ref modelling-formulation) — the mathematics this syntax encodes.
 - [Functional API](@ref modelling-functional-api) — build the same model without the macro.
-- [Control-free problems](@ref modelling-without-control) — the control-free case, worked in full.
+- [Control-free problems](@ref modelling-without-control) — the control-free case.
 - [Inspect a problem](@ref modelling-inspect) — read a built model back.

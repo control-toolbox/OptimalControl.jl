@@ -136,4 +136,4 @@ nothing                                             # hide
 - [Abstract syntax (`@def`)](@ref modelling-abstract-syntax) — the control-free syntax.
 - [Functional API](@ref modelling-functional-api) — the control-free functional-API form.
 - [Parameter estimation without a control](@ref examples-control-free) — both problems above, direct **and** indirect, in full.
-- [From an OCP](@ref flows-from-ocp) — building flows, including `Flow(ocp)` for a control-free problem.
+- [From an OCP](@ref flows-from-ocp) — building flows; `Flow(ocp)`, without a law, for a control-free problem.

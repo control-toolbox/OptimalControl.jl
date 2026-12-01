@@ -40,7 +40,8 @@ with `t` for a non-autonomous problem and `v` for a problem with a variable.
 ## A constraint of order one
 
 This example follows Bonnard, Faubourg, Launay and Trélat[^1]. Minimise $\int_0^2 x^2$ for $\dot x = u$, $|u| \le 1$, from $x(0) = 1$ to
-$x(2) = 1/2$, under the constraint $x \ge l_b = 0.1$:
+$x(2) = 1/2$, under the constraint $x \ge l_b = 0.1$. Without the constraint, this is the
+[turnpike example](@ref examples-turnpike), whose singular arc sits at $x = 0$:
 
 ```@example main
 t0, tf = 0, 2

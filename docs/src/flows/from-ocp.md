@@ -290,9 +290,10 @@ nothing                                    # hide
 
 ## Control-free problems
 
-`Flow(ocp)`, with no law, builds the flow of a problem without a control: see
-[Control-free problems](@ref modelling-without-control). On a problem with a control, it
-raises an error that asks for a law:
+`Flow(ocp)`, with no law, builds the flow of a problem without a control (see
+[Control-free problems](@ref modelling-without-control) for such problems):
+[Parameter estimation without a control](@ref examples-control-free) uses it to shoot on two
+of them. On a problem with a control, it raises an error that asks for a law:
 
 ```@repl main
 Flow(ocp)
@@ -419,6 +420,7 @@ trajectories: see [What a flow returns](@ref flows-simulation-returns).
 - [Accessors](@ref flows-accessors): the Hamiltonian, its vector field and the law, read back
   from a flow.
 - [Shooting](@ref flows-shooting): turn a flow into equations for the initial costate.
-- [Control-free problems](@ref modelling-without-control): `Flow(ocp)` in full.
+- [Parameter estimation without a control](@ref examples-control-free): `Flow(ocp)` on two
+  control-free problems, with the costate of the variable.
 - [Hamiltonians of a problem](@ref modelling-hamiltonians): the pseudo-Hamiltonian and the
   Hamiltonian of a law, built from the problem.

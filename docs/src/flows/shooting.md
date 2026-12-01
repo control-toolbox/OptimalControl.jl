@@ -128,7 +128,9 @@ A shooting method converges from a good initial guess, and the direct method pro
 
 - the initial costate is the costate of the direct solution at the initial time,
   `costate(sol)(t0)`: it is accurate to the step of the grid, which is enough for the
-  shooting to converge;
+  shooting to converge. When a more accurate guess is needed, the multiplier of the initial
+  condition, `dual(sol, ocp, :label)` for a labelled `x(t0) == x0`, gives $p(t_0)$ itself
+  (see [Dual variables](@ref results-solution-duals));
 - a switching time is where the switching function, evaluated on the costate of the direct
   solution, changes sign;
 - the final time, and the other variables, are `variable(sol)`.
