@@ -121,7 +121,8 @@ function test_ctflows()
             end
             # A flow and its solution share the switching functions (CTFlows.jl#544): the
             # functions exported with the solution accessors read a flow too.
-            for f in (:switching_times, :phase_labels, :has_switching, :left_limit, :right_limit)
+            for f in
+                (:switching_times, :phase_labels, :has_switching, :left_limit, :right_limit)
                 Test.@testset "$f is the CTModels function" begin
                     Test.@test getfield(OptimalControl, f) ===
                         getfield(CTFlows.Trajectories, f)

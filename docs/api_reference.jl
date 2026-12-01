@@ -58,11 +58,7 @@ const API_THEMES = [
                 :dimension,
                 :name,
             ],
-            "Generic component accessors" => [
-                :index,
-                :expression,
-                :criterion,
-            ],
+            "Generic component accessors" => [:index, :expression, :criterion],
             "Times" => [
                 :initial_time,
                 :final_time,
@@ -102,11 +98,7 @@ const API_THEMES = [
                 :dim_control_constraints_box,
                 :dim_variable_constraints_box,
             ],
-            "Definition" => [
-                :definition,
-                :has_abstract_definition,
-                :is_abstractly_defined,
-            ],
+            "Definition" => [:definition, :has_abstract_definition, :is_abstractly_defined],
             "Traits" => [
                 :is_autonomous,
                 :is_nonautonomous,
@@ -148,11 +140,7 @@ const API_THEMES = [
         id="options",
         title="Options and strategies",
         groups=[
-            "Routing an option" => [
-                :route_to,
-                :bypass,
-                :force,
-            ],
+            "Routing an option" => [:route_to, :bypass, :force],
             "Reading options" => [
                 :options,
                 :option_names,
@@ -167,14 +155,8 @@ const API_THEMES = [
                 :is_default,
                 :is_computed,
             ],
-            "Strategies" => [
-                :id,
-                :metadata,
-                :describe,
-                :create_registry,
-                :strategy_ids,
-                :type_from_id,
-            ],
+            "Strategies" =>
+                [:id, :metadata, :describe, :create_registry, :strategy_ids, :type_from_id],
             "Parameters (CPU, GPU)" => [
                 Symbol("CTBase.Strategies.parameter"),
                 :default_parameter,
@@ -233,12 +215,7 @@ const API_THEMES = [
         id="flows",
         title="Flows",
         groups=[
-            "Building and reading a flow" => [
-                :Flow,
-                :system,
-                :integrator,
-                :control_law,
-            ],
+            "Building and reading a flow" => [:Flow, :system, :integrator, :control_law],
             "Hamiltonians and vector fields" => [
                 :pseudo_hamiltonian,
                 :hamiltonian,
@@ -303,17 +280,10 @@ const API_THEMES = [
                 :AbstractPseudoHamiltonian,
                 :PseudoHamiltonian,
             ],
-            "Pseudo-Hamiltonian fields" => [
-                :AbstractPseudoHamiltonianVectorField,
-                :PseudoHamiltonianVectorField,
-            ],
-            "Control laws" => [
-                :AbstractControlLaw,
-                :ControlLaw,
-                :OpenLoop,
-                :ClosedLoop,
-                :DynClosedLoop,
-            ],
+            "Pseudo-Hamiltonian fields" =>
+                [:AbstractPseudoHamiltonianVectorField, :PseudoHamiltonianVectorField],
+            "Control laws" =>
+                [:AbstractControlLaw, :ControlLaw, :OpenLoop, :ClosedLoop, :DynClosedLoop],
             "Constraints and multipliers" => [
                 :AbstractPathConstraint,
                 :PathConstraint,
@@ -328,7 +298,9 @@ const API_THEMES = [
     (
         id="io",
         title="Plotting and I/O",
-        groups=[nothing => [:plot, Symbol("plot!"), :export_ocp_solution, :import_ocp_solution]],
+        groups=[
+            nothing => [:plot, Symbol("plot!"), :export_ocp_solution, :import_ocp_solution]
+        ],
     ),
     (
         id="qualified",
@@ -720,7 +692,8 @@ function _generate_theme_page(docs_src, theme)
             level = title === nothing ? "##" : "###"
             if title !== nothing
                 gid = _group_id(theme, title)
-                gid in seen && error("API reference: two headings of $(theme.id) get the id $gid")
+                gid in seen &&
+                    error("API reference: two headings of $(theme.id) get the id $gid")
                 push!(seen, gid)
                 println(io, "## [", title, "](@id ", gid, ")")
                 println(io)
@@ -743,15 +716,18 @@ end
 # docstring. A character other than a letter, a digit or `_` becomes `-` and its code
 # point (`@def` → `-40def`, `∂ₜ` → `-2202-209c`): a bare `-` would be stripped at the end
 # of a slug, and the id of `⋅` would fall back on `api-deprecated`, the page's own anchor.
-_entry_id(theme, name) =
-    "api-$(theme.id)-" *
-    replace(string(name), r"[^A-Za-z0-9_]" => c -> "-" * string(Int(c[1]); base=16))
+function _entry_id(theme, name)
+    return "api-$(theme.id)-" *
+           replace(string(name), r"[^A-Za-z0-9_]" => c -> "-" * string(Int(c[1]); base=16))
+end
 
 # The anchor of a group's heading: its title in lower case, words joined by `-`
 # (`Dimensions and names` → `api-problem-group-dimensions-and-names`). `group-` keeps it
 # apart from the id of a function of the same name (the group `Times`, the function `times`).
-_group_id(theme, title) =
-    "api-$(theme.id)-group-" * strip(lowercase(replace(title, r"[^A-Za-z0-9]+" => "-")), '-')
+function _group_id(theme, title)
+    return "api-$(theme.id)-group-" *
+           strip(lowercase(replace(title, r"[^A-Za-z0-9]+" => "-")), '-')
+end
 
 # One heading and one `@docs` block per name. Consecutive entries with the same name (the
 # two methods of `solve`) share them, so that no two headings of a page are the same.
@@ -763,7 +739,15 @@ function _write_entries(io, theme, entries, level, seen)
         while j < length(entries) && _bare_name(entries[j + 1]) == name
             j += 1
         end
-        println(io, level, " [`", _entry_heading(theme, entries[i]), "`](@id ", _entry_id(theme, name), ")")
+        println(
+            io,
+            level,
+            " [`",
+            _entry_heading(theme, entries[i]),
+            "`](@id ",
+            _entry_id(theme, name),
+            ")",
+        )
         # two names may map to the same id once sanitised: refuse rather than clash
         id = _entry_id(theme, name)
         id in seen && error("API reference: two headings of $(theme.id) get the id $id")
