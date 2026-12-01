@@ -337,7 +337,7 @@ problems above, solved by both the direct and the indirect method.
 :( ∂($x)($t) == $e1 )
 ```
 
-The dynamics is given in the standard vectorial ODE form:
+The dynamics are given in the standard vectorial ODE form:
 
 ```math
     \dot{x}(t) = f([t,]\; x(t)\; [, u(t)]\; [, v])
@@ -404,7 +404,7 @@ nothing # hide
 ```
 
 !!! note
-    The vector fields `F₀` and `F₁` are defined after the block: functions are only called when the dynamics is evaluated, during `solve` (see [Structure of a definition](@ref modelling-abstract-syntax-structure)).
+    The vector fields `F₀` and `F₁` are defined after the block: functions are only called when the dynamics are evaluated, during `solve` (see [Structure of a definition](@ref modelling-abstract-syntax-structure)).
 
 While it is also possible to declare the dynamics component after component (see below), one may equivalently use *aliases* (check the relevant [aliases](@ref modelling-abstract-syntax-aliases) section below):
 
@@ -455,7 +455,7 @@ nothing # hide
 
 Admissible constraints can be
 
-- of five types: boundary, variable, control, state, mixed (the last three are *path* constraints, that is, constraints evaluated at all times);
+- of five types: boundary, variable, control, state, mixed (the last three are *path* constraints, that is, constraints evaluated at all times; a model stores the mixed ones with the type `:path`, see [Inspect a problem](@ref modelling-inspect-constraints));
 - box constraints (a range on a single component, such as `x₂(t) ≤ 1`) or general ones (any expression, such as `u(t)^2`);
 - equalities or (one- or two-sided) inequalities.
 
@@ -789,7 +789,7 @@ nothing # hide
     ```
 
 !!! warning
-    The dynamics of an OCP is a constraint: use `==`, not a single `=`, which defines an alias. The error says so:
+    The dynamics of an OCP are a constraint: use `==`, not a single `=`, which defines an alias. The error says so:
 
     ```@repl abs
     double_integrator = @def begin

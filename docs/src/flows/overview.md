@@ -178,7 +178,9 @@ describe(:di)
 :::
 
 Here ForwardDiff with a chunk size of one; the package DifferentiationInterface re-exports
-the ADTypes backend types (see [AD backend](@ref geometry-ad-backend)):
+the ADTypes backend types. A flow takes the ADTypes backend itself, whereas the operations of
+[Geometry](@ref geometry-overview) take an `OptimalControl.DifferentiationInterface` built
+from it (see [AD backend](@ref geometry-ad-backend)):
 
 ```@repl main
 using DifferentiationInterface: AutoForwardDiff
@@ -195,7 +197,9 @@ nothing                                                                         
 ## CPU and GPU
 
 The parameters `:cpu` and `:gpu`, the same as for [`solve`](@ref solve-gpu), are passed with
-the `method` keyword **when you build** a flow, `Flow(ocp, law; method=:gpu)`. The call
+the `method` keyword **when you build** a flow, `Flow(ocp, law; method=:gpu)`. The keyword
+takes the parameter alone: a *method* of `solve`, the quadruplet of
+[Choosing a method](@ref solve-choosing-a-method), has no meaning for a flow. The call
 has no such keyword: `f(t0, x0, p0, tf; method=:gpu)` is rejected.
 
 `method=:gpu` selects the GPU variants of the integrator and of the automatic

@@ -12,7 +12,7 @@ bounded force this time, $|u| \le 1$: we transfer it from rest at $q = -1$ to re
 \dot q(t) = v(t), \quad \dot v(t) = u(t), \quad u(t) \in [-1, 1],
 ```
 
-with the limit conditions $x(0) = (-1, 0)$ and $x(t_f) = (0, 0)$, where $x = (q, v)$ and the
+with the boundary conditions $x(0) = (-1, 0)$ and $x(t_f) = (0, 0)$, where $x = (q, v)$ and the
 final time $t_f$ is free.
 
 We load OptimalControl and the packages that the direct and indirect methods need:

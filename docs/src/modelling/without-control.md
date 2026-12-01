@@ -47,7 +47,7 @@ control line**, only a `variable`:
 ```@example main
 # observed data (analytical solution with λ = 0.5, plus a perturbation)
 λ_true = 0.5
-data(t) = 2 * exp(λ_true * t) + 2e-1 * sin(4π * t)
+x_obs(t) = 2 * exp(λ_true * t) + 0.2 * sin(4π * t)
 
 t0 = 0; tf = 2; x0 = 2
 ocp = @def begin
@@ -58,7 +58,7 @@ ocp = @def begin
     x(t0) == x0
     ẋ(t) == λ * x(t)
 
-    ∫((x(t) - data(t))^2) → min  # fit to observed data
+    ∫((x(t) - x_obs(t))^2) → min  # fit to observed data
 end
 nothing # hide
 ```
@@ -74,7 +74,7 @@ variable:
 
 ```@example main
 sol = solve(ocp; grid_size=20, display=false)
-println("estimated λ = ", variable(sol), "   (true value: ", λ_true, ")")
+@show variable(sol) λ_true
 nothing # hide
 ```
 
@@ -86,11 +86,11 @@ nothing                                              # hide
 The fitted state follows the data, up to the perturbation:
 
 ```@example main
-plt = plot(sol, :state; label="Direct", size=(800, 320))
+plt = plot(sol, :state; label="direct", size=(800, 320))
 tg = time_grid(sol)
 plot!(
-    plt, tg, data.(tg);
-    subplot=1, line=:dot, lw=2, label="Data", color=:black,
+    plt, tg, x_obs.(tg);
+    subplot=1, line=:dot, lw=2, label="data", color=:black,
 )
 ```
 
@@ -121,7 +121,7 @@ Solving it recovers $\pi/2$:
 
 ```@example main
 sol = solve(ocp; display=false)
-println("ω = ", variable(sol), "   (π/2 = ", π / 2, ")")
+@show variable(sol) π/2
 nothing # hide
 ```
 

@@ -13,8 +13,10 @@ This gives a nonlinear program (NLP), solved by an NLP solver, Ipopt by default;
 multipliers give the costate of the solution. The equations are on
 [The direct method](@ref modelling-discretisation-direct-method).
 
-`solve` carries out these steps with three components: a **discretizer** (the grid and the
-scheme), a **modeler** that builds the NLP, and a **solver**. The rest of this section shows
+`solve` carries out these steps with three strategies: a **discretizer** (the grid and the
+scheme), a **modeler** that builds the NLP, and a **solver**, plus a **parameter**, `:cpu` or
+`:gpu`, for where they run. Together they form the *method* of the solve (see
+[Choosing a method](@ref solve-choosing-a-method)). The rest of this section shows
 how to choose and configure them. [Discretisation](@ref modelling-discretisation) runs the
 steps one by one, and keeps the discretised problem and the NLP to inspect them or to hand them
 to another solver.
