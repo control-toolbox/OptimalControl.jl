@@ -49,17 +49,17 @@ in vector form, as here, or coordinate by coordinate:
 
 ```@example gpu
 ocp = @def begin
+    w ∈ R, variable
     t ∈ [0, 1], time
-    x ∈ R², state
+    x = (q, v) ∈ R², state
     u ∈ R, control
-    v ∈ R, variable
     x(0) == [0, 1]
     x(1) == [0, -1]
-    ẋ(t) == [x₂(t), u(t)]
-    0 ≤ x₁(t) + v^2 ≤ 1.1
+    ẋ(t) == [v(t), u(t)]
+    0 ≤ q(t) + w^2 ≤ 1.1
     -10 ≤ u(t) ≤ 10
-    1 ≤ v ≤ 2
-    ∫(u(t)^2 + v) → min
+    1 ≤ w ≤ 2
+    ∫(u(t)^2 + w) → min
 end
 nothing # hide
 ```

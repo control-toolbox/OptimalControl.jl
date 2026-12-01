@@ -326,8 +326,8 @@ case:
 == No contact, a = 0.3
 
 For $a = 0.3$, the constraint is never active: the solution is the unconstrained one,
-$u = -2$, with a single unconstrained arc. Since $u = p_v$, $p_v = -2$ is constant, and
-$\dot p_v = -p_q$ gives $p_q = 0$:
+$u = -2$, with a single unconstrained arc. Since $u = p_2$, $p_2 = -2$ is constant, and
+$\dot p_2 = -p_1$ gives $p_1 = 0$:
 
 ```math
 p(0) = (0,\ -2), \qquad J = 2 .
@@ -375,18 +375,18 @@ nothing                                                          # hide
 
 For $a = 0.2$, the solution has two unconstrained arcs, on $[0, t_1]$ and $[t_1, 1]$, joined
 at the contact time $t_1$, where $q(t_1) = a$ and $v(t_1) = 0$. At $t_1$, the costate
-**jumps**: $p_q$ increases by $\Delta p_q \ge 0$, and $p_v$ is continuous.
+**jumps**: $p_1$ increases by $\Delta p_1 \ge 0$, and $p_2$ is continuous.
 
-By symmetry, $t_1 = 1/2$. On the first arc, $u = p_v$ is affine, so $q$ is a cubic, and the
+By symmetry, $t_1 = 1/2$. On the first arc, $u = p_2$ is affine, so $q$ is a cubic, and the
 conditions $q(0) = 0$, $v(0) = 1$, $q(1/2) = a$ and $v(1/2) = 0$ give
-$u(t) = -3.2 + 4.8t$. Since $\dot p_v = -p_q$, $p_q = -4.8$ on $[0, 1/2)$, and by symmetry
-$p_q = 4.8$ on $(1/2, 1]$:
+$u(t) = -3.2 + 4.8t$. Since $\dot p_2 = -p_1$, $p_1 = -4.8$ on $[0, 1/2)$, and by symmetry
+$p_1 = 4.8$ on $(1/2, 1]$:
 
 ```math
-p(0) = (-4.8,\ -3.2), \qquad t_1 = 1/2, \qquad \Delta p_q = 9.6, \qquad J = 2.24 .
+p(0) = (-4.8,\ -3.2), \qquad t_1 = 1/2, \qquad \Delta p_1 = 9.6, \qquad J = 2.24 .
 ```
 
-The unknowns of the shooting are $p_0$, $t_1$ and $\Delta p_q$; the target, $q(t_1) = a$ and
+The unknowns of the shooting are $p_0$, $t_1$ and $\Delta p_1$; the target, $q(t_1) = a$ and
 $v(t_1) = 0$ give four equations. A vector jump on a Hamiltonian flow is a jump of the costate
 (see [Multi-phase flows](@ref flows-multi-phase)):
 
@@ -394,9 +394,9 @@ $v(t_1) = 0$ give four equations. A vector jump on a Hamiltonian flow is a jump 
 f_touch = Flow(ocp_touch, (x, p) -> p[2]; label="interior")
 
 function shoot_touch!(s, ξ, _)
-    p0, t1, Δpq = ξ[1:2], ξ[3], ξ[4]
+    p0, t1, Δp1 = ξ[1:2], ξ[3], ξ[4]
     x1, p1 = f_touch(t0, x0_bd, p0, t1)
-    x2, _ = f_touch(t1, x1, p1 + [Δpq, 0], tf)   # costate jump at t1
+    x2, _ = f_touch(t1, x1, p1 + [Δp1, 0], tf)   # costate jump at t1
     s[1:2] = x2 - xf_bd      # target
     s[3] = a_touch - x1[1]   # contact: q(t1) = a
     s[4] = x1[2]             # tangency: v(t1) = 0
@@ -407,20 +407,20 @@ nothing # hide
 
 The direct solution gives the guess, through the dual of the constraint. The multiplier of a
 second-order constraint is a measure: here, a single atom at the touch point, whose mass is
-the jump $\Delta p_q$. The dual of the direct method is the mass carried by each grid point,
+the jump $\Delta p_1$. The dual of the direct method is the mass carried by each grid point,
 so it has a single peak: its time is the contact time, and its height the jump.
 
 ```@example main
 tg_t = time_grid(sol_touch)
 y_t = dual(sol_touch, ocp_touch, :q_con).(tg_t)   # the dual on the grid
 
-t1_guess, Δpq_guess = tg_t[argmax(y_t)], maximum(y_t)
-ξ_guess_t = [costate(sol_touch)(t0)..., t1_guess, Δpq_guess]
+t1_guess, Δp1_guess = tg_t[argmax(y_t)], maximum(y_t)
+ξ_guess_t = [costate(sol_touch)(t0)..., t1_guess, Δp1_guess]
 
 prob = NonlinearProblem(shoot_touch!, ξ_guess_t)
 shooting_touch = NonlinearSolve.solve(prob; show_trace=Val(false))
-p0_touch, t1_touch, Δpq_touch = shooting_touch.u[1:2], shooting_touch.u[3:4]...
-@show p0_touch t1_touch Δpq_touch # hide
+p0_touch, t1_touch, Δp1_touch = shooting_touch.u[1:2], shooting_touch.u[3:4]...
+@show p0_touch t1_touch Δp1_touch # hide
 nothing # hide
 ```
 
@@ -428,7 +428,7 @@ These are the exact values. The concatenation with the jump gives the extremal a
 $2.24$:
 
 ```@example main
-φ_touch = f_touch * (t1_touch, [Δpq_touch, 0], f_touch)
+φ_touch = f_touch * (t1_touch, [Δp1_touch, 0], f_touch)
 indirect_touch = φ_touch((t0, tf), x0_bd, p0_touch)
 @show objective(sol_touch) objective(indirect_touch)
 nothing # hide
@@ -455,22 +455,22 @@ For $a = 0.1$, the solution has three arcs: unconstrained on $[0, t_1]$, on the 
 $q = a$ on $[t_1, t_2]$, and unconstrained on $[t_2, 1]$. The pseudo-Hamiltonian is
 
 ```math
-H(x, p, u, \mu) = p_q v + p_v u - \frac{u^2}{2} + \mu (a - q).
+H(x, p, u, \mu) = p_1 v + p_2 u - \frac{u^2}{2} + \mu (a - q).
 ```
 
-Along the boundary arc, $u = 0$, so $p_v = 0$ by the maximisation condition. Then
-$\dot p_v = -p_q = 0$, and $\dot p_q = \mu = 0$: the multiplier is zero, and the costate is
-zero on the arc. It jumps at the entry and at the exit, by $(\Delta p_q^1, 0)$ and
-$(\Delta p_q^2, 0)$.
+Along the boundary arc, $u = 0$, so $p_2 = 0$ by the maximisation condition. Then
+$\dot p_2 = -p_1 = 0$, and $\dot p_1 = \mu = 0$: the multiplier is zero, and the costate is
+zero on the arc. It jumps at the entry and at the exit, by $(\Delta_1, 0)$ and
+$(\Delta_2, 0)$.
 
-On the first arc, the conditions $q(t_1) = a$, $v(t_1) = 0$ and $u(t_1) = p_v(t_1) = 0$ give
-$t_1 = 3a$ and $u(t) = -\frac{2}{3a}\big(1 - \frac{t}{3a}\big)$, so $p_q = -\frac{2}{9a^2}$; the
+On the first arc, the conditions $q(t_1) = a$, $v(t_1) = 0$ and $u(t_1) = p_2(t_1) = 0$ give
+$t_1 = 3a$ and $u(t) = -\frac{2}{3a}\big(1 - \frac{t}{3a}\big)$, so $p_1 = -\frac{2}{9a^2}$; the
 last arc is symmetric:
 
 ```math
 t_1 = 3a = 0.3, \quad t_2 = 1 - 3a = 0.7, \quad
 p(0) = \Big( -\frac{2}{9a^2},\ -\frac{2}{3a} \Big), \quad
-\Delta p_q^1 = \Delta p_q^2 = \frac{2}{9a^2}, \quad J = \frac{4}{9a} .
+\Delta_1 = \Delta_2 = \frac{2}{9a^2}, \quad J = \frac{4}{9a} .
 ```
 
 The flow on the boundary arc takes the constraint and its multiplier, here zero:
@@ -488,8 +488,8 @@ function shoot_arc!(s, ξ, _)
     s[1:2] = x3 - xf_bd      # target
     s[3] = a_arc - x1[1]     # entry: q(t1) = a
     s[4] = x1[2]             # tangency: v(t1) = 0
-    s[5] = p1⁺[2]            # p_v = 0 on the arc
-    s[6] = p1⁺[1]            # p_q = 0 on the arc
+    s[5] = p1⁺[2]            # p₂ = 0 on the arc
+    s[6] = p1⁺[1]            # p₁ = 0 on the arc
     return nothing
 end
 nothing # hide
@@ -569,10 +569,10 @@ plot!(plt_ind, indirect_arc, groups...; label="a = 0.1", linestyle=:dash, opt...
 plot!(plt_ind; subplot=1, legend=:best)   # one legend, on the first subplot
 ```
 
-The costate does not jump when the constraint is not active; $p_q$ jumps once at the touch
+The costate does not jump when the constraint is not active; $p_1$ jumps once at the touch
 point, and twice around the boundary arc, where the costate is zero.
 
-## Notes
+## See also
 
 - [Constrained arcs](@ref flows-constrained-arcs) explains the flows on a boundary arc, with
   another Bryson–Denham instance.

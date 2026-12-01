@@ -292,14 +292,14 @@ The multipliers follow the sign convention of the **duals** of a solution, so th
 read in a solution of a direct method, `dual(sol, ocp, :label)`, has the sign the Hamiltonian
 expects. Component by component:
 
-| Bounds | Term adjoined | Multiplier $y$ |
+| Bounds | Term adjoined | Multiplier $\mu$ |
 | :--- | :--- | :--- |
-| lower only, $l_b \le c$ | $y\,(c - l_b)$ | $y \ge 0$ |
-| upper only, $c \le u_b$ | $y\,(u_b - c)$ | $y \ge 0$ |
-| both, or $c = l_b = u_b$ | $-y\,(c - b)$, $b = u_b$ if $y > 0$, $l_b$ otherwise | signed |
+| lower only, $l_b \le c$ | $\mu\,(c - l_b)$ | $\mu \ge 0$ |
+| upper only, $c \le u_b$ | $\mu\,(u_b - c)$ | $\mu \ge 0$ |
+| both, or $c = l_b = u_b$ | $-\mu\,(c - b)$, $b = u_b$ if $\mu > 0$, $l_b$ otherwise | signed |
 
 For a constraint with two bounds, the active side is read on the sign of the multiplier:
-$y > 0$ on the upper side, $y < 0$ on the lower side.
+$\mu > 0$ on the upper side, $\mu < 0$ on the lower side.
 
 ### Which constraints
 

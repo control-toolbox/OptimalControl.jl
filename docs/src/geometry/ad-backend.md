@@ -41,7 +41,10 @@ using DifferentiationInterface: AutoForwardDiff
 backend = OptimalControl.DifferentiationInterface(; ad_backend=AutoForwardDiff(chunksize=1))
 ```
 
-Every operation accepts `ad_backend=` for one call:
+Every operation accepts this backend with `ad_backend=`, for one call. A `Flow` takes its
+keyword `ad_backend=` differently: the ADTypes backend itself, `AutoForwardDiff(chunksize=1)`,
+not the `OptimalControl.DifferentiationInterface` built from it (see
+[Flows overview](@ref flows-overview)); each rejects the form of the other.
 
 ```@repl main
 X(x) = [x[2], -x[1]];

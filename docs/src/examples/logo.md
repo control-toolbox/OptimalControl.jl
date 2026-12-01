@@ -34,8 +34,8 @@ are not dependencies of OptimalControl: add them to your environment to run the 
 
 ## The problem
 
-The dynamics are the two-body dynamics, normalised so that the gravitational parameter is
-$\mu = 1$. The state is the spacecraft's position and velocity in the orbital plane,
+The dynamics are the two-body dynamics, in units where the gravitational parameter is
+$1$. The state is the spacecraft's position and velocity in the orbital plane,
 $x = (x_1, x_2, x_3, x_4)$, with the position $(x_1, x_2)$ and the velocity $(x_3, x_4)$, and
 the control $u = (u_1, u_2)$ is the thrust acceleration. The spacecraft starts on a circular
 orbit of radius $r_0 = 1.1$ and must reach a circular orbit of radius $r_f = 2.2$ at

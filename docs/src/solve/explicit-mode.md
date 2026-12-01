@@ -185,37 +185,16 @@ opts[:max_iter]
 collect(keys(opts))
 ```
 
-## [The stages behind `solve`](@id solve-explicit-mode-stages)
+## [The steps behind `solve`](@id solve-explicit-mode-steps)
 
-`solve` chains three stages, one per component: the discretizer turns the problem into a
-discretised problem, the modeler builds from it a nonlinear program (NLP) for an initial
-guess, and the solver solves the NLP. `solve` also takes the discretised problem in place of
-the problem, with the initial guess and the two other components:
-
-```@example explicit
-docp = discretize(ocp, OptimalControl.Collocation(grid_size=100, scheme=:trapeze))
-init = build_initial_guess(ocp, nothing)   # the default initial guess
-sol = solve(
-    docp, 
-    init, 
-    OptimalControl.ADNLP(), 
-    OptimalControl.Ipopt(print_level=0);
-    display=false,
-)
-objective(sol)
-```
-
-```@example explicit
-@assert isapprox(objective(sol), 6; rtol=1e-2)   # hide
-nothing                                          # hide
-```
-
-The problem is then discretised once, for as many solves as needed. This `solve` is a
-lower-level method, with no completion and no routing of options: see
-[The discretised problem](@ref modelling-discretisation-docp) for how it differs.
-[Discretisation](@ref modelling-discretisation) runs each stage on its own: it builds the
-NLP, with `ADNLP` or `Exa`, evaluates it, and solves it with a solver called directly before
-turning its output into a solution.
+`solve` runs four steps, and the three components are those of the first three: the
+discretizer turns the problem into a discretised problem, the modeler builds from it a
+nonlinear program (NLP) for an initial guess, the solver solves the NLP, and its output is
+read back as a solution. [Discretisation](@ref modelling-discretisation) runs each step on its
+own, with the components built on this page: it keeps the discretised problem, to solve it as
+many times as needed with a lower-level `solve` (see
+[The discretised problem](@ref modelling-discretisation-docp)), builds the NLP with `ADNLP` or
+`Exa`, evaluates it, and hands it to a solver called directly.
 
 ## See also
 
@@ -224,5 +203,5 @@ turning its output into a solution.
   routing) to per-component construction here.
 - [Choosing a method](@ref solve-choosing-a-method) — the full strategy catalogue these
   constructors build from.
-- [Discretisation](@ref modelling-discretisation) — the stages of `solve` one by one, and the
+- [Discretisation](@ref modelling-discretisation) — the steps of `solve` one by one, and the
   NLP handed to a solver of your own.

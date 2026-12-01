@@ -12,7 +12,7 @@ bounded force this time, $|u| \le 1$: we transfer it from rest at $q = -1$ to re
 \dot q(t) = v(t), \quad \dot v(t) = u(t), \quad u(t) \in [-1, 1],
 ```
 
-with the limit conditions $x(0) = (-1, 0)$ and $x(t_f) = (0, 0)$, where $x = (q, v)$ and the
+with the boundary conditions $x(0) = (-1, 0)$ and $x(t_f) = (0, 0)$, where $x = (q, v)$ and the
 final time $t_f$ is free.
 
 We load OptimalControl and the packages that the direct and indirect methods need:
@@ -121,8 +121,8 @@ summary and on its plot (see
 [The switching structure of the solution](@ref flows-multi-phase-switching)):
 
 ```@example main
-f_max = Flow(ocp, (x, p, v) -> 1; label="u = +1")
-f_min = Flow(ocp, (x, p, v) -> -1; label="u = -1")
+f_plus = Flow(ocp, (x, p, v) -> 1; label="u = +1")
+f_minus = Flow(ocp, (x, p, v) -> -1; label="u = -1")
 nothing # hide
 ```
 
@@ -131,15 +131,15 @@ target, the switch, and the transversality condition. The final time is a variab
 problem, so it is passed to the flows when they are called, by the keyword `variable=tf`:
 
 ```@example main
-H = hamiltonian(f_min)   # Hamiltonian of the last arc, H(x, p, tf)
+h = hamiltonian(f_minus)   # Hamiltonian of the last arc, h(x, p, tf)
 
 function shoot!(s, ξ, _)
     p0, t1, tf = ξ[1:2], ξ[3], ξ[4]
-    x1, p1 = f_max(t0, x0, p0, t1; variable=tf)
-    x2, p2 = f_min(t1, x1, p1, tf; variable=tf)
+    x1, p1 = f_plus(t0, x0, p0, t1; variable=tf)
+    x2, p2 = f_minus(t1, x1, p1, tf; variable=tf)
     s[1:2] = x2 - xf             # target
     s[3] = p1[2]                 # switching function at t1
-    s[4] = H(x2, p2, tf) - 1     # transversality, free final time
+    s[4] = h(x2, p2, tf) - 1     # transversality, free final time
     return nothing
 end
 nothing # hide
@@ -189,7 +189,7 @@ The concatenation of the two flows at $t_1$ gives the whole extremal (see
 [Multi-phase flows](@ref flows-multi-phase)):
 
 ```@example main
-φ = f_max * (t1_sol, f_min)
+φ = f_plus * (t1_sol, f_minus)
 indirect_sol = φ((t0, tf_sol), x0, p0_sol; variable=tf_sol)
 state(indirect_sol)(tf_sol)
 ```
@@ -207,7 +207,7 @@ The two final times agree up to the discretisation error of the direct method:
 nothing # hide
 ```
 
-## Notes
+## See also
 
 - [Shooting](@ref flows-shooting) explains the method on this problem: which unknown goes
   with which condition, `unsafe=true`, and how to check that a zero of the shooting function

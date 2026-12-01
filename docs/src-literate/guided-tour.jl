@@ -180,8 +180,8 @@ sol_init = solve(ocp; init=nothing, max_iter=0, display=false)
 plot(sol_init; size=(800, 710))
 
 #md # !!! note "Notice the right-hand column: the costate is already there"
-#md #     Even though we only ever provide the state, control and (optional) variable, the solution carries a costate: the multipliers of the discretised dynamics. It approximates the **adjoint $p$ of Pontryagin's Maximum Principle**, up to the step of the grid — the $p$ we will reuse to start the indirect method in the indirect section. This closes the loop between the direct and indirect methods.
-#nb # **Notice the right-hand column: the costate is already there.** Even though we only ever provide the state, control and (optional) variable, the solution carries a costate: the multipliers of the discretised dynamics. It approximates the **adjoint $p$ of Pontryagin's Maximum Principle**, up to the step of the grid — the $p$ we will reuse to start the indirect method in the indirect section. This closes the loop between the direct and indirect methods.
+#md #     Even though we only ever provide the state, control and (optional) variable, the solution carries a costate: the multipliers of the discretised dynamics. It approximates the **costate $p$ of Pontryagin's Maximum Principle**, up to the step of the grid — the $p$ we will reuse to start the indirect method in the indirect section. This closes the loop between the direct and indirect methods.
+#nb # **Notice the right-hand column: the costate is already there.** Even though we only ever provide the state, control and (optional) variable, the solution carries a costate: the multipliers of the discretised dynamics. It approximates the **costate $p$ of Pontryagin's Maximum Principle**, up to the step of the grid — the $p$ we will reuse to start the indirect method in the indirect section. This closes the loop between the direct and indirect methods.
 
 # ### Providing our own initial guess
 #
@@ -482,7 +482,7 @@ end
 # In control-toolbox we systematically pair the direct method with the **indirect** one, based on Pontryagin's Maximum Principle (PMP). With the pseudo-Hamiltonian
 #
 # ```math
-# H(x,p,u) = p\,f(x,u) + p^0 f^0(x,u) \qquad (\text{normal case } p^0 = -1),
+# H(x, p, u) = p \cdot f(x, u) + p^0 f^0(x, u) \qquad (\text{normal case } p^0 = -1),
 # ```
 #
 # the indirect method proceeds in three steps.
@@ -553,7 +553,7 @@ proj((x, p)) = x
 S(p0) = proj(φ(t0, x0, p0, tf)) - xf
 #md nothing # hide
 
-# **The shooting is initialised with the costate of the direct solution** — the very adjoint we highlighted above:
+# **The shooting is initialised with the costate of the direct solution** — the very costate we highlighted above:
 
 nle!(s, p0, _) = (s[:] = S(p0))
 

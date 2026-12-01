@@ -8,7 +8,7 @@ a *model* back, this one reads a *solution* back.
 ## A solution to read
 
 We take the energy-minimal double integrator, whose solution is known in closed form:
-u(t) = 6 − 12t, q(t) = −1 + 3t² − 2t³, v(t) = 6t − 6t², and the cost is J = 6 (see
+$u(t) = 6 - 12t$, $q(t) = -1 + 3t^2 - 2t^3$, $v(t) = 6t - 6t^2$, and the cost is $J = 6$ (see
 [Your first problem](@ref getting-started-first-problem)).
 
 ::: details The problem used on this page
@@ -70,7 +70,7 @@ u(0.25)
 p(0.25)
 ```
 
-The closed form gives x(0.25) = (−0.84375, 1.125), u(0.25) = 3 and p₁ = 12.
+The closed form gives $x(0.25) = (-0.84375, 1.125)$, $u(0.25) = 3$ and $p_1 = 12$.
 
 ```@example main
 @assert isapprox(x(0.25), [-0.84375, 1.125]; atol=1e-3)   # hide
@@ -114,22 +114,27 @@ otherwise, and an empty vector when the problem has no variable, as here:
 variable(sol)
 ```
 
+The functions of a problem, its Hamiltonians and the control laws of a flow receive
+`nothing` instead, for a problem without a variable (see
+[Notation and conventions](@ref modelling-formulation-conventions)): the empty vector is only
+what a solution returns.
+
 !!! note "The costate is shifted by half a step"
 
     The costate of a direct solve is the multiplier of the discretised dynamics: with the
-    default `:midpoint` scheme, there is one per step, and it approximates p at the
-    *middle* of the step. So `p(t)` is close to the exact costate at t + h/2, with h the
-    step. Here p₂(t) = 6 − 12t, h = 0.004, and p₂(0.25) is 6 − 12 × 0.252 = 2.976, not 3:
+    default `:midpoint` scheme, there is one per step, and it approximates $p$ at the
+    *middle* of the step. So `p(t)` is close to the exact costate at $t + h/2$, with $h$ the
+    step. Here $p_2(t) = 6 - 12t$, $h = 0.004$, and $p_2(0.25)$ is $6 - 12 \times 0.252 = 2.976$, not $3$:
 
     ```@repl main
     p(0.25)[2]
     ```
 
     The difference vanishes as the grid is refined. With the Gauss–Legendre schemes, the
-    shift is a full step: `p(t)` is close to the exact costate at t + h
-    ([CTDirect#640](https://github.com/control-toolbox/CTDirect.jl/issues/640)). For an
-    accurate initial costate, for instance to start a [shooting method](@ref flows-shooting),
-    the multiplier of the initial condition is better: see
+    shift is a full step: `p(t)` is close to the exact costate at $t + h$
+    ([CTDirect#640](https://github.com/control-toolbox/CTDirect.jl/issues/640)). This is
+    accurate enough to start a [shooting method](@ref flows-shooting); for an accurate
+    initial costate, the multiplier of the initial condition is better: see
     [Dual variables](@ref results-solution-duals).
 
 ```@example main
@@ -158,7 +163,7 @@ final_time(sol)
 When a time is an optimisation variable, its value is not in the model: the model only
 records *which* component of the variable holds it. The accessor reads that component of the
 solution's variable for you. The second problem of this page is a minimum-time transfer, with
-the control in [−1, 1] and the speed capped at 0.75. Its labels are used in
+the control in $[-1, 1]$ and the speed capped at $0.75$. Its labels are used in
 [Dual variables](@ref results-solution-duals) below.
 
 ```@example main
@@ -185,10 +190,10 @@ initial_time(sol_free)
 final_time(sol_free)
 ```
 
-The optimal control accelerates at u = 1 until the speed reaches 0.75 (t = 0.75), coasts at
-that speed, then brakes at u = −1 for 0.75 time units. Accelerating and braking each cover
-0.75²/2 = 0.28125 of the unit distance, which leaves 0.4375 to coast, in 0.4375/0.75 = 7/12. So
-t_f = 0.75 + 7/12 + 0.75 = 25/12 ≈ 2.0833. The final time is also the variable, here a number:
+The optimal control accelerates at $u = 1$ until the speed reaches $0.75$ ($t = 0.75$), coasts at
+that speed, then brakes at $u = -1$ for $0.75$ time units. Accelerating and braking each cover
+$0.75^2/2 = 0.28125$ of the unit distance, which leaves $0.4375$ to coast, in $0.4375/0.75 = 7/12$. So
+$t_f = 0.75 + 7/12 + 0.75 = 25/12 \approx 2.0833$. The final time is also the variable, here a number:
 
 ```@repl main
 variable(sol_free)
@@ -207,7 +212,7 @@ nothing                                                       # hide
 objective(sol)
 ```
 
-The closed form gives J = 6. On the minimum-time problem, the objective is the final time.
+The closed form gives $J = 6$. On the minimum-time problem, the objective is the final time.
 
 ```@example main
 @assert isapprox(objective(sol), 6; atol=1e-3)                          # hide
@@ -215,7 +220,7 @@ The closed form gives J = 6. On the minimum-time problem, the objective is the f
 nothing                                                                 # hide
 ```
 
-## Did it converge
+## Did it converge?
 
 `successful` says whether the solver reported success. `status` and `message` give its
 verdict, `iterations` and `constraints_violation` two figures to judge it by:
@@ -264,7 +269,7 @@ subject of [Initial guess](@ref solve-initial-guess) and [Options](@ref solve-op
 
 The Lagrange multipliers of the constraints measure how much the cost would change if a
 constraint were relaxed (for `→ max`, the multipliers are those of the equivalent
-minimisation of the opposite cost). A constraint with a [label](@ref modelling-abstract-syntax) is read
+minimisation of the opposite cost). A constraint with a [label](@ref modelling-abstract-syntax-labels) is read
 with `dual(sol, ocp, :label)`. For a boundary or a variable constraint, the multiplier is a
 number or a vector:
 
@@ -272,14 +277,14 @@ number or a vector:
 dual(sol_free, ocp_free, :tf_pos)
 ```
 
-The constraint t_f ≥ 0 is inactive, so its multiplier is zero.
+The constraint $t_f \ge 0$ is inactive, so its multiplier is zero.
 
 ```@repl main
 dual(sol_free, ocp_free, :start)
 ```
 
-The multiplier of the initial condition x(0) = x₀ is the initial costate p(t₀). Here the
-costate is p(t) = (4/3, 1 − 4t/3) on the first arc, so p(0) = (4/3, 1).
+The multiplier of the initial condition $x(0) = x_0$ is the initial costate $p(t_0)$. Here the
+costate is $p(t) = (4/3, 1 - 4t/3)$ on the first arc, so $p(0) = (4/3, 1)$.
 
 ```@example main
 @assert isapprox(dual(sol_free, ocp_free, :tf_pos), 0; atol=1e-8)       # hide
@@ -288,7 +293,7 @@ nothing                                                                  # hide
 ```
 
 For a path constraint, the multiplier is a function of time. It is nonzero only where the
-constraint is active: the control bound while u = ±1, the speed bound while coasting.
+constraint is active: the control bound while $u = \pm 1$, the speed bound while coasting.
 
 ```@repl main
 μ_u = dual(sol_free, ocp_free, :u_box);
@@ -318,8 +323,8 @@ nothing                                                                # hide
     equality, has a signed one, positive where the upper bound is active and negative where
     the lower bound is.
 
-    Above, u = 1 on the first arc, so μ_u > 0, u = −1 on the last one, so μ_u < 0, and the
-    speed bound is active while coasting, so μ_v > 0 there.
+    Above, $u = 1$ on the first arc, so $\mu_u > 0$, $u = -1$ on the last one, so $\mu_u < 0$, and the
+    speed bound is active while coasting, so $\mu_v > 0$ there.
 
     The multipliers of the **path constraints**, those that are not boxes (such as
     `v(t) + u(t) ≤ 1`), are divided by the time step, whereas the multipliers of box
@@ -353,7 +358,7 @@ variable_constraints_ub_dual(sol_free)
 The multipliers of the path constraints (boxes excluded) and of the boundary constraints,
 together:
 `path_constraints_dual(sol)` is a function of time, `boundary_constraints_dual(sol)` a vector,
-here with the 4 boundary conditions of `ocp_free` (x(0) = x₀ counts for two).
+here with the 4 boundary conditions of `ocp_free` ($x(0) = x_0$ counts for two).
 
 ```@repl main
 boundary_constraints_dual(sol_free)
@@ -392,7 +397,7 @@ model(sol) === ocp
 The Hamiltonian [flow](@ref flows-overview) of a problem, built with a control law of the
 state and the costate, returns a `Solution` too (other flows return their own trajectories,
 see [Simulation](@ref flows-simulation)). Here the flow of the energy problem, with the
-control u = p₂ given by the maximum principle, from the initial costate p(0) = (12, 6):
+control $u = p_2$ given by the maximum principle, from the initial costate $p(0) = (12, 6)$:
 
 ```@repl main
 using OrdinaryDiffEqTsit5

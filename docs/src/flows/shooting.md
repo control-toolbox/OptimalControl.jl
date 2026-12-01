@@ -65,8 +65,8 @@ ocp = @def begin
     tf → min
 end
 
-f_max = Flow(ocp, (x, p, v) -> 1; label="u = +1")
-f_min = Flow(ocp, (x, p, v) -> -1; label="u = -1")
+f_plus = Flow(ocp, (x, p, v) -> 1; label="u = +1")
+f_minus = Flow(ocp, (x, p, v) -> -1; label="u = -1")
 nothing # hide
 ```
 
@@ -92,8 +92,8 @@ H = pseudo_hamiltonian(ocp)   # H(x, p, u, tf) = p₁v + p₂u
 
 function shoot!(s, ξ, _)
     p0, t1, tf = ξ[1:2], ξ[3], ξ[4]
-    x1, p1 = f_max(t0, x0, p0, t1; variable=tf, unsafe=true)
-    x2, p2 = f_min(t1, x1, p1, tf; variable=tf, unsafe=true)
+    x1, p1 = f_plus(t0, x0, p0, t1; variable=tf, unsafe=true)
+    x2, p2 = f_minus(t1, x1, p1, tf; variable=tf, unsafe=true)
     s[1:2] = x2 - xf             # target
     s[3] = p1[2]                 # switching function at t1
     s[4] = H(x2, p2, -1, tf) - 1 # transversality, free final time
@@ -128,7 +128,9 @@ A shooting method converges from a good initial guess, and the direct method pro
 
 - the initial costate is the costate of the direct solution at the initial time,
   `costate(sol)(t0)`: it is accurate to the step of the grid, which is enough for the
-  shooting to converge;
+  shooting to converge. When a more accurate guess is needed, the multiplier of the initial
+  condition, `dual(sol, ocp, :label)` for a labelled `x(t0) == x0`, gives $p(t_0)$ itself
+  (see [Dual variables](@ref results-solution-duals));
 - a switching time is where the switching function, evaluated on the costate of the direct
   solution, changes sign;
 - the final time, and the other variables, are `variable(sol)`.
@@ -194,7 +196,7 @@ s
 returns the pair `(x, p)` (see [Multi-phase flows](@ref flows-multi-phase)):
 
 ```@repl main
-f_bb = f_max * (t1_s, f_min);
+f_bb = f_plus * (t1_s, f_minus);
 xf_s, pf_s = f_bb(t0, x0, p0_s, tf_s; variable=tf_s);
 xf_s
 ```

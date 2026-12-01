@@ -7,11 +7,11 @@
 For a control-affine system
 
 ```math
-\dot q(t) = f_0(q(t)) + u(t)\, f_1(q(t)), \qquad u(t) \in [u_{\min}, u_{\max}],
+\dot q(t) = F_0(q(t)) + u(t)\, F_1(q(t)), \qquad u(t) \in [u_{\min}, u_{\max}],
 ```
 
-the pseudo-Hamiltonian is $H = H_0 + u H_1$, where $H_i(q, p) = \langle p, f_i(q) \rangle$ are
-the Hamiltonian lifts of the vector fields $f_0$ and $f_1$. The maximising control is given by
+the pseudo-Hamiltonian is $H = H_0 + u H_1$, where $H_i(q, p) = \langle p, F_i(q) \rangle$ are
+the Hamiltonian lifts of the vector fields $F_0$ and $F_1$. The maximising control is given by
 the sign of the **switching function** $H_1$. When $H_1$ vanishes on a time interval, the arc
 is **singular**: the maximisation does not give the control, which is computed by
 differentiating $H_1$ along the extremal.
@@ -93,8 +93,8 @@ round. It is not active at the solution, so the indirect method, which ignores i
 same solution. The system is control-affine, with
 
 ```math
-f_0(q) = \begin{pmatrix} \cos\theta \\ \sin\theta + x \\ 0 \end{pmatrix}, \qquad
-f_1(q) = \begin{pmatrix} 0 \\ 0 \\ 1 \end{pmatrix}.
+F_0(q) = \begin{pmatrix} \cos\theta \\ \sin\theta + x \\ 0 \end{pmatrix}, \qquad
+F_1(q) = \begin{pmatrix} 0 \\ 0 \\ 1 \end{pmatrix}.
 ```
 
 ## Direct method
@@ -193,7 +193,7 @@ u_s = \frac{p_2 \sin\theta}{p_1 \cos\theta + p_2 \sin\theta} .
     ```
 
     This matrix has determinant $-1$, so $p_1 = p_2 = 0$, and with $p_3 = 0$, $p = 0$. Then
-    $H = 0$, which is impossible: for a minimum-time problem, $H = 1$ along the extremal.
+    $H = 0$, which is impossible: for a minimum-time problem, $\mathbf{H} = 1$ along the extremal.
 
 **Simplification.** Multiply the numerator and the denominator by $\sin\theta$, and use
 $p_1 \sin\theta = p_2 \cos\theta$ in the denominator:
@@ -260,8 +260,8 @@ nothing # hide
 
 There are five unknowns, $p_0 \in \mathbb{R}^3$, the initial heading $\theta_0$ and the final
 time $t_f$, and five conditions: the target (two equations), the transversality conditions of
-the headings, and the transversality condition of the final time, $H(t_f) = 1$, where
-$H(t_f) = H_0(t_f)$ since $p_3(t_f) = 0$:
+the headings, and the transversality condition of the final time, $\mathbf{H}(t_f) = 1$, where
+$\mathbf{H}(t_f) = H_0(t_f)$ since $p_3(t_f) = 0$:
 
 ```@example main
 function shoot!(s, ξ, _)

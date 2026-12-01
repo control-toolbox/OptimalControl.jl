@@ -452,7 +452,7 @@ nothing                                                     # hide
 
 ## Costate and multipliers
 
-There is currently no way to seed the costate or the multipliers — only state, control, and variable accept an initial guess. How the costate and the constraint multipliers start is then left to the solver, and depends on which one you use.
+There is currently no way to seed the costate or the multipliers — only state, control, and variable accept an initial guess. How the costate and the constraint multipliers start is then left to the solver, and depends on which one you use ([#1083](https://github.com/control-toolbox/OptimalControl.jl/issues/1083)).
 
 ## `init` or `initial_guess`
 

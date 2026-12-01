@@ -298,11 +298,11 @@ function defined beforehand):
 
 ```@example abs
 @def begin
-    p ∈ R, variable                 # parameter to estimate
+    λ ∈ R, variable                 # parameter to estimate
     t ∈ [0, 10], time
     x ∈ R, state
     x(0) == 2.0
-    ẋ(t) == p * x(t)                # dynamics depends on p
+    ẋ(t) == λ * x(t)                # dynamics depends on λ
     ∫((x(t) - data(t))^2) → min     # fit to observed data
 end
 nothing # hide
@@ -327,8 +327,9 @@ nothing # hide
 There is no dedicated syntax for "no control": omitting the control declaration entirely *is*
 the syntax — do not declare a dummy `u ∈ R, control` with `u(t) == 0`, and never write
 `control!(pre, 0)` on the [functional API](@ref modelling-functional-api), which is rejected
-as an error. See [Control-free problems](@ref modelling-without-control) for the full
-worked examples above, solved by both the direct and the indirect method.
+as an error. See [Control-free problems](@ref modelling-without-control) for how to solve
+them, and [Parameter estimation without a control](@ref examples-control-free) for the two
+problems above, solved by both the direct and the indirect method.
 
 ## [Dynamics](@id modelling-abstract-syntax-dynamics)
 
@@ -336,7 +337,7 @@ worked examples above, solved by both the direct and the indirect method.
 :( ∂($x)($t) == $e1 )
 ```
 
-The dynamics is given in the standard vectorial ODE form:
+The dynamics are given in the standard vectorial ODE form:
 
 ```math
     \dot{x}(t) = f([t,]\; x(t)\; [, u(t)]\; [, v])
@@ -403,12 +404,12 @@ nothing # hide
 ```
 
 !!! note
-    The vector fields `F₀` and `F₁` are defined after the block: functions are only called when the dynamics is evaluated, during `solve` (see [Structure of a definition](@ref modelling-abstract-syntax-structure)).
+    The vector fields `F₀` and `F₁` are defined after the block: functions are only called when the dynamics are evaluated, during `solve` (see [Structure of a definition](@ref modelling-abstract-syntax-structure)).
 
 While it is also possible to declare the dynamics component after component (see below), one may equivalently use *aliases* (check the relevant [aliases](@ref modelling-abstract-syntax-aliases) section below):
 
 ```@example abs
-@def damped_integrator begin
+damped_integrator = @def begin
     tf ∈ R, variable
     t ∈ [0, tf], time
     x = (q, v) ∈ R², state
@@ -430,7 +431,7 @@ nothing # hide
 The dynamics can also be declared coordinate by coordinate. The previous example can be written as
 
 ```@example abs
-@def damped_integrator begin
+damped_integrator = @def begin
     tf ∈ R, variable
     t ∈ [0, tf], time
     x = (q, v) ∈ R², state
@@ -454,7 +455,7 @@ nothing # hide
 
 Admissible constraints can be
 
-- of five types: boundary, variable, control, state, mixed (the last three are *path* constraints, that is, constraints evaluated at all times);
+- of five types: boundary, variable, control, state, mixed (the last three are *path* constraints, that is, constraints evaluated at all times; a model stores the mixed ones with the type `:path`, see [Inspect a problem](@ref modelling-inspect-constraints));
 - box constraints (a range on a single component, such as `x₂(t) ≤ 1`) or general ones (any expression, such as `u(t)^2`);
 - equalities or (one- or two-sided) inequalities.
 
@@ -708,7 +709,7 @@ Quite readily, Mayer and Lagrange costs can be combined into general Bolza costs
 
 ```@example abs
 @def begin
-    p = (t0, tf) ∈ R², variable
+    w = (t0, tf) ∈ R², variable
     t ∈ [t0, tf], time
     x = (q, v) ∈ R², state
     u ∈ R, control
@@ -724,7 +725,7 @@ nothing # hide
 
     ```@repl abs
     @def begin
-        p = (t0, tf) ∈ R², variable
+        w = (t0, tf) ∈ R², variable
         t ∈ [t0, tf], time
         x = (q, v) ∈ R², state
         u ∈ R, control
@@ -737,7 +738,7 @@ nothing # hide
 
     ```@example abs
     @def begin
-        p = (t0, tf) ∈ R², variable
+        w = (t0, tf) ∈ R², variable
         t ∈ [t0, tf], time
         x = (q, v) ∈ R², state
         u ∈ R, control
@@ -788,7 +789,7 @@ nothing # hide
     ```
 
 !!! warning
-    The dynamics of an OCP is a constraint: use `==`, not a single `=`, which defines an alias. The error says so:
+    The dynamics of an OCP are a constraint: use `==`, not a single `=`, which defines an alias. The error says so:
 
     ```@repl abs
     double_integrator = @def begin
@@ -811,7 +812,7 @@ names the constraint, for instance to retrieve its multiplier with
 label `:eq1`:
 
 ```@example abs
-@def damped_integrator begin
+damped_integrator = @def begin
     tf ∈ R, variable
     t ∈ [0, tf], time
     x = (q, v) ∈ R², state
@@ -903,5 +904,5 @@ nothing                                                                         
 
 - [Formulation](@ref modelling-formulation) — the mathematics this syntax encodes.
 - [Functional API](@ref modelling-functional-api) — build the same model without the macro.
-- [Control-free problems](@ref modelling-without-control) — the control-free case, worked in full.
+- [Control-free problems](@ref modelling-without-control) — the control-free case.
 - [Inspect a problem](@ref modelling-inspect) — read a built model back.
