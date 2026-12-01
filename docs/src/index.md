@@ -88,19 +88,17 @@ That is the whole program — model, solve, plot. Each step has its own guide:
 
 ## Where to go next
 
+The sections below follow the sidebar.
+
 | Section | What's there |
 | :--- | :--- |
-| [Getting started](@ref getting-started-installation) | Install, solve your first problem, then a longer guided tour covering both the direct and indirect methods. |
-| [Modelling](@ref modelling-formulation) | The `@def` DSL, the macro-free functional API, control-free (parameter estimation) problems, problem introspection, and the discretised problem and its NLP. |
-| [Solve (direct)](@ref solve-overview) | Discretise-and-transcribe methods: choosing a strategy, initial guesses, options, explicit mode, GPU. |
-| [Results](@ref results-solution) | Read a `Solution` — trajectories, costate, duals, status — plot it, save it, reload it. |
-| [Flows (indirect)](@ref flows-overview) | The Pontryagin Maximum Principle as code: build, integrate, and shoot with Hamiltonian flows. |
-| [Geometry](@ref geometry-overview) | The Lie-theoretic tools (`Lift`, `ad`, `Poisson`, `@Lie`) behind singular-control problems. |
-| [Examples](@ref examples-gallery) | A gallery of complete problems worked end to end, direct and indirect, from energy minimisation to state constraints. |
-| [API reference](@ref api-modelling) | Every re-exported symbol, organised by theme. |
-| [Errors](@ref errors) | The exceptions OptimalControl raises, and how to read them. |
-| [Migrating from v2.0](@ref migration) | What changed since v2.0 and how to update your code. |
-| [About](@ref about) | Why this package, how to contribute, how it is tested, and the environment of this site. |
+| [Getting started](@ref getting-started-installation) | Install, solve [your first problem](@ref getting-started-first-problem), take the [guided tour](@ref getting-started-guided-tour) through the direct and indirect methods, then browse the [example gallery](@ref examples-gallery): complete problems worked end to end. |
+| [Modelling](@ref modelling-formulation) | The [formulation](@ref modelling-formulation) of a problem and its notation, written with [`@def`](@ref modelling-abstract-syntax) or the [functional API](@ref modelling-functional-api); [control-free problems](@ref modelling-without-control) (parameter estimation); [reading a problem back](@ref modelling-inspect) and [its Hamiltonians](@ref modelling-hamiltonians); the [discretised problem and its NLP](@ref modelling-discretisation); prompts to [model with an AI assistant](@ref modelling-with-ai). |
+| [Solve (direct)](@ref solve-overview) | Discretise and solve: [choosing a method](@ref solve-choosing-a-method) (discretiser, modeller, solver, CPU or GPU), [options](@ref solve-options), [explicit mode](@ref solve-explicit-mode), [initial guess](@ref solve-initial-guess), [GPU](@ref solve-gpu). |
+| [Results](@ref results-solution) | Read a [`Solution`](@ref results-solution) — trajectories, costate, duals, status — plot it with [Plots](@ref results-plot) or [Makie](@ref results-plot-makie), [save and reload it](@ref results-save-load). |
+| [Flows (indirect)](@ref flows-overview) | Hamiltonian flows [from a problem](@ref flows-from-ocp) or [from Hamiltonians](@ref flows-from-hamiltonians), [shooting](@ref flows-shooting), [multi-phase flows](@ref flows-multi-phase) and [constrained arcs](@ref flows-constrained-arcs), plain [simulation](@ref flows-simulation) of a controlled system, and the [accessors](@ref flows-accessors) of a flow. |
+| [Geometry](@ref geometry-overview) | The [lift](@ref geometry-lift), [Lie derivatives and brackets](@ref geometry-ad), [Poisson brackets](@ref geometry-poisson) and the [`@Lie` macro](@ref geometry-lie-macro), used to compute singular controls; their [AD backend](@ref geometry-ad-backend). |
+| [Reference](@ref api-levels) | The [API reference](@ref api-levels), from its three levels of access to each re-exported symbol by theme; the [errors](@ref errors) OptimalControl raises; [migrating from v2.0](@ref migration); [about](@ref about) the package — motivation, contributing, testing, and the environment of this site. |
 
 ## [Beyond this site](@id home-beyond)
 
