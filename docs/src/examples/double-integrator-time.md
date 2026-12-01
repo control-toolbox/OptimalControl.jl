@@ -131,7 +131,7 @@ target, the switch, and the transversality condition. The final time is a variab
 problem, so it is passed to the flows when they are called, by the keyword `variable=tf`:
 
 ```@example main
-H = hamiltonian(f_min)   # Hamiltonian of the last arc, H(x, p, tf)
+h = hamiltonian(f_min)   # Hamiltonian of the last arc, h(x, p, tf)
 
 function shoot!(s, ξ, _)
     p0, t1, tf = ξ[1:2], ξ[3], ξ[4]
@@ -139,7 +139,7 @@ function shoot!(s, ξ, _)
     x2, p2 = f_min(t1, x1, p1, tf; variable=tf)
     s[1:2] = x2 - xf             # target
     s[3] = p1[2]                 # switching function at t1
-    s[4] = H(x2, p2, tf) - 1     # transversality, free final time
+    s[4] = h(x2, p2, tf) - 1     # transversality, free final time
     return nothing
 end
 nothing # hide

@@ -86,10 +86,10 @@ using Plots
 plot(sol)
 ```
 
-The figure shows the state $(q, v)$, the costate $(p_q, p_v)$ and the control $u$. The wagon
+The figure shows the state $(q, v)$, the costate $(p_1, p_2)$ and the control $u$. The wagon
 accelerates, then brakes: the velocity peaks at mid-time and the control decreases linearly
 from about $6$ to about $-6$. The costate comes from the multipliers of the discretised
-problem: $p_q$ is constant and $p_v$ coincides with the control, as the maximum principle
+problem: $p_1$ is constant and $p_2$ coincides with the control, as the maximum principle
 predicts (see the energy example below).
 
 The solution also carries the cost and a few solver diagnostics:

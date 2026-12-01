@@ -150,15 +150,15 @@ u_s = -\frac{H_{001}}{H_{101}}, \qquad \text{where } H_{101} \neq 0.
 
 For example, take the vehicle of [Singular control](@ref examples-singular-control):
 $\dot x = \cos\theta$, $\dot y = \sin\theta + x$, $\dot\theta = u$, so
-$H_0 = p_x \cos\theta + p_y (\sin\theta + x)$ and $H_1 = p_\theta$. Then
+$H_0 = p_1 \cos\theta + p_2 (\sin\theta + x)$ and $H_1 = p_3$. Then
 
 ```math
-H_{01} = p_x \sin\theta - p_y \cos\theta, \qquad
-H_{001} = -p_y \sin\theta, \qquad
-H_{101} = p_x \cos\theta + p_y \sin\theta .
+H_{01} = p_1 \sin\theta - p_2 \cos\theta, \qquad
+H_{001} = -p_2 \sin\theta, \qquad
+H_{101} = p_1 \cos\theta + p_2 \sin\theta .
 ```
 
-On the singular arc, $p_\theta = 0$ and $p_y = p_x \tan\theta$, and the formula gives
+On the singular arc, $p_3 = 0$ and $p_2 = p_1 \tan\theta$, and the formula gives
 $u_s = \sin^2\theta$:
 
 ```@example main

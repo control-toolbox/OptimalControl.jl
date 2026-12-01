@@ -95,7 +95,7 @@ Minimise $t_f$ for $\ddot q = u$, $u \in [-1, 1]$, from $(q, v) = (-1, 0)$ to $(
 With $p^0 = -1$, $H = p_1 v + p_2 u$ is maximised by $u = \operatorname{sign}(p_2)$. Here
 $p_1$ is constant and $p_2 = p_2(0) - p_1 t$, so there is one switch, where $p_2$ vanishes.
 By symmetry it happens at $t_f/2$, and the target gives $t_1 = 1$, $t_f = 2$. The
-transversality condition $H(t_f) = 1$ for the Mayer cost $t_f$ (see
+transversality condition $\mathbf{H}(t_f) = 1$ for the Mayer cost $t_f$ (see
 [Notation and conventions](@ref modelling-formulation-conventions)), at $u = -1$ and
 $v(t_f) = 0$, gives $p_2(t_f) = -1$, so $p(0) = (1, 1)$.
 

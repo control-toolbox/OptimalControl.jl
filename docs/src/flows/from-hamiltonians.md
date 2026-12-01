@@ -48,8 +48,8 @@ $\vec{\mathbf{H}} = (\nabla_p \mathbf{H}, -\nabla_x \mathbf{H})$ is computed by 
 differentiation:
 
 ```@repl main
-H(x, p) = p[1] * x[2] + p[2]^2 / 2;
-f_h = Flow(Hamiltonian(H));
+h(x, p) = p[1] * x[2] + p[2]^2 / 2;
+f_h = Flow(Hamiltonian(h));
 xf, pf = f_h(t0, x0, p0, tf)
 ```
 
@@ -58,8 +58,8 @@ xf, pf = f_h(t0, x0, p0, tf)
 nothing                                                                        # hide
 ```
 
-A Hamiltonian is `H(x, p)` by default. If it depends on time, write `H(t, x, p)` and declare
-it with `Hamiltonian(H; is_autonomous=false)`; if it depends on a variable, `H(x, p, v)`
+A Hamiltonian is `h(x, p)` by default. If it depends on time, write `h(t, x, p)` and declare
+it with `Hamiltonian(h; is_autonomous=false)`; if it depends on a variable, `h(x, p, v)`
 with `is_variable=true`. Without the declaration, the call fails with a `MethodError`.
 
 ## From a Hamiltonian vector field
@@ -81,9 +81,9 @@ differentiation. This is what [From an OCP](@ref flows-from-ocp) does, with the
 pseudo-Hamiltonian read from the problem.
 
 ```@repl main
-Hp(x, p, u) = p[1] * x[2] + p[2] * u - u^2 / 2;
+H(x, p, u) = p[1] * x[2] + p[2] * u - u^2 / 2;
 law(x, p) = p[2];
-f_hp = Flow(PseudoHamiltonian(Hp), DynClosedLoop(law));
+f_hp = Flow(PseudoHamiltonian(H), DynClosedLoop(law));
 f_hp(t0, x0, p0, tf)
 ```
 
@@ -170,9 +170,9 @@ f_prob(0, [1.0], 1; variable=2)
 
 | Constructor | You give | Automatic differentiation | Point call returns |
 | :--- | :--- | :--- | :--- |
-| `Flow(Hamiltonian(H))` | $\mathbf{H}(x, p)$ | yes | `(x(tf), p(tf))` |
+| `Flow(Hamiltonian(h))` | $\mathbf{H}(x, p)$ | yes | `(x(tf), p(tf))` |
 | `Flow(HamiltonianVectorField(Hv))` | $(\nabla_p \mathbf{H}, -\nabla_x \mathbf{H})$ | no | `(x(tf), p(tf))` |
-| `Flow(PseudoHamiltonian(Hp), law)` | $H(x, p, u)$ and $u(x, p)$ | yes | `(x(tf), p(tf))` |
+| `Flow(PseudoHamiltonian(H), law)` | $H(x, p, u)$ and $u(x, p)$ | yes | `(x(tf), p(tf))` |
 | `Flow(PseudoHamiltonianVectorField(Hpv), law)` | $(\nabla_p H, -\nabla_x H)$ and $u(x, p)$ | no | `(x(tf), p(tf))` |
 | `Flow(VectorField(f))` | $f(x)$ | no | `x(tf)` |
 | `Flow(ODEFunction(f!))`, `Flow(ODEProblem(…))` | a SciML function or problem | no | `x(tf)` |

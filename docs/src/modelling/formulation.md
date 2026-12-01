@@ -179,6 +179,11 @@ for a Mayer term $g$ that depends on $v$ and no boundary condition that involves
 instance, with the cost term $\omega^2$ and $p^0 = -1$, $p_\omega(t_f) = -2\omega$ (the same
 for $\max(-\omega^2)$, where $p^0 = +1$).
 
+**Components.** The components of the costate are numbered, $p = (p_1, \ldots, p_n)$, whatever
+the names of the state components. The running example of the documentation, the double
+integrator, names its state $x = (q, v)$, with $v$ a velocity: its costate is $(p_1, p_2)$, and
+$p_v$ always means the costate of the variable.
+
 ## See also
 
 - [Abstract syntax (`@def`)](@ref modelling-abstract-syntax) — write this formulation directly as Julia code.

@@ -42,8 +42,8 @@ computes. The boundary and transversality conditions then turn "integrate the fl
 ## From the PMP to a flow
 
 You supply the control law, worked out by hand, and `Flow` builds the Hamiltonian flow. For
-the energy-minimal double integrator below, $H = p_q v + p_v u - u^2/2$ is maximised by
-$u = p_v$, the second costate component: the control law is `(x, p) -> p[2]`.
+the energy-minimal double integrator below, $H = p_1 v + p_2 u - u^2/2$ is maximised by
+$u = p_2$, the second costate component: the control law is `(x, p) -> p[2]`.
 [From an OCP](@ref flows-from-ocp) explains how `Flow(ocp, law)` reads the dynamics and the
 cost from the problem.
 

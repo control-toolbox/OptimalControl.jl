@@ -40,8 +40,8 @@ nothing # hide
 $\mathbf{H}(x, p) = H(x, p, u(x, p)) = p_1 v + p_2^2/2$:
 
 ```@repl main
-H = hamiltonian(f)
-H(x, p)   # 12 × 0 + 6²/2
+h = hamiltonian(f)
+h(x, p)   # 12 × 0 + 6²/2
 ```
 
 This is the Hamiltonian that [`hamiltonian(ocp, u)`](@ref modelling-hamiltonians) builds from
@@ -69,21 +69,21 @@ Hv(x, p)
 passed:
 
 ```@repl main
-Hp = pseudo_hamiltonian(f)
+H = pseudo_hamiltonian(f)
 u = control_law(f)
 u(x, p)
-Hp(x, p, u(x, p))
+H(x, p, u(x, p))
 ```
 
 ```@example main
-@assert H(x, p) == 18 && Hp(x, p, 6) == 18 && u(x, p) == 6                       # hide
+@assert h(x, p) == 18 && H(x, p, 6) == 18 && u(x, p) == 6                       # hide
 @assert all(Hv(x, p) .≈ ([0, 6], [0, -12]))                                      # hide
-@assert H(0.0, x, p, nothing) == 18 && u(0.0, x, p, nothing) == 6            # hide
+@assert h(0.0, x, p, nothing) == 18 && u(0.0, x, p, nothing) == 6            # hide
 nothing                                                                          # hide
 ```
 
 These functions take the short form of their arguments, as above, or the full form with the
-time and the variable: `H(t, x, p, v)`, `Hv(t, x, p, v)`, `Hp(t, x, p, u, v)`,
+time and the variable: `h(t, x, p, v)`, `Hv(t, x, p, v)`, `H(t, x, p, u, v)`,
 `u(t, x, p, v)`, with `v = nothing` for a problem without a variable: the argument is then
 ignored (see [Notation and conventions](@ref modelling-formulation-conventions)).
 
@@ -97,20 +97,20 @@ $H$ take the short form, `(x, p)` and `(x, p, u)`, or the full form, `(t, x, p, 
 `(t, x, p, u, v)`:
 
 ```@repl main
-∇H = hamiltonian_gradient(f);
-∇H(x, p)   # (∇ₓH, ∇ₚH) = ((0, 12), (0, 6))
+∇h = hamiltonian_gradient(f);
+∇h(x, p)   # (∇ₓh, ∇ₚh) = ((0, 12), (0, 6))
 ```
 
 ```@repl main
-∇Hp = pseudo_hamiltonian_gradient(f);
-∇Hp(x, p, u(x, p))   # the same, at u = p₂
+∇H = pseudo_hamiltonian_gradient(f);
+∇H(x, p, u(x, p))   # the same, at u = p₂
 ```
 
 ```@example main
-@assert all(∇H(x, p) .≈ ([0, 12], [0, 6]))                    # hide
-@assert all(∇H(0.0, x, p, nothing) .≈ ([0, 12], [0, 6]))    # hide
-@assert all(∇Hp(x, p, 6.0) .≈ ([0, 12], [0, 6]))              # hide
-@assert all(∇Hp(0.0, x, p, 6.0, nothing) .≈ ([0, 12], [0, 6]))   # hide
+@assert all(∇h(x, p) .≈ ([0, 12], [0, 6]))                    # hide
+@assert all(∇h(0.0, x, p, nothing) .≈ ([0, 12], [0, 6]))    # hide
+@assert all(∇H(x, p, 6.0) .≈ ([0, 12], [0, 6]))              # hide
+@assert all(∇H(0.0, x, p, 6.0, nothing) .≈ ([0, 12], [0, 6]))   # hide
 nothing                                                       # hide
 ```
 
@@ -129,8 +129,8 @@ What a flow can give back depends on what it was built from:
 
 | Flow built from | `hamiltonian` | `hamiltonian_vector_field` | `pseudo_hamiltonian`, `control_law` | `vector_field` |
 | :--- | :-: | :-: | :-: | :-: |
-| `ocp, law` with a law `u(x, p)`, or `PseudoHamiltonian(Hp), law` | ✓ | ✓ | ✓ | ✓ |
-| `Hamiltonian(H)` | ✓ | ✓ | ✗ | ✓ |
+| `ocp, law` with a law `u(x, p)`, or `PseudoHamiltonian(H), law` | ✓ | ✓ | ✓ | ✓ |
+| `Hamiltonian(h)` | ✓ | ✓ | ✗ | ✓ |
 | `HamiltonianVectorField(Hv)` | ✗ | ✓ | ✗ | ✓ |
 | `VectorField(f)`, `ControlledVectorField(f), law`, `ocp, OpenLoop(…)` | ✗ | ✗ | ✗ | ✓ |
 

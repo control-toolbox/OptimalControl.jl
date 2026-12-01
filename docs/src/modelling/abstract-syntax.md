@@ -298,11 +298,11 @@ function defined beforehand):
 
 ```@example abs
 @def begin
-    p ∈ R, variable                 # parameter to estimate
+    λ ∈ R, variable                 # parameter to estimate
     t ∈ [0, 10], time
     x ∈ R, state
     x(0) == 2.0
-    ẋ(t) == p * x(t)                # dynamics depends on p
+    ẋ(t) == λ * x(t)                # dynamics depends on λ
     ∫((x(t) - data(t))^2) → min     # fit to observed data
 end
 nothing # hide
@@ -708,7 +708,7 @@ Quite readily, Mayer and Lagrange costs can be combined into general Bolza costs
 
 ```@example abs
 @def begin
-    p = (t0, tf) ∈ R², variable
+    w = (t0, tf) ∈ R², variable
     t ∈ [t0, tf], time
     x = (q, v) ∈ R², state
     u ∈ R, control
@@ -724,7 +724,7 @@ nothing # hide
 
     ```@repl abs
     @def begin
-        p = (t0, tf) ∈ R², variable
+        w = (t0, tf) ∈ R², variable
         t ∈ [t0, tf], time
         x = (q, v) ∈ R², state
         u ∈ R, control
@@ -737,7 +737,7 @@ nothing # hide
 
     ```@example abs
     @def begin
-        p = (t0, tf) ∈ R², variable
+        w = (t0, tf) ∈ R², variable
         t ∈ [t0, tf], time
         x = (q, v) ∈ R², state
         u ∈ R, control
