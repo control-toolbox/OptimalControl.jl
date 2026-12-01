@@ -482,7 +482,7 @@ end
 # In control-toolbox we systematically pair the direct method with the **indirect** one, based on Pontryagin's Maximum Principle (PMP). With the pseudo-Hamiltonian
 #
 # ```math
-# H(x,p,u) = p\,f(x,u) + p^0 f^0(x,u) \qquad (\text{normal case } p^0 = -1),
+# H(x, p, u) = p \cdot f(x, u) + p^0 f^0(x, u) \qquad (\text{normal case } p^0 = -1),
 # ```
 #
 # the indirect method proceeds in three steps.

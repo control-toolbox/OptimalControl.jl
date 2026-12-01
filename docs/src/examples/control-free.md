@@ -92,6 +92,9 @@ $p^0 = -1$ (see [Notation and conventions](@ref modelling-formulation-convention
 H(t, x, p, \lambda) = p \lambda x - \big(x - x_{\text{obs}}(t)\big)^2 .
 ```
 
+With no control to maximise over, it is at once the pseudo-Hamiltonian $H$ and the
+Hamiltonian $\mathbf{H}$ of the conventions, and we write it $H$.
+
 The parameter $\lambda$ is treated as a state with zero dynamics, $\dot\lambda = 0$, and its
 own costate $p_\lambda$. The **augmented system**, with state $(x, \lambda)$ and costate
 $(p, p_\lambda)$, is
