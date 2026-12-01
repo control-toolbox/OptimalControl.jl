@@ -168,7 +168,7 @@ of the default grid.
 nothing                                                                          # hide
 ```
 
-## Notes
+## See also
 
 - [MINPACK.jl](@extref Tutorials Resolution-of-the-shooting-equation) can replace
   NonlinearSolve to solve the shooting equations.

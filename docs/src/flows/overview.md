@@ -47,7 +47,7 @@ $u = p_2$, the second costate component: the control law is `(x, p) -> p[2]`.
 [From an OCP](@ref flows-from-ocp) explains how `Flow(ocp, law)` reads the dynamics and the
 cost from the problem.
 
-## Three things this section does
+## [Three things this section does](@id flows-overview-map)
 
 - **Indirect solving** — [From an OCP](@ref flows-from-ocp), [Shooting](@ref flows-shooting),
   [Multi-phase flows](@ref flows-multi-phase), [Constrained arcs](@ref flows-constrained-arcs).
@@ -146,7 +146,7 @@ The options used most are `alg` (the ODE algorithm, `Tsit5()` by default), `relt
 `abstol` (`1e-8` each by default), `saveat` (the times at which to save the trajectory) and
 `dense` (dense output, `:auto` by default: `false` for a point call, `true` for a trajectory
 call). Pass them as keywords when you build a flow, for example
-`Flow(ocp, law; reltol=1e-10, alg=Tsit5())`. See [Plot](@ref results-plot-flow) for the
+`Flow(ocp, law; reltol=1e-10, alg=Tsit5())`. See [Plot with Plots](@ref results-plot-flow) for the
 grid of a trajectory and `saveat`.
 
 Another integrator only needs its package. Here the 9th-order Verner method, with tighter
@@ -209,16 +209,10 @@ arrays (`CuArray`). See the
 it supports. Called with host arrays, or without Mooncake loaded, the flow raises at the
 first call an error that names the cause.
 
-## Where to go
+## See also
 
-- [From an OCP](@ref flows-from-ocp) — the main path for indirect optimal control.
-- [Shooting](@ref flows-shooting) — the payoff: solve the boundary value problem.
-- [Multi-phase flows](@ref flows-multi-phase) and [Constrained arcs](@ref flows-constrained-arcs)
-  — assembling several arcs into one trajectory.
-- [Simulation](@ref flows-simulation) — no optimisation, just integration.
-- [From Hamiltonians](@ref flows-from-hamiltonians) — building blocks below
-  the OCP layer.
-- [Accessors](@ref flows-accessors) — inspection.
+The pages of this section are mapped in [Three things this section does](@ref flows-overview-map). Outside it:
+
 - [Solve overview](@ref solve-overview) — the direct-method counterpart to everything here.
 - [Geometry](@ref geometry-overview) — the Lie-theoretic tools some of these constructors build on.
 - [Notation and conventions](@ref modelling-formulation-conventions) — the signs and symbols

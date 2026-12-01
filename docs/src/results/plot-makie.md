@@ -85,7 +85,7 @@ Makie.plot(sol; layout=:group, control=:all)
 ```
 
 A problem with a box constraint on the control and a path constraint, the speed-limited
-thrust used on [Plot](@ref results-plot-constraints):
+thrust used on [Plot with Plots](@ref results-plot-constraints):
 
 ```@example main
 ocp_c = @def begin
@@ -160,8 +160,8 @@ background or the fonts, is set on the returned figure, whose panels are `Axis` 
 `plot`/`plot!` build a whole figure in one call — a convenience on top of the backend, not the
 backend itself. To add something of your own, reach into the figure and use Makie directly. A
 time-minimal problem makes this concrete: mark the control bounds and the switching time.
-From x(0) = (0, 1), the optimal control is u = −1, then u = +1: the final time is
-t_f = 1 + √2, and the switch happens at t = 1 + √2/2 ≈ 1.71, not at t_f/2.
+From $x(0) = (0, 1)$, the optimal control is $u = -1$, then $u = +1$: the final time is
+$t_f = 1 + \sqrt 2$, and the switch happens at $t = 1 + \sqrt 2/2 \approx 1.71$, not at $t_f/2$.
 
 ```@example main
 ocp_bb = @def begin
@@ -274,11 +274,11 @@ using GLMakie
 f = Makie.plot(sol)   # opens a window; unaffected otherwise
 ```
 
-## Flows
+## Plotting a flow
 
 The same call works on the solution of a [`Flow`](@ref) — see [Flows](@ref flows-overview)
-for how to build one. Here from the exact initial costate p(0) = (12, 6), as on
-[Plot](@ref results-plot-flow):
+for how to build one. Here from the exact initial costate $p(0) = (12, 6)$, as on
+[Plot with Plots](@ref results-plot-flow):
 
 ```@example main
 using OrdinaryDiffEqTsit5

@@ -173,7 +173,7 @@ functions of time of the solution are continuous on the left: `control(sol_bb)(1
 value before the switch, $+1$.
 
 The plot draws the switching times as vertical lines, and writes the labels of the phases on
-the control (see [Plot](@ref results-plot-switching) for the keywords that change this):
+the control (see [Plot with Plots](@ref results-plot-switching) for the keywords that change this):
 
 ```@example main
 plot(sol_bb)

@@ -98,7 +98,7 @@ objective(sol_f)
 ```
 
 Given by its label, the constraint also gets its multiplier in the solution of the flow,
-read with `dual` as for a direct solution (see [Solution](@ref results-solution)):
+read with `dual` as for a direct solution (see [Solution object](@ref results-solution)):
 $\mu = 2x = 0.2$ on the boundary arc, and $0$ off it. The direct method finds the same:
 
 ```@repl main

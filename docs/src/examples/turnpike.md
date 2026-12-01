@@ -31,8 +31,8 @@ state and the control are scalars, not vectors of length one:
 == @def
 
 ```@example main
-t0, tf = 0.0, 2.0
-x0, xf = 1.0, 0.5
+t0, tf = 0, 2
+x0, xf = 1, 0.5
 
 ocp = @def begin
     t ∈ [t0, tf], time

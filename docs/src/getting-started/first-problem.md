@@ -133,7 +133,7 @@ nothing                                                                       # 
 The [energy minimisation example](@ref examples-double-integrator-energy) derives this exact
 solution with the maximum principle and recovers it by indirect shooting.
 
-## Next
+## See also
 
 - [Choosing a method](@ref solve-choosing-a-method) — pick a different solver, modeler, or grid.
 - [Guided tour](@ref getting-started-guided-tour) — the same problem in more depth, plus the

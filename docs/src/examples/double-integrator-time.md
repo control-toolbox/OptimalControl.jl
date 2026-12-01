@@ -207,7 +207,7 @@ The two final times agree up to the discretisation error of the direct method:
 nothing # hide
 ```
 
-## Notes
+## See also
 
 - [Shooting](@ref flows-shooting) explains the method on this problem: which unknown goes
   with which condition, `unsafe=true`, and how to check that a zero of the shooting function

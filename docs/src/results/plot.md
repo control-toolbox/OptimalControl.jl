@@ -34,7 +34,7 @@ your own figure from the trajectories, see [Custom plots](@ref results-plot-cust
 
 ## Getting started
 
-We take the energy-minimal double integrator, whose solution is u(t) = 6 − 12t (see
+We take the energy-minimal double integrator, whose solution is $u(t) = 6 - 12t$ (see
 [Your first problem](@ref getting-started-first-problem)):
 
 ::: details The problem used on this page
@@ -209,8 +209,8 @@ sol_u = solve(ocp_u; display=false)
 nothing # hide
 ```
 
-The maximum principle gives u = p, with p₂ constant and ṗ₁ = −p₂. The final conditions
-then give u₁(t) = (16 − 6t)/13 and u₂ = 6/13, so the norm decreases from about 1.31 to 0.90:
+The maximum principle gives $u = p$, with $p_2$ constant and $\dot p_1 = -p_2$. The final conditions
+then give $u_1(t) = (16 - 6t)/13$ and $u_2 = 6/13$, so the norm decreases from about $1.31$ to $0.90$:
 
 ```@example main
 @assert isapprox(objective(sol_u), 8 / 13; atol=1e-4)                 # hide
@@ -233,7 +233,7 @@ plot(sol_u; control=:all, layout=:group)
 ## [Normalised time](@id results-plot-time)
 
 To compare solutions with different final times, `time=:normalize` (or `:normalise`) draws
-them against the normalised time s = (t − t₀)/(t_f − t₀) ∈ [0, 1]. Here the same linear-quadratic
+them against the normalised time $s = (t - t_0)/(t_f - t_0) \in [0, 1]$. Here the same linear-quadratic
 problem is solved for three final times:
 
 ```@example main
@@ -276,7 +276,7 @@ behaviour of linear-quadratic problems.
 
 ## [Constraints](@id results-plot-constraints)
 
-A minimum-time transfer, with the control in [−1, 1], and a thrust limited by the speed:
+A minimum-time transfer, with the control in $[-1, 1]$, and a thrust limited by the speed:
 u(t) + v(t) ≤ 1. This mixed constraint involves the state and the control, so it is a
 [path constraint](@ref modelling-formulation), not a box.
 
@@ -299,13 +299,13 @@ sol_c = solve(ocp_c; display=false)
 plot(sol_c, :state, :costate, :control, :path, :dual)
 ```
 
-The vehicle accelerates as hard as the thrust limit allows, u = 1 − v, so v(t) = 1 − e^{−t},
-then brakes at u = −1 until it stops. The `:path` panel shows u + v, equal to its bound 1 on
+The vehicle accelerates as hard as the thrust limit allows, $u = 1 - v$, so $v(t) = 1 - e^{-t}$,
+then brakes at $u = -1$ until it stops. The `:path` panel shows $u + v$, equal to its bound $1$ on
 the first arc, and the `:dual` panel its multiplier, nonzero on that arc only. The box bounds
 of the control are drawn on the control panel.
 
-Switching at t₁ and stopping at t_f = t₁ + v(t₁) requires q(t₁) + v(t₁)²/2 = 0, that is
-t₁ − v₁ + v₁²/2 = 1 with v₁ = 1 − e^{−t₁}. This gives t₁ ≈ 1.47 and t_f ≈ 2.24:
+Switching at $t_1$ and stopping at $t_f = t_1 + v(t_1)$ requires $q(t_1) + v(t_1)^2/2 = 0$, that is
+$t_1 - v_1 + v_1^2/2 = 1$ with $v_1 = 1 - e^{-t_1}$. This gives $t_1 \approx 1.47$ and $t_f \approx 2.24$:
 
 ```@repl main
 final_time(sol_c)
@@ -404,8 +404,8 @@ In Makie the same takes one more step, since a panel there is an `Axis`, not a s
 ## [Plotting a flow](@id results-plot-flow)
 
 The same `plot` call draws the solution of a [`Flow`](@ref) (see [Flows](@ref flows-overview)
-for how to build one). Here the flow of the energy problem, with the control u = p₂ given by
-the maximum principle, from the exact initial costate p(0) = (12, 6):
+for how to build one). Here the flow of the energy problem, with the control $u = p_2$ given by
+the maximum principle, from the exact initial costate $p(0) = (12, 6)$:
 
 ```@example main
 using OrdinaryDiffEqTsit5

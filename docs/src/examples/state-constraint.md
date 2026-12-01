@@ -572,7 +572,7 @@ plot!(plt_ind; subplot=1, legend=:best)   # one legend, on the first subplot
 The costate does not jump when the constraint is not active; $p_1$ jumps once at the touch
 point, and twice around the boundary arc, where the costate is zero.
 
-## Notes
+## See also
 
 - [Constrained arcs](@ref flows-constrained-arcs) explains the flows on a boundary arc, with
   another Bryson–Denham instance.

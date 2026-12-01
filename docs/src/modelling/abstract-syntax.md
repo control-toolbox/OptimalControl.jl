@@ -409,7 +409,7 @@ nothing # hide
 While it is also possible to declare the dynamics component after component (see below), one may equivalently use *aliases* (check the relevant [aliases](@ref modelling-abstract-syntax-aliases) section below):
 
 ```@example abs
-@def damped_integrator begin
+damped_integrator = @def begin
     tf ∈ R, variable
     t ∈ [0, tf], time
     x = (q, v) ∈ R², state
@@ -431,7 +431,7 @@ nothing # hide
 The dynamics can also be declared coordinate by coordinate. The previous example can be written as
 
 ```@example abs
-@def damped_integrator begin
+damped_integrator = @def begin
     tf ∈ R, variable
     t ∈ [0, tf], time
     x = (q, v) ∈ R², state
@@ -812,7 +812,7 @@ names the constraint, for instance to retrieve its multiplier with
 label `:eq1`:
 
 ```@example abs
-@def damped_integrator begin
+damped_integrator = @def begin
     tf ∈ R, variable
     t ∈ [0, tf], time
     x = (q, v) ∈ R², state
