@@ -182,44 +182,44 @@ nothing                                                                         
 
 ## A costate jump: a constraint of order two
 
-This is the Bryson–Denham problem: minimise
-$\frac12\int_0^1 u^2$ for $\ddot x_1 = u$, from $x(0) = (0, 1)$ to $x(1) = (0, -1)$, with
-$x_1 \le l = 1/9$:
+This is the Bryson–Denham problem of the [state constraint example](@ref examples-state-constraint-second-order):
+minimise $\frac12\int_0^1 u^2$ for $\ddot q = u$, from $x(0) = (0, 1)$ to $x(1) = (0, -1)$, where
+$x = (q, v)$, with $q \le a = 1/9$:
 
 ```@example main
-l = 1 / 9
+a = 1 / 9
 
 ocp_bd = @def begin
     t ∈ [0, 1], time
-    x ∈ R², state
+    x = (q, v) ∈ R², state
     u ∈ R, control
     x(0) == [0, 1]
     x(1) == [0, -1]
-    x₁(t) ≤ l, (x_con)
-    ẋ(t) == [x₂(t), u(t)]
+    q(t) ≤ a, (q_con)
+    ẋ(t) == [v(t), u(t)]
     0.5∫(u(t)^2) → min
 end
 nothing # hide
 ```
 
-Here $c(x) = l - x_1 \ge 0$ and $H = p_1 x_2 + p_2 u - u^2/2 + \mu\,(l - x_1)$. Along a
-boundary arc, $x_1 = l$, so $\dot x_1 = x_2 = 0$, and differentiating again, $u = 0$: the
+Here $c(x) = a - q \ge 0$ and $H = p_1 v + p_2 u - u^2/2 + \mu\,(a - q)$. Along a
+boundary arc, $q = a$, so $\dot q = v = 0$, and differentiating again, $u = 0$: the
 constraint is of order two. The maximisation condition gives $p_2 = 0$ on the arc, then
 $\dot p_2 = -p_1 = 0$ and $\dot p_1 = \mu = 0$. Off the arc, $u = p_2$. The solution has
-three arcs, with $t_1 = 3l = 1/3$, $t_2 = 1 - 3l = 2/3$ and $p(0) = (-18, -6)$, and the
-costate **jumps** at $t_1$ and $t_2$: $p_1$ increases by $18$. On a Hamiltonian flow, a vector
+three arcs, with $t_1 = 3a = 1/3$, $t_2 = 1 - 3a = 2/3$ and $p(0) = (-18, -6)$, and the
+costate **jumps** at $t_1$ and $t_2$: $p_1$ increases by $\Delta = 2/(9a^2) = 18$. On a Hamiltonian flow, a vector
 jump acts on the costate (see [Multi-phase flows](@ref flows-multi-phase)):
 
 ```@example main
 f_free = Flow(ocp_bd, (x, p) -> p[2]; label="interior")
-f_arc = Flow(ocp_bd, (x, p) -> 0; multipliers=:x_con => ((x, p) -> 0), label="boundary")
+f_arc = Flow(ocp_bd, (x, p) -> 0; multipliers=:q_con => ((x, p) -> 0), label="boundary")
 
-ν = 18
-f_bd = f_free * (3l, [ν, 0], f_arc) * (1 - 3l, [ν, 0], f_free)
+Δ = 18
+f_bd = f_free * (3a, [Δ, 0], f_arc) * (1 - 3a, [Δ, 0], f_free)
 zf_bd = f_bd(0, [0, 1], [-18, -6], 1)
 ```
 
-The flow reaches the target $(0, -1)$. Its cost is $4/(9l) = 4$, the value the direct method
+The flow reaches the target $(0, -1)$. Its cost is $4/(9a) = 4$, the value the direct method
 finds too:
 
 ```@repl main
@@ -234,8 +234,8 @@ The flow can be plotted against the direct solution (see
 
 ```@example main
 @assert isapprox(zf_bd[1], [0, -1]; atol=1e-8)                    # hide
-@assert isapprox(objective(sol_bd_flow), 4 / (9l); atol=1e-5)       # hide
-@assert isapprox(objective(sol_bd), 4 / (9l); atol=1e-3)            # hide
+@assert isapprox(objective(sol_bd_flow), 4 / (9a); atol=1e-5)       # hide
+@assert isapprox(objective(sol_bd), 4 / (9a); atol=1e-3)            # hide
 nothing                                                             # hide
 ```
 

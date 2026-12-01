@@ -50,12 +50,12 @@ xf = [0, 0]
 
 ocp = @def begin
     t ∈ [t0, tf], time
-    x ∈ R², state
+    x = (q, v) ∈ R², state
     u ∈ R, control
     x(t0) == x0
     x(tf) == xf
-    ẋ(t) == [x₂(t), u(t)]
-    ∫(0.5u(t)^2) → min
+    ẋ(t) == [v(t), u(t)]
+    0.5∫(u(t)^2) → min
 end
 nothing # hide
 ```
@@ -350,12 +350,12 @@ the boxes. The multipliers of the boxes are read with `dual` (see
 ```@example main
 ocp2 = @def begin
     t ∈ [t0, tf], time
-    x ∈ R², state
+    x = (q, v) ∈ R², state
     u ∈ R, control
     x(t0) == [-0.5, -0.5]
     x(tf) == xf
-    ẋ(t) == [x₂(t), u(t)]
-    ∫(0.5u(t)^2) → min
+    ẋ(t) == [v(t), u(t)]
+    0.5∫(u(t)^2) → min
 end
 sol2 = solve(ocp2; display=false)
 
@@ -379,11 +379,11 @@ plot(t, abs ∘ u; label="|u|", xlabel="t")
 ```
 
 The subplots of a `plot(sol, ...)` figure can also be reached directly. They come in the
-order of the groups requested, one per component: here x₁, x₂, p₁, p₂, then u.
+order of the groups requested, one per component: here $q$, $v$, $p_1$, $p_2$, then $u$.
 
 ```@example main
 plt = plot(sol, :state, :costate, :control)
-plot(plt[1])  # x₁
+plot(plt[1])  # q
 ```
 
 ```@example main

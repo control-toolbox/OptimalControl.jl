@@ -67,12 +67,12 @@ using Plots           # plotting extension (needed for plot)
 
 ocp = @def begin
     t ∈ [0, 1], time
-    x ∈ R², state
+    x = (q, v) ∈ R², state
     u ∈ R, control
     x(0) == [-1, 0]
     x(1) == [0, 0]
-    ẋ(t) == [x₂(t), u(t)]
-    ∫( 0.5u(t)^2 ) → min
+    ẋ(t) == [v(t), u(t)]
+    0.5∫(u(t)^2) → min
 end
 
 sol = solve(ocp)

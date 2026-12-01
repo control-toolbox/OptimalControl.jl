@@ -64,12 +64,12 @@ xf = [0, 0]
 
 ocp = @def begin
     t ∈ [t0, tf], time
-    x ∈ R², state
+    x = (q, v) ∈ R², state
     u ∈ R, control
     x(t0) == x0
     x(tf) == xf
-    ẋ(t) == [x₂(t), u(t)]
-    ∫(0.5u(t)^2) → min
+    ẋ(t) == [v(t), u(t)]
+    0.5∫(u(t)^2) → min
 end
 
 sol = solve(ocp; display=false)
@@ -167,13 +167,13 @@ t_f = 1 + √2, and the switch happens at t = 1 + √2/2 ≈ 1.71, not at t_f/2.
 ocp_bb = @def begin
     tf ∈ R, variable
     t ∈ [0, tf], time
-    x ∈ R², state
+    x = (q, v) ∈ R², state
     u ∈ R, control
     tf ≥ 0
     -1 ≤ u(t) ≤ 1
     x(0) == [0, 1]
     x(tf) == [0, 0]
-    ẋ(t) == [x₂(t), u(t)]
+    ẋ(t) == [v(t), u(t)]
     tf → min
 end
 sol_bb = solve(ocp_bb; display=false)
@@ -254,7 +254,7 @@ tg = time_grid(sol_bb)
 x_bb = state(sol_bb)
 
 fig = Figure(size=(500, 300))
-axq = Axis(fig[1, 1]; xlabel="x₁", ylabel="x₂", title="phase portrait")
+axq = Axis(fig[1, 1]; xlabel="q", ylabel="v", title="phase portrait")
 Makie.lines!(axq, [x_bb(t)[1] for t in tg], [x_bb(t)[2] for t in tg])
 fig
 ```
