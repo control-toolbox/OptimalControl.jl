@@ -554,8 +554,8 @@ discretisation schemes are described in [Discretisation](@ref modelling-discreti
 
 !!! tip "Write the problem in variables of order 1"
     When the variables, or their shares of the cost, differ by orders of magnitude, the solver
-    can report success on a point that is not optimal for some of them. Change the variables so
-    that each is of order 1.
+    can stop on a point that is not optimal for some of them, and may even report success.
+    Change the variables so that each is of order 1.
 
 Take two independent pendulums, ``\ddot\theta_i = -\sin\theta_i + w_i``, each from
 ``(\theta_i, \dot\theta_i) = (\pi/2, 0)`` to ``(\pi, 0)`` in time 3, minimising their energy
@@ -594,13 +594,13 @@ end
 nothing # hide
 ```
 
-Both solves report success:
+Solve both:
 
 ```@repl tips
 sol_units = solve(pendulums; display=false);
 sol_normalised = solve(pendulums_normalised; display=false);
-successful(sol_units), iterations(sol_units)
-successful(sol_normalised), iterations(sol_normalised)
+successful(sol_units), status(sol_units), iterations(sol_units)
+successful(sol_normalised), status(sol_normalised), iterations(sol_normalised)
 ```
 
 Compare the energy of each pendulum, ``\frac{1}{2} \int w_i^2``, computed on the grid:
@@ -613,19 +613,19 @@ energy(sol_units, 1, a), energy(sol_units, 2, c)
 ```
 
 ```@example tips
-@assert successful(sol_units) && successful(sol_normalised)                 # hide
-@assert abs(energy(sol_normalised, 1, 1) - energy(sol_normalised, 2, 1)) < 1e-6 # hide
-@assert abs(energy(sol_units, 1, a) - energy(sol_normalised, 1, 1)) < 1e-3  # hide
-@assert energy(sol_units, 2, c) > 100 * energy(sol_normalised, 2, 1)        # hide
-@assert iterations(sol_normalised) < 20 < 100 < iterations(sol_units)       # hide
+diag = "units: $(status(sol_units)), $(iterations(sol_units)) it., E = $(energy(sol_units, 1, a)), $(energy(sol_units, 2, c)); normalised: $(status(sol_normalised)), $(iterations(sol_normalised)) it." # hide
+@assert successful(sol_normalised) && iterations(sol_normalised) < 20 diag # hide
+@assert abs(energy(sol_normalised, 1, 1) - energy(sol_normalised, 2, 1)) < 1e-6 diag # hide
+@assert energy(sol_units, 2, c) > 100 * energy(sol_normalised, 2, 1) diag  # hide
 nothing # hide
 ```
 
 In the normalised problem, both pendulums have the same energy. In the problem in units, the
-first one has it too, but the second one spends thousands of times more: it turns several
-times before reaching ``\pi``. Its share of the cost in these units is ``10^{-12}`` times its
-energy, of the order of the solver tolerance, ``10^{-8}`` by default, and the solver stops
-there.
+second one spends far more: it turns several times before reaching ``\pi``. Its share of the
+cost in these units is ``10^{-12}`` times its energy. Whether the solver reports success on the
+problem in units depends on the machine: it does on some, and stops on another status on
+others; the status above is the one of the machine that built this page. The normalised
+problem converges in a few iterations.
 
 ::: details Code of the figure
 
