@@ -423,6 +423,7 @@ with_api_reference(src_dir, ext_dir) do api_pages
                 "From Hamiltonians" => "flows/from-hamiltonians.md",
                 "Accessors" => "flows/accessors.md",
                 "GPU" => "flows/gpu.md",
+                "Tips" => "flows/tips.md",
             ],
             "Geometry" => [
                 "Overview" => "geometry/overview.md",
