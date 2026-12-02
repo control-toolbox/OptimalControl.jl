@@ -2,7 +2,7 @@
 
 julia_version = "1.12.7"
 manifest_format = "2.0"
-project_hash = "c613c3f0768a76d4f65da68fb1c3d36fc35c16b8"
+project_hash = "1498f0443085f74b211ef706a336223b159207af"
 
 [[deps.ADNLPModels]]
 deps = ["ADTypes", "DifferentiationInterface", "ForwardDiff", "LinearAlgebra", "NLPModels", "ReverseDiff", "SparseArrays", "SparseConnectivityTracer", "SparseMatrixColorings"]
@@ -299,9 +299,9 @@ version = "0.30.17"
 
 [[deps.CTDirect]]
 deps = ["ADNLPModels", "CTBase", "CTModels", "CTParser", "CTSolvers", "DocStringExtensions", "ExaModels", "SolverCore", "SparseArrays", "SparseConnectivityTracer"]
-git-tree-sha1 = "7406c221a1016b461029fcce1a621103cf479813"
+git-tree-sha1 = "14c67a8c2658f5c8036a63ad989e8212ac947cfe"
 uuid = "790bbbee-bee9-49ee-8912-a9de031322d5"
-version = "2.0.0"
+version = "2.1.0"
 
 [[deps.CTFlows]]
 deps = ["ADTypes", "CTBase", "CTModels", "CTSolvers", "CommonSolve", "DocStringExtensions", "GPUArraysCore", "RecipesBase"]

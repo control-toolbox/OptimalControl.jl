@@ -39,7 +39,7 @@ UnoSolver = "1baa60ac-02f7-4b39-a7a8-2f4f58486b05"
 [compat]
 ADNLPModels = "0.8.15"
 CTBase = "0.30.17"
-CTDirect = "2"
+CTDirect = "2.1"
 CTFlows = "0.20.2"
 CTLie = "0.3.2"
 CTModels = "0.21.4"
