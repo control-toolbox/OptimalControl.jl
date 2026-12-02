@@ -405,6 +405,7 @@ with_api_reference(src_dir, ext_dir) do api_pages
                 "Explicit mode" => "solve/explicit-mode.md",
                 "Initial guess" => "solve/initial-guess.md",
                 "GPU" => "solve/gpu.md",
+                "Tips" => "solve/tips.md",
             ],
             "Results" => [
                 "Solution object" => "results/solution.md",
