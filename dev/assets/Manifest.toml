@@ -2388,7 +2388,7 @@ version = "0.5.6+0"
 
 [[deps.OptimalControl]]
 deps = ["ADNLPModels", "CTBase", "CTDirect", "CTFlows", "CTLie", "CTModels", "CTParser", "CTSolvers", "CommonSolve", "DifferentiationInterface", "DocStringExtensions", "ExaModels", "ForwardDiff", "LinearAlgebra", "RecipesBase", "Reexport"]
-path = "/home/runner/work/OptimalControl.jl/OptimalControl.jl"
+path = "/projects/ctb/gha-runner/_work/OptimalControl.jl/OptimalControl.jl"
 uuid = "5f98b655-cc9a-415a-b60e-744165666948"
 version = "2.2.1-beta"
 
@@ -3526,9 +3526,9 @@ version = "1.2.6+0"
 
 [[deps.Xorg_libX11_jll]]
 deps = ["Artifacts", "JLLWrappers", "Libdl", "Xorg_libxcb_jll", "Xorg_xtrans_jll"]
-git-tree-sha1 = "ce91b54a5f90c4f27df6950706234b34e49cf79e"
+git-tree-sha1 = "e975c358830aa5e4b102417c6a966d2a0bdc1940"
 uuid = "4f6342f7-b3d2-589e-9d20-edeb45f2b2bc"
-version = "1.8.14+0"
+version = "1.8.14+1"
 
 [[deps.Xorg_libXau_jll]]
 deps = ["Artifacts", "JLLWrappers", "Libdl"]
