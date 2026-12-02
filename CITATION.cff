@@ -21,3 +21,28 @@ repository-code: https://github.com/control-toolbox/OptimalControl.jl
 license: MIT
 doi: 10.5281/zenodo.13336563
 url: https://control-toolbox.org/OptimalControl.jl
+preferred-citation:
+  type: article
+  title: 'OptimalControl.jl: a Julia package to model and solve optimal control problems with ODEs'
+  authors:
+  - given-names: Jean-Baptiste
+    family-names: Caillau
+    orcid: https://orcid.org/0000-0002-1719-2016
+  - given-names: Olivier
+    family-names: Cots
+    orcid: https://orcid.org/0000-0002-4703-4369
+  - given-names: Joseph
+    family-names: Gergaud
+    orcid: https://orcid.org/0009-0005-9825-8652
+  - given-names: Pierre
+    family-names: Martinon
+    orcid: https://orcid.org/0000-0003-0571-2376
+  - given-names: Sophia
+    family-names: Sed
+  journal: Journal of Open Source Software
+  volume: 11
+  issue: 126
+  start: 10630
+  year: 2026
+  doi: 10.21105/joss.10630
+  url: https://doi.org/10.21105/joss.10630
