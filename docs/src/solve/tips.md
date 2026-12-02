@@ -108,7 +108,8 @@ Take the turnpike problem of the [gallery](@ref examples-turnpike): ``\dot x = u
 ``|u| \le 1``, from ``x(0) = 1`` to ``x(2) = 1/2``, minimising
 ``\frac{1}{2} \int_0^2 x(t)^2\,\mathrm{d}t``. The optimal control is bang–singular–bang:
 ``u = -1`` on ``[0, 1]``, ``u = 0`` on ``[1, 1.5]``, ``u = 1`` on ``[1.5, 2]``, for a cost of
-``3/16``. On the default grid, the singular arc oscillates:
+``3/16``. On the default grid, the control oscillates at the end of the singular arc, before
+the switch to ``u = 1``:
 
 ```@example tips
 turnpike = @def begin
@@ -182,10 +183,11 @@ nothing # hide
 plt_reg # hide
 ```
 
-The oscillations depend on the grid: with `grid_size=100`, as in the gallery, they are
-almost gone, and they come back with `grid_size=150`. Changing the grid is not a fix, the
-regularisation is. Take ``\varepsilon`` small, and check that the cost hardly moves when you
-divide it by 10. For the indirect resolution of the singular arc, see the
+The price shows at the switching times: the regularised control does not jump, it joins the
+singular arc over a few grid steps. The oscillations depend on the grid: with
+`grid_size=100`, as in the gallery, they are almost gone, and they come back with
+`grid_size=150`. Changing the grid is not a fix, the regularisation is. Take ``\varepsilon``
+small, and check that the cost hardly moves when you divide it by 10. For the indirect resolution of the singular arc, see the
 [turnpike example](@ref examples-turnpike) and [Singular control](@ref examples-singular-control).
 
 ## [Free final time: bound it below](@id solve-tips-free-final-time)
