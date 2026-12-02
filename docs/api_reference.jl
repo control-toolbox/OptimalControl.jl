@@ -336,6 +336,8 @@ const API_THEMES = [
                 :LiftedHamiltonianFunction,
                 Symbol("CTFlows.Configs.UniformGrid"),
                 Symbol("CTFlows.Configs.AdaptiveGrid"),
+                Symbol("CTBase.Data.multiplier"),
+                Symbol("CTBase.Data.freeze_multiplier"),
             ],
             "Automatic differentiation" => [
                 Symbol("CTBase.Differentiation.AbstractADBackend"),
