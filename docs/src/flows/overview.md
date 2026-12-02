@@ -57,7 +57,8 @@ cost from the problem.
   its vector field, the pseudo-Hamiltonian, the control law you passed in.
 
 [From Hamiltonians](@ref flows-from-hamiltonians) covers the lower-level
-constructors these three jobs are all built from.
+constructors these three jobs are all built from, and [GPU](@ref flows-gpu) runs flows and
+shooting on a GPU.
 
 ## Before you start
 
@@ -209,10 +210,9 @@ has no such keyword: `f(t0, x0, p0, tf; method=:gpu)` is rejected.
 
 `method=:gpu` selects the GPU variants of the integrator and of the automatic
 differentiation backend (Mooncake); the initial state and costate must then be device
-arrays (`CuArray`). See the
-[GPU flows page of CTFlows](https://control-toolbox.org/CTFlows.jl/stable/flows/gpu) for what
-it supports. Called with host arrays, or without Mooncake loaded, the flow raises at the
-first call an error that names the cause.
+arrays (`CuArray`). Called with host arrays, or without Mooncake loaded, the flow raises at
+the first call an error that names the cause. The page [GPU](@ref flows-gpu) of this section
+integrates a flow and solves a shooting problem on the GPU.
 
 A backend passed with `ad_backend=` follows `method`, never the other way round. An ADTypes
 backend is read as a CPU backend, so on the GPU pass the strategy

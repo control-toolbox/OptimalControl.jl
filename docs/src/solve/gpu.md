@@ -214,4 +214,4 @@ end
 - [Solve overview](@ref solve-overview) — CPU solving basics.
 - [Choosing a method](@ref solve-choosing-a-method) — the full method list, GPU entries included.
 - [Explicit mode](@ref solve-explicit-mode) — typed components in general.
-- The same `:cpu`/`:gpu` distinction applies to `Flow`; see [Flows overview](@ref flows-overview).
+- [GPU for flows](@ref flows-gpu) — the indirect method on the GPU: flows and shooting.
