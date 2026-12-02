@@ -97,3 +97,57 @@ check(
     successful(sol_bounded) && abs(variable(sol_bounded) - 18^(1 / 4)) < 1e-3,
     "free tf: tf ≥ 0.1 converges to 18^(1/4)",
 )
+
+# --- A fine grid: start from a coarse one -------------------------------------------------
+const r0, v0, m0, mf = 1, 0, 1, 0.6
+const Cd, Tmax, β, b = 310, 3.5, 500, 2
+F0(x) = (D = Cd * x[2]^2 * exp(-β * (x[1] - 1)); [x[2], -D / x[3] - 1 / x[1]^2, 0])
+F1(x) = [0, Tmax / x[3], -b * Tmax]
+goddard = @def begin
+    tf ∈ R, variable
+    t ∈ [0, tf], time
+    x = (r, v, m) ∈ R³, state
+    u ∈ R, control
+    x(0) == [r0, v0, m0]
+    m(tf) == mf
+    0 ≤ u(t) ≤ 1
+    r(t) ≥ r0
+    ẋ(t) == F0(x(t)) + u(t) * F1(x(t))
+    r(tf) → max
+end
+sol_direct = solve(goddard; grid_size=500, display=false)
+sol_coarse = solve(goddard; grid_size=20, display=false)
+sol_fine = solve(goddard; grid_size=500, init=sol_coarse, display=false)
+check(
+    successful(sol_direct) && successful(sol_coarse) && successful(sol_fine),
+    "Goddard: the direct, coarse and fine solves succeed",
+)
+check(
+    abs(objective(sol_fine) - objective(sol_direct)) < 1e-6,
+    "Goddard: both reach the same solution",
+)
+check(
+    4 * iterations(sol_fine) < iterations(sol_direct),
+    "Goddard: from the coarse solution, the fine grid needs far fewer iterations",
+)
+
+# --- Check a solution: refine the grid ----------------------------------------------------
+ω = 4π
+oscillator = @def begin
+    t ∈ [0, 1], time
+    x = (q, v) ∈ R², state
+    u ∈ R, control
+    x(0) == [1, 0]
+    x(1) == [0, 0]
+    ẋ(t) == [v(t), -ω^2 * q(t) + u(t)]
+    0.5∫(u(t)^2) → min
+end
+grids = [20, 40, 80, 160, 320]
+sols = [solve(oscillator; grid_size=N, display=false) for N in grids]
+errors = objective.(sols) .- ω^2
+check(all(successful, sols), "oscillator: every grid reports success")
+check(errors[1] > 0.05 * ω^2, "oscillator: with 20 steps, the cost is more than 5 % too high")
+check(
+    all(3.5 .< errors[1:end-1] ./ errors[2:end] .< 4.5),
+    "oscillator: the error is divided by about 4 when the grid is doubled",
+)

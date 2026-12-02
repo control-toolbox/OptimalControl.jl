@@ -10,6 +10,7 @@ The examples use Ipopt as NLP solver, loaded with `NLPModelsIpopt`, and `Plots` 
 using OptimalControl
 using NLPModelsIpopt
 using Plots
+using Printf
 nothing # hide
 ```
 
@@ -267,3 +268,158 @@ the [gallery](@ref examples-double-integrator-time) has none and converges. The 
 nothing, so add it anyway. With a free initial time, bound ``t_f - t_0`` below the same way.
 The [free-times tutorials](https://control-toolbox.org/Tutorials.jl/stable/tutorial-free-times-final.html)
 write their problems with such bounds, for a free final time, a free initial time, or both.
+
+## [A fine grid: start from a coarse one](@id solve-tips-coarse-grid)
+
+!!! tip "Solve on a coarse grid first, then pass the solution as `init`"
+    On a fine grid, each iteration of the solver is expensive, and a problem far from its
+    starting point needs many of them. Solve first on a coarse grid, where iterations are cheap,
+    then on the fine grid from that solution: few iterations are left to do.
+
+Take the Goddard problem of the [guided tour](@ref getting-started-guided-tour): a rocket
+maximises its final altitude, with a free final time, a singular arc and a state constraint.
+
+::: details Data and dynamics of the Goddard problem
+
+```@example tips
+const r0, v0, m0, mf = 1, 0, 1, 0.6
+const Cd, Tmax, β, b = 310, 3.5, 500, 2
+
+function F0(x)
+    r, v, m = x
+    D = Cd * v^2 * exp(-β * (r - 1))
+    return [v, -D / m - 1 / r^2, 0]
+end
+function F1(x)
+    r, v, m = x
+    return [0, Tmax / m, -b * Tmax]
+end
+nothing # hide
+```
+
+:::
+
+```@example tips
+goddard = @def begin
+    tf ∈ R, variable
+    t ∈ [0, tf], time
+    x = (r, v, m) ∈ R³, state
+    u ∈ R, control
+    x(0) == [r0, v0, m0]
+    m(tf) == mf
+    0 ≤ u(t) ≤ 1
+    r(t) ≥ r0
+    ẋ(t) == F0(x(t)) + u(t) * F1(x(t))
+    r(tf) → max
+end
+nothing # hide
+```
+
+Solve directly on a grid of 500 steps, then on a grid of 20 steps followed by the grid of 500
+steps, started from the coarse solution:
+
+```@example tips
+solve(goddard; grid_size=20, display=false)                               # hide
+solve(goddard; grid_size=500, init=solve(goddard; grid_size=20, display=false), display=false) # hide
+time_direct = @elapsed sol_direct = solve(goddard; grid_size=500, display=false)
+
+time_coarse = @elapsed sol_coarse = solve(goddard; grid_size=20, display=false)
+time_fine = @elapsed sol_fine = solve(goddard; grid_size=500, init=sol_coarse, display=false)
+
+(iterations(sol_direct), iterations(sol_coarse), iterations(sol_fine))
+```
+
+```@example tips
+@assert successful(sol_direct) && successful(sol_coarse) && successful(sol_fine)  # hide
+@assert abs(objective(sol_fine) - objective(sol_direct)) < 1e-6                   # hide
+@assert 4 * iterations(sol_fine) < iterations(sol_direct)                         # hide
+@assert time_coarse + time_fine < time_direct                                     # hide
+(time_direct, time_coarse + time_fine)
+```
+
+Both reach the same solution. Started from the coarse solution, the fine grid needs about ten
+times fewer iterations; the coarse ones cost little, and the total time drops accordingly. The
+times above are in seconds, measured when this page was built.
+
+A coarse grid is one way to build a guess from a nearby problem. Another is a problem with a
+different parameter: see [Initial guess](@ref solve-initial-guess) for every form `init`
+takes, and the [continuation tutorial](https://control-toolbox.org/Tutorials.jl/stable/tutorial-continuation.html)
+to follow a family of problems.
+
+## [Check a solution: refine the grid](@id solve-tips-refine-grid)
+
+!!! tip "Solve again on a finer grid, and compare"
+    `successful(sol)` says that the solver solved the discretised problem, not that the
+    discretisation is accurate. Solve again with a grid twice finer: the change in the cost,
+    or in any value you need, tells you the size of the discretisation error.
+
+Take a harmonic oscillator, ``\ddot q = -\omega^2 q + u`` with ``\omega = 4\pi``, from
+``(q, \dot q) = (1, 0)`` to ``(0, 0)`` in time 1, minimising
+``\frac{1}{2} \int_0^1 u(t)^2\,\mathrm{d}t``. In time 1 the oscillator makes two full turns, and
+the minimal cost is ``\omega^2 = 16\pi^2``. Every solve reports success, from 20 steps on:
+
+```@example tips
+ω = 4π
+oscillator = @def begin
+    t ∈ [0, 1], time
+    x = (q, v) ∈ R², state
+    u ∈ R, control
+    x(0) == [1, 0]
+    x(1) == [0, 0]
+    ẋ(t) == [v(t), -ω^2 * q(t) + u(t)]
+    0.5∫(u(t)^2) → min
+end
+
+grids = [20, 40, 80, 160, 320]
+sols = [solve(oscillator; grid_size=N, display=false) for N in grids]
+all(successful, sols)
+```
+
+The costs, and their change from one grid to the next:
+
+```@example tips
+J_osc = ω^2
+costs = objective.(sols)
+println("  grid     cost       change     error")
+for i in eachindex(grids)
+    change = i == 1 ? "" : @sprintf("%.3f", costs[i] - costs[i-1])
+    @printf("%6d  %9.3f  %9s  %8.3f\n", grids[i], costs[i], change, costs[i] - J_osc)
+end
+```
+
+```@example tips
+@assert all(successful, sols)                                             # hide
+@assert costs[1] - J_osc > 0.05 * J_osc                                   # hide
+@assert abs(costs[end] - J_osc) < 1e-3 * J_osc                            # hide
+@assert all(diff(abs.(costs .- J_osc)) .< 0)                              # hide
+@assert all(3.5 .< (costs[1:end-1] .- J_osc) ./ (costs[2:end] .- J_osc) .< 4.5) # hide
+nothing # hide
+```
+
+With 20 steps the cost is about 7 % too high, and the next grid removes three quarters of that:
+the change between two grids gives the order of magnitude of the error, without knowing the
+exact value. Here the error is divided by 4 each time the grid is doubled: the discretisation is
+of order 2.
+
+::: details Code of the figure
+
+```@example tips
+plt_refine = plot(grids, abs.(costs .- J_osc); xscale=:log10, yscale=:log10, marker=:circle,
+                  xticks=(grids, string.(grids)), label="error of the cost",
+                  xlabel="grid size", ylabel="error",
+                  size=(600, 300), legend=:topright)
+plot!(plt_refine, grids, abs(costs[1] - J_osc) .* (grids[1] ./ grids) .^ 2;
+      label="slope -2", color=:black, linestyle=:dash)
+nothing # hide
+```
+
+:::
+
+```@example tips
+plt_refine # hide
+```
+
+The default grid has 250 steps. A problem that varies faster than this oscillator, or a value
+more sensitive than the cost, such as a switching time, may need more: refine until what you
+need stops moving. The discretisation scheme also changes the order: see
+[Discretisation](@ref modelling-discretisation).
