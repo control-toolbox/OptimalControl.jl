@@ -103,6 +103,36 @@ check(
     "free tf: tf ≥ 0.1 converges to 18^(1/4)",
 )
 
+# --- Bounds: a box is not a path constraint ----------------------------------------------
+bound_box = @def begin
+    t ∈ [0, 1], time
+    x ∈ R, state
+    u ∈ R, control
+    -1 ≤ u(t) ≤ 1
+    x(0) == 0
+    x(1) == 0.5
+    ẋ(t) == u(t)
+    ∫(u(t)^2) → min
+end
+bound_path = @def begin
+    t ∈ [0, 1], time
+    x ∈ R, state
+    u ∈ R, control
+    u(t)^2 ≤ 1
+    x(0) == 0
+    x(1) == 0.5
+    ẋ(t) == u(t)
+    ∫(u(t)^2) → min
+end
+check(
+    dim_control_constraints_box(bound_box) == 1 && dim_path_constraints_nl(bound_path) == 1,
+    "bounds: -1 ≤ u(t) ≤ 1 is a box, u(t)^2 ≤ 1 a path constraint",
+)
+u_start(ocp, u0) = control(solve(ocp; init=(control=u0,), max_iter=0, display=false))(0.5)
+check(0.98 < u_start(bound_box, 3.0) < 1, "bounds: a box moves the guess u = 3 inside, to 0.99")
+check(0.98 < u_start(bound_box, 1.0) < 1, "bounds: a box moves a guess on the bound inside")
+check(u_start(bound_path, 3.0) == 3, "bounds: a path constraint keeps the guess u = 3")
+
 # --- A fine grid: start from a coarse one -------------------------------------------------
 const r0, v0, m0, mf = 1, 0, 1, 0.6
 const Cd, Tmax, β, b = 310, 3.5, 500, 2
@@ -156,3 +186,84 @@ check(
     all(3.5 .< errors[1:end-1] ./ errors[2:end] .< 4.5),
     "oscillator: the error is divided by about 4 when the grid is doubled",
 )
+
+# --- Variables of very different sizes: normalise ----------------------------------------
+a, c = 1e6, 1e-6
+pendulums = @def begin
+    t ∈ [0, 3], time
+    x = (q₁, v₁, q₂, v₂) ∈ R⁴, state
+    u = (u₁, u₂) ∈ R², control
+    x(0) == [a * π / 2, 0, c * π / 2, 0]
+    x(3) == [a * π, 0, c * π, 0]
+    ẋ(t) == [v₁(t), -a * sin(q₁(t) / a) + u₁(t), v₂(t), -c * sin(q₂(t) / c) + u₂(t)]
+    0.5∫(u₁(t)^2 + u₂(t)^2) → min
+end
+pendulums_normalised = @def begin
+    t ∈ [0, 3], time
+    z = (θ₁, ω₁, θ₂, ω₂) ∈ R⁴, state
+    w = (w₁, w₂) ∈ R², control
+    z(0) == [π / 2, 0, π / 2, 0]
+    z(3) == [π, 0, π, 0]
+    ż(t) == [ω₁(t), -sin(θ₁(t)) + w₁(t), ω₂(t), -sin(θ₂(t)) + w₂(t)]
+    0.5∫(w₁(t)^2 + w₂(t)^2) → min
+end
+energy(sol, i, scale) = (ts = time_grid(sol); w = [u[i] / scale for u in control(sol).(ts)];
+    0.5 * sum(diff(ts) .* w[1:end-1] .^ 2))
+sol_units = solve(pendulums; display=false)
+sol_normalised = solve(pendulums_normalised; display=false)
+check(successful(sol_units) && successful(sol_normalised), "pendulums: both solves report success")
+check(
+    abs(energy(sol_units, 1, a) - energy(sol_normalised, 1, 1)) < 1e-3,
+    "pendulums: in units, the first pendulum is optimal",
+)
+check(
+    energy(sol_units, 2, c) > 100 * energy(sol_normalised, 2, 1),
+    "pendulums: in units, the second pendulum spends far more energy",
+)
+
+# --- A square root in the dynamics: a smooth version -------------------------------------
+using MadNLP
+asqrt(x; ε=1e-9) = sqrt(sqrt(x^2 + ε^2))
+tank(f; bound=true) = bound ? @def(begin
+        t ∈ [0, 3], time
+        x ∈ R, state
+        u ∈ R, control
+        0 ≤ u(t) ≤ 1
+        x(t) ≥ 0
+        x(0) == 1
+        x(3) == 0.5
+        ẋ(t) == -f(x(t)) + u(t)
+        ∫(u(t)^2) → min
+    end) : @def(begin
+        t ∈ [0, 3], time
+        x ∈ R, state
+        u ∈ R, control
+        0 ≤ u(t) ≤ 1
+        x(0) == 1
+        x(3) == 0.5
+        ẋ(t) == -f(x(t)) + u(t)
+        ∫(u(t)^2) → min
+    end)
+sol_sqrt = solve(tank(sqrt); display=false)
+check(successful(sol_sqrt), "tank: sqrt converges from the default guess")
+err = try
+    solve(tank(sqrt); init=(state=-0.1,), display=false); nothing
+catch e
+    e
+end
+check(err isa DomainError, "tank: sqrt, guess x = -0.1, DomainError")
+sol_asqrt = solve(tank(asqrt); init=(state=-0.1,), display=false)
+check(
+    successful(sol_asqrt) && abs(objective(sol_asqrt) - objective(sol_sqrt)) < 1e-6,
+    "tank: asqrt, guess x = -0.1, converges to the same cost",
+)
+# Not on the page (Ipopt crashes the process on this case, see the PR): MadNLP stops cleanly.
+sol_zero = solve(tank(sqrt; bound=false), :madnlp; init=(state=0.0,), display=false)
+check(
+    !successful(sol_zero) && occursin("INVALID_NUMBER", string(status(sol_zero))),
+    "tank: sqrt, no bound, guess x = 0, MadNLP stops on an invalid Jacobian",
+)
+sol_zero_a = solve(tank(asqrt; bound=false), :madnlp; init=(state=0.0,), display=false)
+check(successful(sol_zero_a), "tank: asqrt, no bound, guess x = 0, MadNLP converges")
+sol_zero_ai = solve(tank(asqrt; bound=false); init=(state=0.0,), display=false)
+check(successful(sol_zero_ai), "tank: asqrt, no bound, guess x = 0, Ipopt converges")

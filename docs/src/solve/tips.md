@@ -294,10 +294,103 @@ Choose it below any final time you expect. A guess on ``t_f``, with `init=(varia
 helps too (see [Initial guess](@ref solve-initial-guess)), but on its own it does not save the
 problem without a bound: ``t_f`` then goes far below 0. Not every problem fails without the
 bound: the minimum-time problem of the [gallery](@ref examples-double-integrator-time) has none
-and converges. The bound costs nothing, so add it anyway. With a free initial time, bound
-``t_f - t_0`` below the same way. The
+and converges. The
 [free-times tutorials](https://control-toolbox.org/Tutorials.jl/stable/tutorial-free-times-final.html)
-write their problems with such bounds, for a free final time, a free initial time, or both.
+bound ``t_f``, ``-t_0`` or ``t_f - t_0`` below by a positive number, for a free final time, a
+free initial time, or both.
+
+## [Bounds: a box is not a path constraint](@id solve-tips-box-bounds)
+
+!!! tip "The initial guess is moved inside box bounds, not inside path constraints"
+    A bound on a single component of the state, the control or the variable, with constant
+    bounds, is a **box** constraint. Any other expression, such as ``u(t)^2 \le 1`` for
+    ``|u(t)| \le 1``, is a **path** constraint. The solver moves the guess inside the box
+    bounds, and keeps it as given on the path constraints: the point it starts from may not be
+    the guess you wrote. Solve with `max_iter=0` to see it.
+
+Take ``\dot x = u``, ``|u| \le 1``, from ``x(0) = 0`` to ``x(1) = 1/2``, minimising
+``\int_0^1 u(t)^2\,\mathrm{d}t``. Write the bound as a box, or as ``u(t)^2 \le 1``:
+
+```@example tips
+bound_box = @def begin
+    t ∈ [0, 1], time
+    x ∈ R, state
+    u ∈ R, control
+    -1 ≤ u(t) ≤ 1
+    x(0) == 0
+    x(1) == 0.5
+    ẋ(t) == u(t)
+    ∫(u(t)^2) → min
+end
+
+bound_path = @def begin
+    t ∈ [0, 1], time
+    x ∈ R, state
+    u ∈ R, control
+    u(t)^2 ≤ 1
+    x(0) == 0
+    x(1) == 0.5
+    ẋ(t) == u(t)
+    ∫(u(t)^2) → min
+end
+nothing # hide
+```
+
+The first has one box constraint on the control, the second one path constraint (see
+[Inspect a problem](@ref modelling-inspect)):
+
+```@repl tips
+dim_control_constraints_box(bound_box), dim_path_constraints_nl(bound_box)
+dim_control_constraints_box(bound_path), dim_path_constraints_nl(bound_path)
+```
+
+To see the point the solver really starts from, solve with `max_iter=0`: the solution returned is
+the initial point. Start from ``u = 3``, outside the bounds:
+
+```@repl tips
+start_box = solve(bound_box; init=(control=3.0,), max_iter=0, display=false);
+start_path = solve(bound_path; init=(control=3.0,), max_iter=0, display=false);
+control(start_box)(0.5)
+control(start_path)(0.5)
+```
+
+With a box, the solver, an interior-point method, moves the guess inside the bounds, and a
+little away from them: ``u = 3`` becomes ``0.99``. A guess on a bound moves too, so the solver
+never starts from an exact bang control:
+
+```@repl tips
+start_on_bound = solve(bound_box; init=(control=1.0,), max_iter=0, display=false);
+control(start_on_bound)(0.5)
+```
+
+With a path constraint, the guess is kept as it is, outside the bounds if you put it there.
+Here both forms converge to the same solution, ``u = 1/2``, in a similar number of
+iterations:
+
+```@repl tips
+sol_box = solve(bound_box; init=(control=3.0,), display=false);
+sol_path = solve(bound_path; init=(control=3.0,), display=false);
+objective(sol_box), iterations(sol_box)
+objective(sol_path), iterations(sol_path)
+```
+
+```@example tips
+@assert dim_control_constraints_box(bound_box) == 1                       # hide
+@assert dim_path_constraints_nl(bound_box) == 0                           # hide
+@assert dim_control_constraints_box(bound_path) == 0                      # hide
+@assert dim_path_constraints_nl(bound_path) == 1                          # hide
+@assert 0.98 < control(start_box)(0.5) < 1                                # hide
+@assert control(start_path)(0.5) == 3                                     # hide
+@assert 0.98 < control(start_on_bound)(0.5) < 1                           # hide
+@assert successful(sol_box) && successful(sol_path)                       # hide
+@assert abs(objective(sol_box) - 0.25) < 1e-6                             # hide
+@assert abs(objective(sol_path) - 0.25) < 1e-6                            # hide
+nothing # hide
+```
+
+On this problem the starting point differs and the result does not. When you build a guess,
+for instance a bang control on its bounds, check with `max_iter=0` the point the solver really
+starts from; see [Initial guess](@ref solve-initial-guess) to build one.
 
 ## [A fine grid: start from a coarse one](@id solve-tips-coarse-grid)
 
@@ -454,7 +547,186 @@ nothing # hide
 plt_refine # hide
 ```
 
-The default grid has 250 steps. A problem that varies faster than this oscillator, or a value
-more sensitive than the cost, such as a switching time, may need more: refine until what you
-need stops moving. The discretisation scheme also changes the order: see
-[Discretisation](@ref modelling-discretisation).
+The default grid has 250 steps. Refine until the values you need stop changing. The available
+discretisation schemes are described in [Discretisation](@ref modelling-discretisation).
+
+## [Variables of very different sizes: normalise](@id solve-tips-normalise)
+
+!!! tip "Write the problem in variables of order 1"
+    When the variables, or their shares of the cost, differ by orders of magnitude, the solver
+    can report success on a point that is not optimal for some of them. Change the variables so
+    that each is of order 1.
+
+Take two independent pendulums, ``\ddot\theta_i = -\sin\theta_i + w_i``, each from
+``(\theta_i, \dot\theta_i) = (\pi/2, 0)`` to ``(\pi, 0)`` in time 3, minimising their energy
+``\frac{1}{2} \int_0^3 (w_1(t)^2 + w_2(t)^2)\,\mathrm{d}t``. Write the first one in a unit
+``10^6`` times smaller, ``q_1 = 10^6\, \theta_1``, and the second in a unit ``10^6`` times
+larger, ``q_2 = 10^{-6}\, \theta_2``, with the controls ``u_1 = 10^6\, w_1`` and
+``u_2 = 10^{-6}\, w_2``, and minimise the energy in these units:
+
+```@example tips
+a, c = 1e6, 1e-6
+pendulums = @def begin
+    t ∈ [0, 3], time
+    x = (q₁, v₁, q₂, v₂) ∈ R⁴, state
+    u = (u₁, u₂) ∈ R², control
+    x(0) == [a * π / 2, 0, c * π / 2, 0]
+    x(3) == [a * π, 0, c * π, 0]
+    ẋ(t) == [v₁(t), -a * sin(q₁(t) / a) + u₁(t), v₂(t), -c * sin(q₂(t) / c) + u₂(t)]
+    0.5∫(u₁(t)^2 + u₂(t)^2) → min
+end
+nothing # hide
+```
+
+The pendulums are independent, so this problem has the same solution as the problem in
+``(\theta, w)``: each pendulum minimises its own energy. The same problem, normalised:
+
+```@example tips
+pendulums_normalised = @def begin
+    t ∈ [0, 3], time
+    z = (θ₁, ω₁, θ₂, ω₂) ∈ R⁴, state
+    w = (w₁, w₂) ∈ R², control
+    z(0) == [π / 2, 0, π / 2, 0]
+    z(3) == [π, 0, π, 0]
+    ż(t) == [ω₁(t), -sin(θ₁(t)) + w₁(t), ω₂(t), -sin(θ₂(t)) + w₂(t)]
+    0.5∫(w₁(t)^2 + w₂(t)^2) → min
+end
+nothing # hide
+```
+
+Both solves report success:
+
+```@repl tips
+sol_units = solve(pendulums; display=false);
+sol_normalised = solve(pendulums_normalised; display=false);
+successful(sol_units), iterations(sol_units)
+successful(sol_normalised), iterations(sol_normalised)
+```
+
+Compare the energy of each pendulum, ``\frac{1}{2} \int w_i^2``, computed on the grid:
+
+```@repl tips
+energy(sol, i, scale) = (ts = time_grid(sol); w = [u[i] / scale for u in control(sol).(ts)];
+                         0.5 * sum(diff(ts) .* w[1:end-1] .^ 2));
+energy(sol_normalised, 1, 1), energy(sol_normalised, 2, 1)
+energy(sol_units, 1, a), energy(sol_units, 2, c)
+```
+
+```@example tips
+@assert successful(sol_units) && successful(sol_normalised)                 # hide
+@assert abs(energy(sol_normalised, 1, 1) - energy(sol_normalised, 2, 1)) < 1e-6 # hide
+@assert abs(energy(sol_units, 1, a) - energy(sol_normalised, 1, 1)) < 1e-3  # hide
+@assert energy(sol_units, 2, c) > 100 * energy(sol_normalised, 2, 1)        # hide
+@assert iterations(sol_normalised) < 20 < 100 < iterations(sol_units)       # hide
+nothing # hide
+```
+
+In the normalised problem, both pendulums have the same energy. In the problem in units, the
+first one has it too, but the second one spends thousands of times more: it turns several
+times before reaching ``\pi``. Its share of the cost in these units is ``10^{-12}`` times its
+energy, of the order of the solver tolerance, ``10^{-8}`` by default, and the solver stops
+there.
+
+::: details Code of the figure
+
+```@example tips
+ts_units = time_grid(sol_units)
+ts_normalised = time_grid(sol_normalised)
+plt_norm = plot(ts_normalised, [z[3] for z in state(sol_normalised).(ts_normalised)];
+                label="normalised", xlabel="t", ylabel="θ₂", size=(600, 300),
+                legend=:bottomleft)
+plot!(plt_norm, ts_units, [x[3] / c for x in state(sol_units).(ts_units)];
+      label="in units, q₂ / c")
+nothing # hide
+```
+
+:::
+
+```@example tips
+plt_norm # hide
+```
+
+The solution of the normalised problem gives the one in units back: ``q_i = s_i\, \theta_i``
+and ``u_i = s_i\, w_i``, with ``s_1 = 10^6`` and ``s_2 = 10^{-6}``.
+
+## [A square root in the dynamics: a smooth version](@id solve-tips-smooth-sqrt)
+
+!!! tip "Replace √x by a smooth version, defined for every x"
+    ``\sqrt{x}`` is not defined for ``x < 0``, and its derivative is infinite at ``x = 0``. The
+    solver evaluates the dynamics at the initial guess and at its iterates, which may leave the
+    domain even when the solution stays inside. Replace ``\sqrt{x}`` by
+    ``\sqrt[4]{x^2 + \varepsilon^2}``, close to ``\sqrt{|x|}``, smooth, and defined everywhere.
+
+Take a tank that empties through a hole, ``\dot x = -\sqrt{x} + u``, filled at a rate
+``0 \le u \le 1``, with a level ``x \ge 0`` that goes from ``1`` to ``1/2`` in time 3, with the
+least ``\int_0^3 u(t)^2\,\mathrm{d}t``:
+
+```@example tips
+tank_sqrt = @def begin
+    t ∈ [0, 3], time
+    x ∈ R, state
+    u ∈ R, control
+    0 ≤ u(t) ≤ 1
+    x(t) ≥ 0
+    x(0) == 1
+    x(3) == 0.5
+    ẋ(t) == -sqrt(x(t)) + u(t)
+    ∫(u(t)^2) → min
+end
+nothing # hide
+```
+
+From the default guess, it converges. From a guess with a negative level, the evaluation of
+the dynamics fails before the first iteration:
+
+```@repl tips
+sol_sqrt = solve(tank_sqrt; display=false);
+successful(sol_sqrt), objective(sol_sqrt)
+try solve(tank_sqrt; init=(state=-0.1,), display=false) catch err; err end
+```
+
+The smooth version, as written in the [Kepler example](https://control-toolbox.org/Kepler.jl/stable/):
+
+```@example tips
+asqrt(x; ε=1e-9) = sqrt(sqrt(x^2 + ε^2))
+
+tank_asqrt = @def begin
+    t ∈ [0, 3], time
+    x ∈ R, state
+    u ∈ R, control
+    0 ≤ u(t) ≤ 1
+    x(t) ≥ 0
+    x(0) == 1
+    x(3) == 0.5
+    ẋ(t) == -asqrt(x(t)) + u(t)
+    ∫(u(t)^2) → min
+end
+nothing # hide
+```
+
+From the same guess, it converges, to the cost of the problem with ``\sqrt{x}``:
+
+```@repl tips
+sol_asqrt = solve(tank_asqrt; init=(state=-0.1,), display=false);
+successful(sol_asqrt), objective(sol_asqrt)
+```
+
+```@example tips
+@assert successful(sol_sqrt) && successful(sol_asqrt)                     # hide
+@assert abs(objective(sol_asqrt) - objective(sol_sqrt)) < 1e-6            # hide
+@assert minimum(state(sol_sqrt).(time_grid(sol_sqrt))) > 0.1              # hide
+err_sqrt = try solve(tank_sqrt; init=(state=-0.1,), display=false); nothing catch e; e end # hide
+@assert err_sqrt isa DomainError                                          # hide
+nothing # hide
+```
+
+The infinite derivative at ``0`` is a problem of its own. Without the bound ``x \ge 0`` and
+from the guess ``x = 0``, the Jacobian of the problem with ``\sqrt{x}`` contains an infinite
+value: MadNLP stops with the status `INVALID_NUMBER_JACOBIAN`, and Ipopt crashed the Julia
+process in our tests (segmentation fault in MUMPS, with Ipopt 3.14.19, MUMPS 5.9.1 and
+NLPModelsIpopt 0.11.4). These cases are not run on this page. With `asqrt`, both solvers
+converge from this guess.
+
+The two functions differ by ``\sqrt{\varepsilon} \approx 3 \cdot 10^{-5}`` at ``x = 0``, and
+by less than ``\varepsilon^2 / (4 x^{3/2})`` for ``x > 0``. On this problem the level stays
+above ``0.1``, and the two costs agree to ``10^{-6}``.
