@@ -94,3 +94,36 @@ check(
     shoots(1, d1.guess(d1.absolute)) && shoots(0.01, d001.guess(d001.absolute)),
     "Goddard k=1, 0.01: from the absolute threshold too, the shooting converges",
 )
+
+# --- The dual of a box constraint: divide by the time step --------------------------------
+# Known behaviour, CTDirect.jl#639: box duals are not divided by the time step. When it is
+# fixed, "box dual / h ≈ path dual" fails: update the tip (it no longer applies).
+v_max = 1.2
+wagon(box) = box ? @def(begin
+        t ∈ [0, 1], time
+        x = (q, v) ∈ R², state
+        u ∈ R, control
+        v(t) ≤ v_max, (v_con)
+        x(0) == [-1, 0]
+        x(1) == [0, 0]
+        ẋ(t) == [v(t), u(t)]
+        0.5∫(u(t)^2) → min
+    end) : @def(begin
+        t ∈ [0, 1], time
+        x = (q, v) ∈ R², state
+        u ∈ R, control
+        v(t) - v_max ≤ 0, (v_con)
+        x(0) == [-1, 0]
+        x(1) == [0, 0]
+        ẋ(t) == [v(t), u(t)]
+        0.5∫(u(t)^2) → min
+    end)
+check(
+    dim_state_constraints_box(wagon(true)) == 1 && dim_path_constraints_nl(wagon(false)) == 1,
+    "wagon: v ≤ v_max is a box, v - v_max ≤ 0 a path constraint",
+)
+y(box, N) = (o = wagon(box); dual(solve(o; grid_size=N, display=false), o, :v_con)(0.5))
+for N in (50, 200)
+    check(abs(N * y(true, N) - y(false, N)) < 1e-3, "wagon N=$N: box dual / h equals the path dual")
+end
+check(abs(y(false, 200) - 38.4) < 0.05, "wagon N=200: the path dual is close to μ = 38.4")

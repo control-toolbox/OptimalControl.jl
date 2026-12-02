@@ -22,6 +22,7 @@ using OptimalControl
 using NLPModelsIpopt
 using OrdinaryDiffEqTsit5
 using NonlinearSolve
+using Printf
 nothing # hide
 ```
 
@@ -192,3 +193,82 @@ nothing # hide
 The exact entry time is ``t_1 \approx 0.0235``. On this problem, the shooting converges from
 the guesses of both thresholds when they exist; the absolute one fails only when it detects no
 point.
+
+## [The dual of a box constraint: divide by the time step](@id flows-tips-box-dual)
+
+!!! tip "Divide the dual of a box constraint by the time step"
+    To compare the dual of a state constraint given by the direct method with the multiplier
+    ``\mu`` of the maximum principle, as for the guess of a boundary arc, mind its form. The
+    dual of a **path** constraint estimates ``\mu``. The dual of a **box** constraint, a bound
+    on one component, estimates ``\mu\, h``, with ``h`` the time step: divide it by ``h``.
+
+!!! note "A temporary difference"
+    The duals of box constraints are not divided by the time step for now:
+    [CTDirect.jl#639](https://github.com/control-toolbox/CTDirect.jl/issues/639). Once it is
+    fixed, both forms give ``\mu``, and this tip no longer applies.
+
+Take the wagon of the [state constraint example](@ref examples-state-constraint-first-order),
+with the speed limit ``v(t) \le v_{\max} = 1.2``: on the boundary arc ``[1/4, 3/4]``, the
+multiplier is ``\mu = 38.4``. Write the limit as a box, ``v(t) \le v_{\max}``, or as a path
+constraint, ``v(t) - v_{\max} \le 0``:
+
+```@example tips
+v_max = 1.2
+wagon_box = @def begin
+    t ∈ [0, 1], time
+    x = (q, v) ∈ R², state
+    u ∈ R, control
+    v(t) ≤ v_max, (v_con)
+    x(0) == [-1, 0]
+    x(1) == [0, 0]
+    ẋ(t) == [v(t), u(t)]
+    0.5∫(u(t)^2) → min
+end
+
+wagon_path = @def begin
+    t ∈ [0, 1], time
+    x = (q, v) ∈ R², state
+    u ∈ R, control
+    v(t) - v_max ≤ 0, (v_con)
+    x(0) == [-1, 0]
+    x(1) == [0, 0]
+    ẋ(t) == [v(t), u(t)]
+    0.5∫(u(t)^2) → min
+end
+nothing # hide
+```
+
+```@repl tips
+dim_state_constraints_box(wagon_box), dim_path_constraints_nl(wagon_path)
+```
+
+Read the dual of `v_con` in the middle of the arc, ``t = 1/2``, on grids of ``N`` steps,
+``h = 1/N``:
+
+```@example tips
+duals = map((25, 50, 100, 200)) do N
+    y_box = dual(solve(wagon_box; grid_size=N, display=false), wagon_box, :v_con)
+    y_path = dual(solve(wagon_path; grid_size=N, display=false), wagon_path, :v_con)
+    (N=N, box=y_box(0.5), box_over_h=N * y_box(0.5), path=y_path(0.5))
+end
+println("    N    box dual   box dual / h   path dual")
+for d in duals
+    @printf("%5d  %9.4f  %13.4f  %10.4f\n", d.N, d.box, d.box_over_h, d.path)
+end
+```
+
+```@example tips
+@assert all(abs(d.box_over_h - d.path) < 1e-3 for d in duals)            # hide
+@assert all(abs(d.path - 38.4) < 1 for d in duals)                        # hide
+@assert abs(duals[end].path - 38.4) < 0.05                                # hide
+@assert duals[end].box < duals[1].box / 4                                 # hide
+nothing # hide
+```
+
+The dual of the box goes to zero as the grid is refined, like ``\mu\, h``. Divided by ``h``,
+it equals the dual of the path constraint, and both tend to ``\mu = 38.4``. The two forms
+appear in the documentation: [Constrained arcs](@ref flows-constrained-arcs) writes a path
+constraint, ``x(t) - l_b \ge 0``, and compares its dual with the multiplier of the flow
+directly; the [state constraint example](@ref examples-state-constraint-first-order) writes a
+box and divides its dual by ``h``. See [Solution object](@ref results-solution) for the duals
+and their sign.
