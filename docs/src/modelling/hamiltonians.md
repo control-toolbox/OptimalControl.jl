@@ -351,6 +351,29 @@ shooting, and compares the multiplier with the dual of a direct method.
 nothing                                                 # hide
 ```
 
+### Freezing a multiplier
+
+Two lower-level tools are not exported, to keep the namespace small; they are reached
+qualified. `OptimalControl.freeze_multiplier(Hc, μ)` fixes the multiplier of a
+pseudo-Hamiltonian with constraints: it returns the pseudo-Hamiltonian $H(x, p, u, \mu)$ at the
+given value of $\mu$, whose gradient is the **partial** derivative of the maximum principle (the
+`:partial` mode, see [Partial and total derivatives](@ref modelling-hamiltonians-partial-total)).
+Conversely, `OptimalControl.multiplier(h)` returns the multiplier in feedback form
+$\mu(x, p)$ of the Hamiltonian $h$ built with `multipliers=`, which the `:total` mode
+differentiates through.
+
+```@repl main
+Hc_frozen = OptimalControl.freeze_multiplier(Hc, μ);
+Hc_frozen(x, p, u) == Hc(x, p, u, μ)
+OptimalControl.multiplier(h_b)([-0.8, v_max], [38.4, 0.0])   # μ_b(x, p) = p₁
+```
+
+```@example main
+@assert OptimalControl.freeze_multiplier(Hc, μ)(x, p, u) == Hc(x, p, u, μ)   # hide
+@assert OptimalControl.multiplier(h_b)([-0.8, v_max], [38.4, 0.0]) ≈ 38.4     # hide
+nothing                                                                      # hide
+```
+
 ## See also
 
 - [Notation and conventions](@ref modelling-formulation-conventions): $p^0$ and the signs.

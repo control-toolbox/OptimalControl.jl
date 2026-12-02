@@ -209,6 +209,15 @@ function test_ctbase()
                 Test.@test Multiplier <: AbstractMultiplier
             end
 
+            Test.@testset "multiplier tools are qualified, not exported" begin
+                for f in (:freeze_multiplier, :multiplier)
+                    Test.@test imports(OptimalControl, f, CTBase.Data)
+                    Test.@test !is_exported(OptimalControl, f)
+                end
+                H = CTBase.Data.ConstrainedPseudoHamiltonian((x, p, u, μ) -> p * u + μ * x)
+                Test.@test OptimalControl.freeze_multiplier(H, 3.0)(1.0, 2.0, 0.5) == H(1.0, 2.0, 0.5, 3.0)
+            end
+
             Test.@testset "control-law kinds are traits, not types" begin
                 # The three kinds all build a `ControlLaw`; they differ by the
                 # feedback trait parameter. Dispatching on the kind therefore

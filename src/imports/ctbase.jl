@@ -48,7 +48,8 @@ import CTBase.Exceptions:
 # in scope. `pseudo_hamiltonian`, `hamiltonian` and `control_law` are owned by
 # `CTBase.Data` too, but they are re-exported with the flow accessors in
 # imports/ctflows.jl (`CTFlows.Systems` extends the same functions, as CTModels
-# does for a model). `multiplier` and `freeze_multiplier` stay qualified.
+# does for a model). `multiplier` and `freeze_multiplier` are advanced tools: they are
+# imported below without being exported, reached as `OptimalControl.freeze_multiplier`.
 # ---------------------------------------------------------------------------
 @reexport import CTBase.Data:
 
@@ -90,6 +91,9 @@ import CTBase.Exceptions:
     # Multipliers
     AbstractMultiplier,
     Multiplier
+
+# Reached qualified (`OptimalControl.freeze_multiplier`), not exported.
+import CTBase.Data: freeze_multiplier, multiplier
 
 # ---------------------------------------------------------------------------
 # Differentiation — the AD backend strategy, reached qualified like the
