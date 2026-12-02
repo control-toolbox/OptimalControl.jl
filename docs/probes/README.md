@@ -13,6 +13,11 @@ Some claims cannot be executed by the docs build. The probes in this directory c
 - the absence of output (`display=false`);
 - external URLs written in the sources.
 
+A probe can also repeat a claim that the page already checks, when the claim depends on
+upstream behaviour that may change between two pull requests: the weekly run then catches it.
+`solve_tips.jl` does so for the [Tips](../src/solve/tips.md) page, whose examples show solves
+that fail and their fix.
+
 ## Running them
 
 ```bash
