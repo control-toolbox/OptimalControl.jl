@@ -237,11 +237,13 @@ sol = ocp_solution(built, stats, modeler)
 objective(sol), successful(sol)
 ```
 
-The same with the `Exa` modeler and MadNLP, called through `MadNLP.madnlp`:
+The same with the `Exa` modeler and MadNLP, called through `MadNLP.madnlp`. The model
+`ExaModel` keeps what it needs to read its solution back in a cache of its own, shown here
+as `ExaBuildCache`:
 
 ```@repl main
 modeler = OptimalControl.Exa()
-built = build_model(docp, init, modeler);
+built = build_model(docp, init, modeler)
 stats = madnlp(built.nlp; print_level=MadNLP.ERROR)
 sol_exa = ocp_solution(built, stats, modeler)
 objective(sol_exa), successful(sol_exa)
