@@ -1,0 +1,86 @@
+name: Docs probes
+
+# Runs the documentation probes (docs/probes/): the claims of the documentation that the
+# docs build cannot execute. Three triggers:
+#   - by hand (workflow_dispatch);
+#   - on a pull request carrying the `run probe` label;
+#   - every Monday: an upstream fix reaches the docs through a release of a dependency,
+#     not through a change here, so only a scheduled run sees it. A failure then opens an
+#     issue (a to-do: "this page can drop its caveat"), it does not break a build.
+# Kept out of CI.yml and Documentation.yml: the probes are slow (fresh processes,
+# temporary environments) and a failure does not mean the site is wrong to build.
+# See docs/probes/README.md.
+
+on:
+  schedule:
+    - cron: '0 4 * * 1' # every Monday 04:00 UTC
+  workflow_dispatch:
+  pull_request:
+    types: [labeled, synchronize, reopened]
+
+jobs:
+  probes:
+    # A 'labeled' event fires once per label added and re-evaluates against the PR's
+    # current label set: react to 'labeled' only for `run probe`, and check the label set
+    # for the other pull-request events (same rule as CTFlows' CPUProbe.yml).
+    if: >
+      github.event_name != 'pull_request' ||
+      (github.event.action == 'labeled' && github.event.label.name == 'run probe') ||
+      (github.event.action != 'labeled' && contains(github.event.pull_request.labels.*.name, 'run probe'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Setup Julia
+        uses: julia-actions/setup-julia@v2
+        with:
+          version: '1'
+
+      - name: Cache Julia packages
+        uses: julia-actions/cache@v2
+
+      - name: Add ct-registry
+        uses: julia-actions/add-julia-registry@v2
+        with:
+          key: ${{ secrets.SSH_KEY }}
+          registry: control-toolbox/ct-registry
+
+      - name: Instantiate the docs environment
+        run: julia --project=docs/ -e 'using Pkg; Pkg.develop(PackageSpec(path=pwd())); Pkg.instantiate()'
+
+      - name: Run the probes
+        run: julia --project=docs docs/probes/run.jl
+
+  notify-on-failure:
+    needs: probes
+    # Only the weekly run opens an issue: a failure on a pull request or by hand is read
+    # in its own run.
+    if: failure() && github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - name: Open an issue if none is already open
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const title = "Weekly documentation probes failing";
+            const { data: existing } = await github.rest.issues.listForRepo({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: "open",
+              labels: "probe-failure",
+            });
+            if (existing.length > 0) {
+              console.log(`An open probe-failure issue already exists (#${existing[0].number}); not creating a new one.`);
+              return;
+            }
+            await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title,
+              labels: ["probe-failure"],
+              body: `The weekly documentation probes failed. A probe for a known upstream bug fails when the bug is fixed: update the page (drop its caveat) and the probe, see docs/probes/README.md. Run: ${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`,
+            });

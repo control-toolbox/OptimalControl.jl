@@ -21,7 +21,20 @@ julia --project=docs docs/probes/run.jl links    # only the probes whose name co
 ```
 
 Each probe runs in a fresh Julia process. Some download packages into a temporary
-environment the first time, and `links.jl` needs the network. They are not run in CI.
+environment the first time, and `links.jl` needs the network.
+
+## In CI
+
+The probes are not part of `CI.yml` nor of the docs build: they are slow, and a failure does
+not mean the site is wrong to build. `DocsProbes.yml` runs them:
+
+- **on request**, from the Actions tab (`workflow_dispatch`) or with the label `run probe` on
+  a pull request;
+- **every Monday** (04:00 UTC). A failure opens an issue labelled `probe-failure` (none if one
+  is already open): an upstream fix has landed, and the page can drop its caveat.
+
+Run them by hand too at the start of a review pass, after a refresh of the docs
+`Manifest`/compat, and before a release.
 
 ## Writing a probe
 
