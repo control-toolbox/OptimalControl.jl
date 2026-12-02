@@ -193,6 +193,7 @@ See [BREAKING.md](BREAKING.md).
 - CTBase `0.30.15` → `0.30.17`, CTModels `0.21.3` → `0.21.4`, CTParser `0.9.6` → `0.9.7`, CTFlows
   `0.20` → `0.20.2`, CTLie `0.3` → `0.3.2`, in `Project.toml` and `docs/Project.toml`: the first
   releases with `ad_backend=` in both forms, the precedence rule of `plot`, and indexed `@init`.
+- CTDirect `2` → `2.1`, in `Project.toml` and `docs/Project.toml` ([#1086](https://github.com/control-toolbox/OptimalControl.jl/issues/1086)): the first release with a display of the caches of a DOCP (`DOCPCache`, `ExaBuildCache`). The Discretisation page shows `docp`, `built` and `docp.cache`.
 
 ### ✅ Compatibility
 
