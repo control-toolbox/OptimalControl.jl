@@ -5,7 +5,7 @@
 # with a solver of their own and get a `Solution` back (#1077):
 #
 #     docp  = discretize(ocp, discretizer)
-#     built = OptimalControl.build_model(docp, init, modeler)
+#     built = build_model(docp, init, modeler)
 #     stats = <any NLP solver>(built.nlp)
 #     sol   = ocp_solution(built, stats, modeler)
 #
@@ -48,7 +48,7 @@ function test_staged_pipeline()
 
         for modeler in (OptimalControl.ADNLP(), OptimalControl.Exa())
             Test.@testset "$(nameof(typeof(modeler)))" begin
-                built = OptimalControl.build_model(docp, init, modeler)
+                built = build_model(docp, init, modeler)
                 Test.@test built isa OptimalControl.BuiltModel
 
                 # The NLP of `built` is the one `nlp_model` returns.

@@ -18,9 +18,12 @@ import CTSolvers.DOCP: AbstractDiscretizer, DiscretizedModel
 @reexport import CTSolvers.DOCP: discretize, ocp_model, nlp_model, ocp_solution
 
 # `ocp_solution` takes the `BuiltModel` that `build_model` returns (the NLP and the
-# cache the modeler needs to read its solution back): both are reached qualified,
-# so a user can solve the NLP of `nlp_model` with a solver of their own (#1077).
-import CTSolvers.Optimization: build_model, BuiltModel
+# cache the modeler needs to read its solution back), so a user can solve the NLP with
+# a solver of their own (#1077). The verb `build_model` is exported with the other
+# functions of the staged pipeline; the type `BuiltModel` is reached qualified, like the
+# other types.
+@reexport import CTSolvers.Optimization: build_model
+import CTSolvers.Optimization: BuiltModel
 
 # ---------------------------------------------------------------------------
 # Modelers

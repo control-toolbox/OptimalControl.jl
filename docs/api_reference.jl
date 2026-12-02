@@ -131,6 +131,7 @@ const API_THEMES = [
                 :discretize,
                 :ocp_model,
                 :nlp_model,
+                :build_model,
                 :ocp_solution,
                 :get_build_examodel,
             ],
@@ -318,7 +319,6 @@ const API_THEMES = [
             "Discretisation and NLP models" => [
                 Symbol("CTSolvers.DOCP.AbstractDiscretizer"),
                 Symbol("CTSolvers.DOCP.DiscretizedModel"),
-                Symbol("CTSolvers.Optimization.build_model"),
                 Symbol("CTSolvers.Optimization.BuiltModel"),
             ],
             "Modelers and solvers" => [

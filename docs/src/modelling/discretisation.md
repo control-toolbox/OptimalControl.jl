@@ -218,13 +218,13 @@ stats.status, stats.objective
 What comes back is the output of the solver, not a solution of the control problem:
 `stats.solution` is the vector of the 303 unknowns, in an order internal to the discretizer,
 and `stats.multipliers` the vector of the 204 multipliers. To get the trajectories back, build
-the NLP with `OptimalControl.build_model` instead of `nlp_model`: it returns the NLP,
+the NLP with `build_model` instead of `nlp_model`: it returns the NLP,
 `built.nlp`, together with what the modeler needs to read its solution. Then `ocp_solution`
 turns the output of the solver into a [`Solution`](@ref results-solution):
 
 ```@repl main
 modeler = OptimalControl.ADNLP()
-built = OptimalControl.build_model(docp, init, modeler)
+built = build_model(docp, init, modeler)
 stats = ipopt(built.nlp; print_level=0)
 sol = ocp_solution(built, stats, modeler)
 objective(sol), successful(sol)
@@ -234,7 +234,7 @@ The same with the `Exa` modeler and MadNLP, called through `MadNLP.madnlp`:
 
 ```@repl main
 modeler = OptimalControl.Exa()
-built = OptimalControl.build_model(docp, init, modeler);
+built = build_model(docp, init, modeler);
 stats = madnlp(built.nlp; print_level=MadNLP.ERROR)
 sol_exa = ocp_solution(built, stats, modeler)
 objective(sol_exa), successful(sol_exa)

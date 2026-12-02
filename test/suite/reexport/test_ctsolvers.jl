@@ -50,12 +50,17 @@ function test_ctsolvers()
         end
 
         Test.@testset "Optimization" begin
-            # Imported, not re-exported: what `ocp_solution` needs (#1077).
-            for name in (:build_model, :BuiltModel)
-                Test.@testset "$name" begin
-                    Test.@test imports(OptimalControl, name, CTSolvers.Optimization)
-                    Test.@test !isdefined(CurrentModule, name)
-                end
+            # `build_model`, the verb that gives `ocp_solution` its input, is exported
+            # like the other functions of the staged pipeline; its type `BuiltModel`
+            # stays qualified (#1077).
+            Test.@testset "build_model" begin
+                Test.@test reexports(OptimalControl, :build_model, CTSolvers.Optimization)
+                Test.@test isdefined(CurrentModule, :build_model)
+                Test.@test getfield(OptimalControl, :build_model) isa Function
+            end
+            Test.@testset "BuiltModel" begin
+                Test.@test imports(OptimalControl, :BuiltModel, CTSolvers.Optimization)
+                Test.@test !isdefined(CurrentModule, :BuiltModel)
             end
         end
 
