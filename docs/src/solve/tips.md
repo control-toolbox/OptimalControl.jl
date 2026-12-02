@@ -265,3 +265,5 @@ helps too (see [Initial guess](@ref solve-initial-guess)), but on its own it doe
 problem without a bound. Not every problem fails without the bound: the minimum-time problem of
 the [gallery](@ref examples-double-integrator-time) has none and converges. The bound costs
 nothing, so add it anyway. With a free initial time, bound ``t_f - t_0`` below the same way.
+The [free-times tutorials](https://control-toolbox.org/Tutorials.jl/stable/tutorial-free-times-final.html)
+write their problems with such bounds, for a free final time, a free initial time, or both.
