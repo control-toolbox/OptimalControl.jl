@@ -81,13 +81,14 @@ trapezoidal scheme:
 
 ```@repl main
 discretizer = OptimalControl.Collocation(grid_size=100, scheme=:trapeze)
-docp = discretize(ocp, discretizer);
+docp = discretize(ocp, discretizer)
 ```
 
 The result is a discretised optimal control problem, or DOCP, of type
-`OptimalControl.DiscretizedModel`. It fixes the grid, the unknowns and the equations of the
-scheme, but not yet how they are evaluated and differentiated: that is the job of the modeler,
-at the next step. It keeps the problem it comes from:
+`OptimalControl.DiscretizedModel`: the problem, the discretizer, and a cache the discretizer
+fills once, for every NLP built from it. It fixes the grid, the unknowns and the equations of
+the scheme, but not yet how they are evaluated and differentiated: that is the job of the
+modeler, at the next step. It keeps the problem it comes from:
 
 ```@repl main
 ocp_model(docp) === ocp
@@ -223,7 +224,7 @@ turns the output of the solver into a [`Solution`](@ref results-solution):
 
 ```@repl main
 modeler = OptimalControl.ADNLP()
-built = OptimalControl.build_model(docp, init, modeler);
+built = OptimalControl.build_model(docp, init, modeler)
 stats = ipopt(built.nlp; print_level=0)
 sol = ocp_solution(built, stats, modeler)
 objective(sol), successful(sol)

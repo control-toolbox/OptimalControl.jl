@@ -178,19 +178,24 @@ describe(:di)
 :::
 
 Here ForwardDiff with a chunk size of one; the package DifferentiationInterface re-exports
-the ADTypes backend types. A flow takes the ADTypes backend itself, whereas the operations of
-[Geometry](@ref geometry-overview) take an `OptimalControl.DifferentiationInterface` built
-from it (see [AD backend](@ref geometry-ad-backend)):
+the ADTypes backend types. A flow takes the ADTypes backend itself, or the
+`OptimalControl.DifferentiationInterface` built from it, the form the operations of
+[Geometry](@ref geometry-overview) also accept (see [AD backend](@ref geometry-ad-backend)):
 
 ```@repl main
 using DifferentiationInterface: AutoForwardDiff
 f_ad = Flow(ocp, (x, p) -> p[2]; ad_backend=AutoForwardDiff(chunksize=1));
 f_ad(t0, x0, [12, 6], tf)
+backend = OptimalControl.DifferentiationInterface(; ad_backend=AutoForwardDiff(chunksize=1));
+f_di = Flow(ocp, (x, p) -> p[2]; ad_backend=backend);
+f_di(t0, x0, [12, 6], tf)
 ```
 
 ```@example main
 xf_ad, pf_ad = f_ad(t0, x0, [12, 6], tf)                                                  # hide
 @assert isapprox(xf_ad, [0, 0]; atol=1e-8) && isapprox(pf_ad, [12, -6]; atol=1e-8)        # hide
+xf_di, pf_di = f_di(t0, x0, [12, 6], tf)                                                  # hide
+@assert xf_di ≈ xf_ad && pf_di ≈ pf_ad                                                    # hide
 nothing                                                                                   # hide
 ```
 
@@ -208,6 +213,12 @@ arrays (`CuArray`). See the
 [GPU flows page of CTFlows](https://control-toolbox.org/CTFlows.jl/stable/flows/gpu) for what
 it supports. Called with host arrays, or without Mooncake loaded, the flow raises at the
 first call an error that names the cause.
+
+A backend passed with `ad_backend=` follows `method`, never the other way round. An ADTypes
+backend is read as a CPU backend, so on the GPU pass the strategy
+`OptimalControl.DifferentiationInterface{GPU}(…)` (see [AD backend](@ref geometry-ad-backend-gpu)).
+A strategy whose parameter differs from `method`, such as a GPU backend without
+`method=:gpu`, raises an `IncorrectArgument` when the flow is built.
 
 ## See also
 

@@ -152,13 +152,33 @@ end
 | State / control, constant | `label(t) := value` or `label := value` | `u := 2` |
 | State / control, on a grid | `label(T) := data`, `T` a time vector | `u(T) := U` |
 | Variable | `label := value` | `tf := 2.0` |
+| One component, by index | `x[i](t) := expression`, `x[i] := value`, `x[i](T) := data` | `x[1](t) := -t` |
+| Contiguous components | `x[i:j](t) := expression`, `x[i:j] := value` | `x[1:2] := [0, 1]` |
 | Alias (local name) | `name = expression` | `a = 0.5` |
 
 1-D components take a scalar (`u(t) := 2`), following the [1-D is a scalar](@ref modelling-abstract-syntax-control) rule; multi-D components take a vector (`x(t) := [1, 2]`).
 
-!!! warning "No indexed syntax"
+### [Indexed components](@id solve-initial-guess-indexed)
 
-    `x[1](t) := …` raises a `ParsingError`: `@init` works at the level of declared labels, not array positions. Write `x₁(t) := …`, or use the component's own name.
+A component is written the same way in `@def` and in `@init`: `x[1]` and `x₁` name the same component of the state, and the same holds for the control and the variable. A range `x[i:j]` gives several contiguous components at once, as a vector:
+
+```@repl main
+ig = @init ocp1 begin
+    x[1](t) := -1 + t / 10
+    x[2] := 0.0
+    u(t) := -0.2
+end;
+
+sol = solve(ocp1; init=ig, display=false);
+iterations(sol)
+```
+
+The rules:
+
+- the index is an integer literal, or a range `a:b` of integer literals; an alias defined earlier in the block works (`i = 2` then `x[i] := …`), whereas a value known only at run time, or `x[end]`, raises a `ParsingError`;
+- a time grid takes one component, `x[1](T) := X1`; on a range, `x[1:2](T) := X` is not supported: write one line per component, or `x(T) := X` for the whole block;
+- a [reference](@ref solve-initial-guess-cross-spec) to an earlier specification is written as that specification: after `x[1](t) := …`, write `x[1](t)`, not `x₁(t)`; a component given by a range, `x[1:2](t) := …`, cannot be referenced on its own;
+- a component given twice, `x[1]` and `x₁`, or together with its block, `x[1]` and `x`, is an error.
 
 ### Constant
 

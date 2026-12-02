@@ -104,6 +104,8 @@ See [BREAKING.md](BREAKING.md).
 - **`OptimalControl.SolverFailure`** ([#1078](https://github.com/control-toolbox/OptimalControl.jl/issues/1078)), the exception a flow throws when an integration fails, is reachable like the six other exceptions.
 - **`OptimalControl.UniformGrid` and `OptimalControl.AdaptiveGrid`**, the values of the `grid` keyword of a flow's trajectory call, are reachable.
 - **`show_trace` is an alias of the `display` option of `solve`** ([#785](https://github.com/control-toolbox/OptimalControl.jl/issues/785)), the name NonlinearSolve and Optim use, in descriptive and explicit mode alike. Giving both `display` and `show_trace` raises an `IncorrectArgument`, as `init` and `initial_guess` do; the message now names the aliases of the option at fault.
+- **`@init` accepts indexed left-hand sides** ([#1101](https://github.com/control-toolbox/OptimalControl.jl/issues/1101), [CTParser#434](https://github.com/control-toolbox/CTParser.jl/issues/434)), as `@def` does: `x[1](t) := …`, `x[2] := …`, `x[1](T) := X1`, `x[1:2](t) := …`, `x[1:2] := …` (CTParser 0.9.7). The Initial guess page lists the forms and their rules; `test/suite/solve/test_init_indexed.jl` checks each of them.
+- **`ad_backend=` takes both forms everywhere** ([CTBase#676](https://github.com/control-toolbox/CTBase.jl/issues/676)): a strategy, `OptimalControl.DifferentiationInterface(…)`, or an ADTypes backend, `AutoForwardDiff(…)`, for `ad`, `Poisson`, `∂ₜ`, `@Lie`, `dg_ad_backend!` and `Flow` alike (CTBase 0.30.17, CTLie 0.3.2, CTFlows 0.20.2). Before, the operations of Geometry took only the first and `Flow` only the second. `test/suite/flows/test_ad_backend_forms.jl` checks both forms.
 
 ### 🐛 Bug Fixes
 
@@ -131,6 +133,7 @@ See [BREAKING.md](BREAKING.md).
   The compat `ADNLPModels = "0.8"` is unchanged: update the package (`Pkg.update("ADNLPModels")`) to get 0.8.15. The two boundary-constraint cases of the same issue, `x(0) - [-1, v] == [0, 0]` and `x(0) - [-one(v), v] == [0, 0]`, were fixed by 0.8.14.
 
 - **`init` and `initial_guess` together raise "Conflicting aliases" in descriptive mode too** ([#964](https://github.com/control-toolbox/OptimalControl.jl/issues/964)). Explicit mode already reported the conflict; descriptive mode, the common case, routed the leftover `init` to the strategies and rejected it as an unknown option, with unrelated suggestions. Both modes now run the same check before any routing.
+- **One precedence rule for the attributes of `plot`, with Plots and Makie** ([CTBase#672](https://github.com/control-toolbox/CTBase.jl/issues/672)): a `*_style` wins over the same attribute passed to `plot`, which wins over the defaults. With Plots, `plot(sol; linewidth=3)` kept the default width 2; with Makie, `color=` passed to `plot` won over `state_style=(color=…,)`. Fixed upstream in CTBase 0.30.16 and CTModels 0.21.4; the Plot pages state the rule.
 
 ### 🧪 Testing
 
@@ -176,6 +179,8 @@ See [BREAKING.md](BREAKING.md).
 - A local docs build resolves the sibling packages against their published inventories, as on CI ([ct-conventions#69](https://github.com/control-toolbox/ct-conventions/issues/69), `SITE4`). It used to read `../<Sibling>/docs/build/1/objects.inv` first, and an old build there (CTModels 0.19.7 against 0.21.1 published) broke the `@extref`s added since. The local builds are read only with `CT_LOCAL_INVENTORIES=true julia --project=docs docs/make.jl`, and the build then names each one and its version.
 - ct-conventions pinned at `v0.15.0` in `AGENTS.md`.
 
+- *Discretisation* (`modelling/discretisation.md`) displays `docp` and the built model, now that their display is short (CTSolvers 0.7.1, [#1086](https://github.com/control-toolbox/OptimalControl.jl/issues/1086)). *AD backend* and *Flows overview* say that one `ad_backend=` value works for the operations and for `Flow`, and that a backend follows `method`.
+
 ### 📦 Dependencies
 
 - ADNLPModels `0.8` → `0.8.15`, in `Project.toml` and `docs/Project.toml`: the first release where a constant in a vector expression of `@def` no longer breaks the `:adnlp` modeler ([#481](https://github.com/control-toolbox/OptimalControl.jl/issues/481)), now guarded by `test/suite/problems/test_constant_components.jl`.
@@ -183,6 +188,9 @@ See [BREAKING.md](BREAKING.md).
   ecosystem, all in General: CTBase `0.30` → `0.30.13`, CTModels `0.19` → `0.21.1`, CTParser
   `0.9` → `0.9.6`, CTSolvers `0.5` → `0.7`, CTDirect `1` → `2`, CTFlows `0.18` → `0.18.3`,
   CTLie `0.2` → `0.3`. The lower bounds are the ones CTDirect `2` and CTFlows `0.18.3` require.
+- CTBase `0.30.15` → `0.30.17`, CTModels `0.21.3` → `0.21.4`, CTParser `0.9.6` → `0.9.7`, CTFlows
+  `0.20` → `0.20.2`, CTLie `0.3` → `0.3.2`, in `Project.toml` and `docs/Project.toml`: the first
+  releases with `ad_backend=` in both forms, the precedence rule of `plot`, and indexed `@init`.
 
 ### ✅ Compatibility
 
