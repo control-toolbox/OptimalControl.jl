@@ -87,11 +87,16 @@ tf_free = @def begin
     tf + 0.5∫(u(t)^2) → min
 end
 check(!successful(solve(tf_free; display=false)), "free tf: no bound, the solve fails")
+sol_guess = solve(tf_free; init=(variable=1.0,), display=false)
 check(
-    !successful(solve(tf_free; init=(variable=1.0,), display=false)),
-    "free tf: no bound, a guess tf = 1 does not save it",
+    !successful(sol_guess) && variable(sol_guess) < 0,
+    "free tf: no bound, a guess tf = 1 does not save it (tf goes below 0)",
 )
-check(!successful(solve(tf_problem(0); display=false)), "free tf: tf ≥ 0 is not enough")
+sol_nonneg = solve(tf_problem(0); display=false)
+check(
+    !successful(sol_nonneg) && variable(sol_nonneg) < 1e-6,
+    "free tf: tf ≥ 0 is not enough (tf goes to 0)",
+)
 sol_bounded = solve(tf_problem(0.1); display=false)
 check(
     successful(sol_bounded) && abs(variable(sol_bounded) - 18^(1 / 4)) < 1e-3,

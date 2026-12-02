@@ -16,7 +16,7 @@ nothing # hide
 
 ## [An L¹ cost: split the control](@id solve-tips-l1)
 
-!!! tip "Write ``u = u^+ - u^-`` with ``u^\pm \ge 0``"
+!!! tip "Write u = u⁺ − u⁻, with u⁺ ≥ 0 and u⁻ ≥ 0"
     A cost ``\int |u(t)|\,\mathrm{d}t`` is not differentiable at ``u = 0``, and the solver may
     fail to converge. Replace the control by two nonnegative controls, ``u^+`` and ``u^-``,
     and the cost by ``\int (u^+(t) + u^-(t))\,\mathrm{d}t``: the problem is smooth again.
@@ -24,7 +24,7 @@ nothing # hide
 Take ``\dot x = -x + u``, ``|u| \le 1``, from ``x(0) = -1`` to ``x(1) = 0``, and minimise the
 L¹ norm of the control. Written with `abs`, Ipopt does not converge:
 
-```@example tips
+```@repl tips
 l1_abs = @def begin
     t ∈ [0, 1], time
     x ∈ R, state
@@ -34,15 +34,15 @@ l1_abs = @def begin
     x(1) == 0
     ẋ(t) == -x(t) + u(t)
     ∫(abs(u(t))) → min
-end
-
-sol_abs = solve(l1_abs; grid_size=50, display=false)
-successful(sol_abs), objective(sol_abs)
+end;
+sol_abs = solve(l1_abs; grid_size=50, display=false);
+successful(sol_abs)
+iterations(sol_abs)
 ```
 
 Split the control into ``u^+ - u^-``. The bounds ``|u| \le 1`` become ``0 \le u^\pm \le 1``:
 
-```@example tips
+```@repl tips
 l1_split = @def begin
     t ∈ [0, 1], time
     x ∈ R, state
@@ -53,25 +53,30 @@ l1_split = @def begin
     x(1) == 0
     ẋ(t) == -x(t) + u⁺(t) - u⁻(t)
     ∫(u⁺(t) + u⁻(t)) → min
-end
-
-sol_split = solve(l1_split; grid_size=50, display=false)
-successful(sol_split), objective(sol_split)
+end;
+sol_split = solve(l1_split; grid_size=50, display=false);
+successful(sol_split)
+iterations(sol_split)
 ```
 
 The optimal control is off, ``u = 0``, then ``u = 1`` from ``t_1 = \ln(\mathrm{e} - 1)`` on,
-for a cost ``1 - t_1 \approx 0.4587``. The split problem converges to it in a few iterations; the
-cost of the `abs` version is about 0.04 too high.
+for a cost ``1 - t_1``. The split problem reaches it; the cost of the `abs` version is about 0.04
+too high:
+
+```@repl tips
+t1 = log(ℯ - 1);
+J_l1 = 1 - t1
+objective(sol_split) - J_l1
+objective(sol_abs) - J_l1
+```
 
 ```@example tips
-t1 = log(ℯ - 1)
-J_l1 = 1 - t1
 @assert !successful(sol_abs)                                              # hide
 @assert successful(sol_split)                                             # hide
 @assert abs(objective(sol_split) - J_l1) < 1e-4                           # hide
 @assert objective(sol_abs) - J_l1 > 0.02                                  # hide
 @assert iterations(sol_split) < 30 < iterations(sol_abs)                  # hide
-(iterations(sol_abs), iterations(sol_split))
+nothing # hide
 ```
 
 ::: details Code of the figure
@@ -100,10 +105,11 @@ control. The indirect resolution of this problem, an off arc then a bang arc, is
 
 ## [Oscillations along a singular arc: regularise](@id solve-tips-regularisation)
 
-!!! tip "Add a small ``\varepsilon \int u(t)^2\,\mathrm{d}t`` to the cost"
+!!! tip "Add a small ε ∫ u² to the cost"
     When the control enters the problem linearly, a singular arc is often solved with a control
-    that oscillates from one grid point to the next. A small quadratic term in the control
-    removes the oscillations, at the price of a small change of the problem.
+    that oscillates from one grid point to the next. A small quadratic term in the control,
+    ``\varepsilon \int u(t)^2\,\mathrm{d}t``, removes the oscillations, at the price of a small
+    change of the problem.
 
 Take the turnpike problem of the [gallery](@ref examples-turnpike): ``\dot x = u``,
 ``|u| \le 1``, from ``x(0) = 1`` to ``x(2) = 1/2``, minimising
@@ -151,18 +157,21 @@ The total variation of the control on the grid, ``\sum_i |u_{i+1} - u_i|``, is 2
 control: one jump of 1 at each switching time. It measures the oscillations, and the
 regularisation brings it back to 2. The cost changes by about ``10^{-4}``:
 
+```@repl tips
+variation(sol) = sum(abs, diff(control(sol).(time_grid(sol))));
+variation(sol_osc)
+variation(sol_reg)
+J_turnpike = 3 / 16;
+objective(sol_osc) - J_turnpike
+objective(sol_reg) - J_turnpike
+```
+
 ```@example tips
-variation(sol) = sum(abs, diff(control(sol).(time_grid(sol))))
-J_turnpike = 3 / 16
 @assert successful(sol_osc) && successful(sol_reg)                       # hide
 @assert variation(sol_osc) > 4                                            # hide
 @assert abs(variation(sol_reg) - 2) < 0.1                                 # hide
 @assert abs(objective(sol_reg) - J_turnpike) < 5e-4                       # hide
-(variation(sol_osc), variation(sol_reg))
-```
-
-```@example tips
-(objective(sol_osc), objective(sol_reg), J_turnpike)
+nothing # hide
 ```
 
 ::: details Code of the figure
@@ -188,12 +197,13 @@ The price shows at the switching times: the regularised control does not jump, i
 singular arc over a few grid steps. The oscillations depend on the grid: with
 `grid_size=100`, as in the gallery, they are almost gone, and they come back with
 `grid_size=150`. Changing the grid is not a fix, the regularisation is. Take ``\varepsilon``
-small, and check that the cost hardly moves when you divide it by 10. For the indirect resolution of the singular arc, see the
-[turnpike example](@ref examples-turnpike) and [Singular control](@ref examples-singular-control).
+small, and check that the cost hardly moves when you divide it by 10. For the indirect
+resolution of the singular arc, see the [turnpike example](@ref examples-turnpike) and
+[Singular control](@ref examples-singular-control).
 
 ## [Free final time: bound it below](@id solve-tips-free-final-time)
 
-!!! tip "Add ``t_f \ge t_{\min} > 0``"
+!!! tip "Add tf ≥ tmin, with tmin > 0"
     With a free final time, the solver may try ``t_f \le 0``: the grid collapses or reverses,
     an integral cost can become negative, and the solve fails. A lower bound on ``t_f``,
     **away from 0**, prevents it. ``t_f \ge 0`` is not enough.
@@ -201,9 +211,14 @@ small, and check that the cost hardly moves when you divide it by 10. For the in
 Take the double integrator from ``x(0) = (-1, 0)`` to ``x(t_f) = (0, 0)``, minimising
 ``t_f + \frac{1}{2} \int_0^{t_f} u(t)^2\,\mathrm{d}t``. For a fixed ``t_f``, the least energy
 is ``6/t_f^3``, so the optimal final time minimises ``t_f + 6/t_f^3``: ``t_f^* = 18^{1/4}``.
-Without a bound, the solve fails:
+Without a bound, the solve fails, with ``t_f`` at 0:
 
 ```@example tips
+Base.CoreLogging.disable_logging(Base.CoreLogging.Warn) # hide
+nothing # hide
+```
+
+```@repl tips
 tf_free = @def begin
     tf ∈ R, variable
     t ∈ [0, tf], time
@@ -213,16 +228,38 @@ tf_free = @def begin
     x(tf) == [0, 0]
     ẋ(t) == [x₂(t), u(t)]
     tf + 0.5∫(u(t)^2) → min
-end
-
-sol_free = solve(tf_free; display=false)
-successful(sol_free), variable(sol_free)
+end;
+sol_free = solve(tf_free; display=false);
+successful(sol_free)
+variable(sol_free)
 ```
 
 ``t_f \ge 0`` does not help: ``t_f`` goes to 0, where reaching the target costs an infinite
-energy. Bound it by a positive number instead, here ``t_f \ge 0.1``:
+energy, and even slightly below:
 
-```@example tips
+```@repl tips
+tf_nonneg = @def begin
+    tf ∈ R, variable
+    t ∈ [0, tf], time
+    x ∈ R², state
+    u ∈ R, control
+    tf ≥ 0
+    x(0) == [-1, 0]
+    x(tf) == [0, 0]
+    ẋ(t) == [x₂(t), u(t)]
+    tf + 0.5∫(u(t)^2) → min
+end;
+sol_nonneg = solve(tf_nonneg; display=false);
+successful(sol_nonneg)
+variable(sol_nonneg)
+```
+
+When ``t_f`` ends below ``t_0 = 0``, the solution is built on a decreasing time grid, and
+`solve` warns: *The time grid for state is not increasing. It is reordered.* (the warnings are
+hidden on this page). That warning is the sign of this problem. Bound ``t_f`` by a positive
+number instead, here ``t_f \ge 0.1``:
+
+```@repl tips
 tf_bounded = @def begin
     tf ∈ R, variable
     t ∈ [0, tf], time
@@ -233,40 +270,33 @@ tf_bounded = @def begin
     x(tf) == [0, 0]
     ẋ(t) == [x₂(t), u(t)]
     tf + 0.5∫(u(t)^2) → min
-end
-
-sol_bounded = solve(tf_bounded; display=false)
-successful(sol_bounded), variable(sol_bounded), 18^(1 / 4)
+end;
+sol_bounded = solve(tf_bounded; display=false);
+successful(sol_bounded)
+variable(sol_bounded)
+18^(1 / 4)
 ```
 
 ```@example tips
-tf_nonneg = @def begin                                                    # hide
-    tf ∈ R, variable                                                      # hide
-    t ∈ [0, tf], time                                                     # hide
-    x ∈ R², state                                                         # hide
-    u ∈ R, control                                                        # hide
-    tf ≥ 0                                                                # hide
-    x(0) == [-1, 0]                                                       # hide
-    x(tf) == [0, 0]                                                       # hide
-    ẋ(t) == [x₂(t), u(t)]                                                 # hide
-    tf + 0.5∫(u(t)^2) → min                                               # hide
-end                                                                       # hide
-sol_nonneg = solve(tf_nonneg; display=false)                              # hide
+sol_guess = solve(tf_free; init=(variable=1.0,), display=false)           # hide
 @assert !successful(sol_free)                                             # hide
 @assert !successful(sol_nonneg)                                           # hide
-@assert !successful(solve(tf_free; init=(variable=1.0,), display=false))  # hide
+@assert variable(sol_nonneg) < 1e-6                                       # hide
+@assert !successful(sol_guess) && variable(sol_guess) < 0                 # hide
 @assert successful(sol_bounded)                                           # hide
 @assert abs(variable(sol_bounded) - 18^(1 / 4)) < 1e-3                    # hide
+Base.CoreLogging.disable_logging(Base.CoreLogging.BelowMinLevel)          # hide
 nothing # hide
 ```
 
 The bound is not active at the solution: it only keeps the iterates away from ``t_f \le 0``.
 Choose it below any final time you expect. A guess on ``t_f``, with `init=(variable=1.0,)`,
 helps too (see [Initial guess](@ref solve-initial-guess)), but on its own it does not save the
-problem without a bound. Not every problem fails without the bound: the minimum-time problem of
-the [gallery](@ref examples-double-integrator-time) has none and converges. The bound costs
-nothing, so add it anyway. With a free initial time, bound ``t_f - t_0`` below the same way.
-The [free-times tutorials](https://control-toolbox.org/Tutorials.jl/stable/tutorial-free-times-final.html)
+problem without a bound: ``t_f`` then goes far below 0. Not every problem fails without the
+bound: the minimum-time problem of the [gallery](@ref examples-double-integrator-time) has none
+and converges. The bound costs nothing, so add it anyway. With a free initial time, bound
+``t_f - t_0`` below the same way. The
+[free-times tutorials](https://control-toolbox.org/Tutorials.jl/stable/tutorial-free-times-final.html)
 write their problems with such bounds, for a free final time, a free initial time, or both.
 
 ## [A fine grid: start from a coarse one](@id solve-tips-coarse-grid)
@@ -322,11 +352,12 @@ steps, started from the coarse solution:
 solve(goddard; grid_size=20, display=false)                               # hide
 solve(goddard; grid_size=500, init=solve(goddard; grid_size=20, display=false), display=false) # hide
 time_direct = @elapsed sol_direct = solve(goddard; grid_size=500, display=false)
-
 time_coarse = @elapsed sol_coarse = solve(goddard; grid_size=20, display=false)
 time_fine = @elapsed sol_fine = solve(goddard; grid_size=500, init=sol_coarse, display=false)
 
-(iterations(sol_direct), iterations(sol_coarse), iterations(sol_fine))
+@show iterations(sol_direct) iterations(sol_coarse) iterations(sol_fine)
+@show time_direct time_coarse + time_fine
+nothing # hide
 ```
 
 ```@example tips
@@ -334,7 +365,7 @@ time_fine = @elapsed sol_fine = solve(goddard; grid_size=500, init=sol_coarse, d
 @assert abs(objective(sol_fine) - objective(sol_direct)) < 1e-6                   # hide
 @assert 4 * iterations(sol_fine) < iterations(sol_direct)                         # hide
 @assert time_coarse + time_fine < time_direct                                     # hide
-(time_direct, time_coarse + time_fine)
+nothing # hide
 ```
 
 Both reach the same solution. Started from the coarse solution, the fine grid needs about ten
@@ -372,6 +403,10 @@ end
 
 grids = [20, 40, 80, 160, 320]
 sols = [solve(oscillator; grid_size=N, display=false) for N in grids]
+nothing # hide
+```
+
+```@repl tips
 all(successful, sols)
 ```
 
