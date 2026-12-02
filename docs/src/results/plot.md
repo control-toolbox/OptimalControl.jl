@@ -123,14 +123,25 @@ plot(
 ```
 
 `state_style`, `costate_style` and `control_style` set the series attributes of one group,
-as a `NamedTuple`; they take precedence over the same attribute passed to `plot`:
+as a `NamedTuple`. The precedence is the same with Plots and with
+[Makie](@ref results-plot-makie-attributes): a `*_style` wins over the same attribute passed
+to `plot`, which wins over the defaults (curves are drawn with `linewidth=2`):
 
 ```@example main
 plot(sol, :state, :costate, :control;
     state_style=(color=:blue,),
     costate_style=(color=:black, linestyle=:dash),
-    control_style=(color=:red, linewidth=2),
+    control_style=(color=:red, linewidth=3),
 )
+```
+
+```@example main
+paths(plt) = [s for s in plt.series_list if s[:seriestype] == :path]                    # hide
+@assert all(s[:linewidth] == 2 for s in paths(plot(sol, :state)))                       # hide
+@assert all(s[:linewidth] == 3 for s in paths(plot(sol, :state; linewidth=3)))          # hide
+plt_check = plot(sol, :state; color=:red, state_style=(color=:blue,))                   # hide
+@assert all(s[:seriescolor] == Plots.RGBA(0, 0, 1, 1) for s in paths(plt_check))        # hide
+nothing                                                                                 # hide
 ```
 
 `time_style` styles the vertical lines at the initial and final times. Every `*_style` also

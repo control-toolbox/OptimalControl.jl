@@ -144,10 +144,21 @@ name is `xgridvisible=false` (and `ygridvisible`).
 | Series | every curve of the solution | `color`, `linewidth`, `linestyle`, `alpha`, `marker`, `markersize`, `label` | [lines attributes](https://docs.makie.org/stable/reference/plots/lines) |
 
 As with Plots, a series attribute reaches the curves of the solution, not the vertical lines
-at the initial and final times, nor the lines of the constraints.
+at the initial and final times, nor the lines of the constraints. The precedence is also the
+same: a `*_style` wins over the same attribute passed to `plot`, which wins over the defaults
+(see [Plot](@ref results-plot)).
 
 ```@example main
 Makie.plot(sol; xgridvisible=false, ygridvisible=false, linestyle=:dash)
+```
+
+```@example main
+mk_lines(f) = [p for p in f.content[1].scene.plots if p isa Lines]                          # hide
+@assert all(p.linewidth[] == 2 for p in mk_lines(Makie.plot(sol, :state)))                  # hide
+f_check = Makie.plot(sol, :state; color=:red, linewidth=3, state_style=(color=:blue,))     # hide
+@assert all(p.linewidth[] == 3 for p in mk_lines(f_check))                                  # hide
+@assert all(p.color[] == Makie.RGBAf(0, 0, 1, 1) for p in mk_lines(f_check))               # hide
+nothing                                                                                     # hide
 ```
 
 The `*_style` keywords are not limited to this list: they take any attribute of the Makie
