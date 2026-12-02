@@ -397,6 +397,7 @@ with_api_reference(src_dir, ext_dir) do api_pages
                 "Hamiltonians of a problem" => "modelling/hamiltonians.md",
                 "Discretisation" => "modelling/discretisation.md",
                 "With AI" => "modelling/with-ai.md",
+                "Tips" => "modelling/tips.md",
             ],
             "Solve (direct)" => [
                 "Overview" => "solve/overview.md",
