@@ -41,15 +41,17 @@ using DifferentiationInterface: AutoForwardDiff
 backend = OptimalControl.DifferentiationInterface(; ad_backend=AutoForwardDiff(chunksize=1))
 ```
 
-Every operation accepts this backend with `ad_backend=`, for one call. A `Flow` takes its
-keyword `ad_backend=` differently: the ADTypes backend itself, `AutoForwardDiff(chunksize=1)`,
-not the `OptimalControl.DifferentiationInterface` built from it (see
-[Flows overview](@ref flows-overview)); each rejects the form of the other.
+Every operation accepts this backend with `ad_backend=`, for one call. It also accepts the
+ADTypes backend itself, `AutoForwardDiff(chunksize=1)`, which stands for the CPU
+`OptimalControl.DifferentiationInterface` built from it. The same two forms work for a
+`Flow` (see [Flows overview](@ref flows-overview)), so one value can be passed everywhere. A
+backend for the GPU is always given in the first form (see [GPU](@ref geometry-ad-backend-gpu) below).
 
 ```@repl main
 X(x) = [x[2], -x[1]];
 f(x) = x[1]^2 + x[2]^2 + x[1];
 ad(X, f; ad_backend=backend)([1.0, 2.0])   # 2x₁x₂ - 2x₂x₁ + x₂
+ad(X, f; ad_backend=AutoForwardDiff(chunksize=1))([1.0, 2.0])
 ```
 
 `dg_ad_backend!` changes the default for the rest of the session. Keep the previous one to
@@ -67,13 +69,14 @@ dg_ad_backend()
 ```
 
 ```@example main
-@assert ad(X, f; ad_backend=backend)([1.0, 2.0]) ≈ 2   # hide
-@assert ad(X, f)([1.0, 2.0]) ≈ 2                       # hide
-@assert dg_ad_backend() === previous                   # hide
-nothing                                                # hide
+@assert ad(X, f; ad_backend=backend)([1.0, 2.0]) ≈ 2                         # hide
+@assert ad(X, f; ad_backend=AutoForwardDiff(chunksize=1))([1.0, 2.0]) ≈ 2    # hide
+@assert ad(X, f)([1.0, 2.0]) ≈ 2                                             # hide
+@assert dg_ad_backend() === previous                                         # hide
+nothing                                                                      # hide
 ```
 
-## GPU
+## [GPU](@id geometry-ad-backend-gpu)
 
 The GPU backend is built with the parameter `GPU`. Its default is Mooncake, since ForwardDiff
 does not run on GPU arrays:
@@ -83,7 +86,8 @@ OptimalControl.DifferentiationInterface{GPU}()
 ```
 
 It differentiates functions of `CuArray`s, and needs CUDA and Mooncake to be loaded, as
-`Flow(…; method=:gpu)` does (see [Flows overview](@ref flows-overview)).
+`Flow(…; method=:gpu)` does. An ADTypes backend passed alone always stands for the CPU: on the
+GPU, pass this strategy (see [Flows overview](@ref flows-overview)).
 
 ## See also
 
