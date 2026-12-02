@@ -24,6 +24,7 @@ using OrdinaryDiffEqTsit5
 using NonlinearSolve
 using Printf
 using LinearAlgebra: norm
+using Plots
 nothing # hide
 ```
 
@@ -459,3 +460,107 @@ On this problem, the shooting from the middle converges for ``T = 5``, ``10`` an
 ``T = 40``, from the same guess, it stops at a residual of about ``10^{-8}``.
 
 [^TZ]: E. Trélat, E. Zuazua, *The turnpike property in finite-dimensional nonlinear optimal control*, J. Differential Equations, 258 (2015), no. 1, 81–114.
+
+## [A family of problems: discrete continuation](@id flows-tips-continuation)
+
+!!! tip "Deform the problem, from a simple one to the one you want"
+    Embed the problem in a family indexed by a parameter, from a member that is easy to solve to
+    the one you want, and solve a sequence of members, each shooting started from the solution of
+    the previous one. This gives the curve of solutions along the parameter, and its limit.
+
+Take ``\dot x = -x + u``, from ``x(0) = 0`` to ``x(2) = 1 - \mathrm{e}^{-1}``, with the L¹ cost
+``\int_0^2 |u(t)|\,\mathrm{d}t`` and ``|u| \le 1``. The optimal control is ``u = 0`` on
+``[0, 1]`` and ``u = 1`` on ``[1, 2]``, and the costate is ``p(t) = p_0\, \mathrm{e}^t`` with
+``|p(1)| = 1``: ``p_0 = \mathrm{e}^{-1}``. Deform the cost with a logarithmic barrier of weight
+``\varepsilon``, which keeps ``|u| < 1`` and makes the maximising control a smooth function of
+the costate:
+
+```@example tips
+x_start, x_target = 0, 1 - exp(-1)
+l1 = @def begin
+    ε ∈ R, variable
+    t ∈ [0, 2], time
+    x ∈ R, state
+    u ∈ R, control
+    x(0) == x_start
+    x(2) == x_target
+    ẋ(t) == -x(t) + u(t)
+    ∫(abs(u(t)) - ε * (log(abs(u(t))) + log(max(1 - abs(u(t)), 1e-8)))) → min
+end
+
+function u_barrier(x, p, ε)          # the maximising control, for ε > 0
+    ψ = abs(p) - 1
+    u = -2ε / (ψ - 2ε - sqrt(ψ^2 + 4ε^2))
+    return p < 0 ? -u : u
+end
+
+f_l1 = Flow(l1, u_barrier)
+shoot_l1!(s, ξ, ε) = (s[1] = f_l1(0, x_start, ξ[1], 2; variable=ε)[1] - x_target; nothing)
+nothing # hide
+```
+
+For ``\varepsilon = 1``, the problem is smooth and easy. Decrease ``\varepsilon`` to ``10^{-4}``,
+each shooting started from the previous solution:
+
+```@example tips
+εs = exp.(range(log(1), log(1e-4); length=10))
+p0s, steps = Float64[], Int[]
+let guess = 0.2
+    for ε in εs
+        sol = NonlinearSolve.solve(NonlinearProblem(shoot_l1!, [guess], ε),
+                                   NewtonRaphson(; autodiff=AutoFiniteDiff());
+                                   abstol=1e-10, reltol=1e-10)
+        guess = sol.u[1]
+        push!(p0s, guess); push!(steps, sol.stats.nsteps)
+    end
+end
+println("      ε          p0      Newton iterations")
+for (ε, p0, n) in zip(εs, p0s, steps)
+    @printf("%10.2e  %10.6f  %4d\n", ε, p0, n)
+end
+```
+
+::: details Code of the figure
+
+```@example tips
+plt_cont = plot(εs, p0s; xscale=:log10, xflip=true, marker=:circle, label="p₀(ε)",
+                xlabel="ε", ylabel="p₀", size=(600, 300), legend=:topright)
+hline!(plt_cont, [exp(-1)]; label="e⁻¹, the L¹ limit", color=:black, linestyle=:dash)
+nothing # hide
+```
+
+:::
+
+```@example tips
+plt_cont # hide
+```
+
+```@example tips
+fixed_steps = map(εs) do ε                                                # hide
+    sol = NonlinearSolve.solve(NonlinearProblem(shoot_l1!, [0.2], ε),     # hide
+                               NewtonRaphson(; autodiff=AutoFiniteDiff()); # hide
+                               abstol=1e-10, reltol=1e-10)                # hide
+    @assert sol.retcode == NonlinearSolve.ReturnCode.Success              # hide
+    @assert abs(sol.u[1] - p0s[findfirst(==(ε), εs)]) < 1e-8              # hide
+    sol.stats.nsteps                                                      # hide
+end                                                                       # hide
+@assert abs(p0s[end] - exp(-1)) < 1e-4                                    # hide
+@assert steps[end] < minimum(fixed_steps)                                 # hide
+nothing # hide
+```
+
+Along the continuation, ``p_0(\varepsilon)`` tends to ``\mathrm{e}^{-1}``, the costate of the L¹
+problem, and the last shootings need 2 or 3 Newton iterations. On this problem, each shooting
+also converges from the same guess ``p_0 = 0.2``, in 5 iterations: the continuation is not
+needed to converge here, it gives the curve and saves iterations. The barrier is one way to
+deform a problem; a regularisation of the cost, as in the tip
+[Oscillations along a singular arc](@ref solve-tips-regularisation), is another. When the curve
+of solutions has turning points, a discrete continuation in the parameter stops at them, and a
+pseudo-arclength continuation, as in BifurcationKit.jl, follows the curve beyond.
+
+!!! note "Finite differences for the Jacobian"
+    The shootings above use `NewtonRaphson(; autodiff=AutoFiniteDiff())`. With ForwardDiff,
+    the default of `NonlinearSolve`, the first shooting through a flow fails with "Cannot
+    determine ordering of Dual tags" when it is the first use of ForwardDiff in the session,
+    for instance in a script without a direct solve before
+    ([CTBase.jl#680](https://github.com/control-toolbox/CTBase.jl/issues/680)).

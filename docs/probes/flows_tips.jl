@@ -8,6 +8,32 @@ using NLPModelsIpopt
 using OrdinaryDiffEqTsit5
 using NonlinearSolve
 
+# --- Known upstream bug, CTBase.jl#680 (must be the first ForwardDiff use of this file) ----
+# The first NonlinearSolve shooting through a flow with ForwardDiff fails when it is the first
+# use of ForwardDiff of the session: NonlinearSolve's tag was counted while precompiling, so it
+# counts more than the inner tag of the flow (ForwardDiff.jl#714). When fixed, this check fails: drop the
+# note "Finite differences for the Jacobian" of the continuation tip, and this check.
+let
+    ocp = @def begin
+        t ∈ [0, 1], time
+        x ∈ R, state
+        u ∈ R, control
+        x(0) == 0
+        x(1) == 0.5
+        ẋ(t) == -x(t) + u(t)
+        0.5∫(u(t)^2) → min
+    end
+    f = Flow(ocp, (x, p) -> p)
+    shoot!(s, ξ, _) = (s[1] = f(0, 0.0, ξ[1], 1)[1] - 0.5; nothing)
+    attempt() = try
+        NonlinearSolve.solve(NonlinearProblem(shoot!, [0.2])).retcode == NonlinearSolve.ReturnCode.Success
+    catch e
+        occursin("Cannot determine ordering of Dual tags", sprint(showerror, e)) ? :tag_error : rethrow()
+    end
+    check(attempt() === :tag_error,
+          "CTBase.jl#680: the first ForwardDiff shooting of the session fails on the tag ordering")
+end
+
 # --- A singular arc: a threshold relative to the switching function ----------------------
 const t0, r0, v0, m0, vmax, mf = 0, 1, 0, 1, 0.1, 0.6
 const Cd, Tmax, β, b = 310, 3.5, 500, 2
@@ -188,3 +214,39 @@ for T in (5, 10, 20)
 end
 r40 = turnpike_shots(40)
 check(!r40.middle_ok && r40.middle_res < 1e-6, "turnpike T=40: from the middle, stops at a small residual")
+
+# --- A family of problems: discrete continuation ------------------------------------------
+x_start, x_target = 0, 1 - exp(-1)
+l1 = @def begin
+    ε ∈ R, variable
+    t ∈ [0, 2], time
+    x ∈ R, state
+    u ∈ R, control
+    x(0) == x_start
+    x(2) == x_target
+    ẋ(t) == -x(t) + u(t)
+    ∫(abs(u(t)) - ε * (log(abs(u(t))) + log(max(1 - abs(u(t)), 1e-8)))) → min
+end
+function u_barrier(x, p, ε)
+    ψ = abs(p) - 1
+    u = -2ε / (ψ - 2ε - sqrt(ψ^2 + 4ε^2))
+    return p < 0 ? -u : u
+end
+f_l1 = Flow(l1, u_barrier)
+shoot_l1!(s, ξ, ε) = (s[1] = f_l1(0, x_start, ξ[1], 2; variable=ε)[1] - x_target; nothing)
+solve_l1(ε, guess) = NonlinearSolve.solve(NonlinearProblem(shoot_l1!, [guess], ε),
+                                          NewtonRaphson(; autodiff=AutoFiniteDiff());
+                                          abstol=1e-10, reltol=1e-10)
+εs = exp.(range(log(1), log(1e-4); length=10))
+cont = let guess = 0.2
+    map(εs) do ε
+        sol = solve_l1(ε, guess); guess = sol.u[1]; sol
+    end
+end
+fixed = [solve_l1(ε, 0.2) for ε in εs]
+ok(sol) = sol.retcode == NonlinearSolve.ReturnCode.Success
+check(all(ok, cont), "continuation: every shooting of the continuation converges")
+check(abs(cont[end].u[1] - exp(-1)) < 1e-4, "continuation: p0(1e-4) is within 1e-4 of e^-1")
+check(all(ok, fixed), "continuation: from the fixed guess 0.2, every shooting converges too")
+check(cont[end].stats.nsteps < minimum(s.stats.nsteps for s in fixed),
+      "continuation: the last shootings need fewer iterations than from the fixed guess")
