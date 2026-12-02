@@ -461,19 +461,21 @@ On this problem, the shooting from the middle converges for ``T = 5``, ``10`` an
 
 [^TZ]: E. Trélat, E. Zuazua, *The turnpike property in finite-dimensional nonlinear optimal control*, J. Differential Equations, 258 (2015), no. 1, 81–114.
 
-## [A family of problems: discrete continuation](@id flows-tips-continuation)
+## [A family of problems: regularise, then watch the structure appear](@id flows-tips-continuation)
 
-!!! tip "Deform the problem, from a simple one to the one you want"
-    Embed the problem in a family indexed by a parameter, from a member that is easy to solve to
-    the one you want, and solve a sequence of members, each shooting started from the solution of
-    the previous one. This gives the curve of solutions along the parameter, and its limit.
+!!! tip "Start from a strong regularisation and decrease it"
+    The shooting needs the structure of the solution: its bang, singular and boundary arcs. To
+    find it, regularise the problem with a parameter, take the parameter large enough for the
+    problem to be smooth and the shooting to converge from a crude guess, then decrease it, each
+    shooting started from the previous solution. The structure appears along the family of
+    solutions.
 
 Take ``\dot x = -x + u``, from ``x(0) = 0`` to ``x(2) = 1 - \mathrm{e}^{-1}``, with the L¹ cost
 ``\int_0^2 |u(t)|\,\mathrm{d}t`` and ``|u| \le 1``. The optimal control is ``u = 0`` on
 ``[0, 1]`` and ``u = 1`` on ``[1, 2]``, and the costate is ``p(t) = p_0\, \mathrm{e}^t`` with
-``|p(1)| = 1``: ``p_0 = \mathrm{e}^{-1}``. Deform the cost with a logarithmic barrier of weight
-``\varepsilon``, which keeps ``|u| < 1`` and makes the maximising control a smooth function of
-the costate:
+``|p(1)| = 1``: ``p_0 = \mathrm{e}^{-1}``. Regularise the cost with a logarithmic barrier of
+weight ``\varepsilon``, which keeps ``|u| < 1`` and makes the maximising control a smooth
+function of the costate:
 
 ```@example tips
 x_start, x_target = 0, 1 - exp(-1)
@@ -499,17 +501,18 @@ shoot_l1!(s, ξ, ε) = (s[1] = f_l1(0, x_start, ξ[1], 2; variable=ε)[1] - x_ta
 nothing # hide
 ```
 
-For ``\varepsilon = 1``, the problem is smooth and easy. Decrease ``\varepsilon`` to ``10^{-4}``,
+Start at ``\varepsilon = 1`` from ``p_0 = 0``, and decrease ``\varepsilon`` to ``10^{-4}``,
 each shooting started from the previous solution:
 
 ```@example tips
-εs = exp.(range(log(1), log(1e-4); length=10))
+εs = 10 .^ range(0, -4; length=13)
 p0s, steps = Float64[], Int[]
-let guess = 0.2
+let guess = 0.0
     for ε in εs
         sol = NonlinearSolve.solve(NonlinearProblem(shoot_l1!, [guess], ε),
                                    NewtonRaphson(; autodiff=AutoFiniteDiff());
                                    abstol=1e-10, reltol=1e-10)
+        @assert sol.retcode == NonlinearSolve.ReturnCode.Success # hide
         guess = sol.u[1]
         push!(p0s, guess); push!(steps, sol.stats.nsteps)
     end
@@ -520,12 +523,25 @@ for (ε, p0, n) in zip(εs, p0s, steps)
 end
 ```
 
+Since ``\dot p = p``, the costate is ``p_0\,\mathrm{e}^t`` for every ``\varepsilon``, and the
+control is ``u_\varepsilon(t) = u(x(t), p_0\,\mathrm{e}^t, \varepsilon)``; it does not depend on
+``x``.
+
 ::: details Code of the figure
 
 ```@example tips
-plt_cont = plot(εs, p0s; xscale=:log10, xflip=true, marker=:circle, label="p₀(ε)",
-                xlabel="ε", ylabel="p₀", size=(600, 300), legend=:topright)
-hline!(plt_cont, [exp(-1)]; label="e⁻¹, the L¹ limit", color=:black, linestyle=:dash)
+ts = range(0, 2; length=401)
+plt_u = plot(; xlabel="t", ylabel="u", title="controls", legend=:topleft)
+for i in (1, 4, 7, 13)       # ε = 1, 10⁻¹, 10⁻², 10⁻⁴
+    plot!(plt_u, ts, [u_barrier(0, p0s[i] * exp(t), εs[i]) for t in ts];
+          label=@sprintf("ε = %.0e", εs[i]))
+end
+plot!(plt_u, ts, [t < 1 ? 0.0 : 1.0 for t in ts]; label="L¹", color=:black, linestyle=:dash)
+errs = abs.(p0s .- exp(-1))
+plt_err = plot(εs, errs; xscale=:log10, yscale=:log10, xflip=true, marker=:circle,
+               label="|p₀(ε) − e⁻¹|", xlabel="ε", title="error on p₀", legend=:topright)
+plot!(plt_err, εs, εs; label="ε", color=:black, linestyle=:dash)
+plt_cont = plot(plt_u, plt_err; layout=(1, 2), size=(800, 320), margin=10Plots.px)
 nothing # hide
 ```
 
@@ -536,27 +552,28 @@ plt_cont # hide
 ```
 
 ```@example tips
-fixed_steps = map(εs) do ε                                                # hide
-    sol = NonlinearSolve.solve(NonlinearProblem(shoot_l1!, [0.2], ε),     # hide
-                               NewtonRaphson(; autodiff=AutoFiniteDiff()); # hide
-                               abstol=1e-10, reltol=1e-10)                # hide
-    @assert sol.retcode == NonlinearSolve.ReturnCode.Success              # hide
-    @assert abs(sol.u[1] - p0s[findfirst(==(ε), εs)]) < 1e-8              # hide
-    sol.stats.nsteps                                                      # hide
-end                                                                       # hide
-@assert abs(p0s[end] - exp(-1)) < 1e-4                                    # hide
-@assert steps[end] < minimum(fixed_steps)                                 # hide
+uε(t) = u_barrier(0, p0s[end] * exp(t), εs[end])                                   # hide
+@assert uε(0.5) < 1e-3 && uε(1.5) > 1 - 1e-3                                       # hide
+@assert 0.05 < u_barrier(0, p0s[1], εs[1]) && u_barrier(0, p0s[1] * exp(2), εs[1]) < 0.95 # hide
+@assert abs(p0s[end] - exp(-1)) < 1e-4                                             # hide
+@assert all(0.08 < errs[i + 3] / errs[i] < 0.12 for i in 7:10)                    # hide
 nothing # hide
 ```
 
-Along the continuation, ``p_0(\varepsilon)`` tends to ``\mathrm{e}^{-1}``, the costate of the L¹
-problem, and the last shootings need 2 or 3 Newton iterations. On this problem, each shooting
-also converges from the same guess ``p_0 = 0.2``, in 5 iterations: the continuation is not
-needed to converge here, it gives the curve and saves iterations. The barrier is one way to
-deform a problem; a regularisation of the cost, as in the tip
-[Oscillations along a singular arc](@ref solve-tips-regularisation), is another. When the curve
-of solutions has turning points, a discrete continuation in the parameter stops at them, and a
-pseudo-arclength continuation, as in BifurcationKit.jl, follows the curve beyond.
+At ``\varepsilon = 1``, the control is smooth and stays away from ``0`` and ``1``; as
+``\varepsilon`` decreases, it tends to the L¹ control, ``0`` then ``1`` with the switch at
+``t = 1``. The error on ``p_0`` is of order ``\varepsilon``: from ``\varepsilon = 10^{-2}``
+on, it is divided by 10 when ``\varepsilon`` is. A regularisation of the cost, as in the tip
+[Oscillations along a singular arc](@ref solve-tips-regularisation), is another way to embed a
+problem in a family.
+
+This is the simplest continuation: a fixed sequence of parameters, and the previous solution as
+the guess. It can be improved in several ways:
+- a predictor, which extrapolates the guess from the previous solutions, along the tangent to
+  the curve of solutions, rather than taking the last one;
+- a step adapted to the shooting: smaller after a failure, larger after a fast convergence;
+- a pseudo-arclength continuation, as in BifurcationKit.jl, which follows the curve of solutions
+  beyond its turning points, where a continuation in the parameter stops.
 
 !!! note "Finite differences for the Jacobian"
     The shootings above use `NewtonRaphson(; autodiff=AutoFiniteDiff())`. With ForwardDiff,

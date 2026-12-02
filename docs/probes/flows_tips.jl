@@ -237,16 +237,20 @@ shoot_l1!(s, ξ, ε) = (s[1] = f_l1(0, x_start, ξ[1], 2; variable=ε)[1] - x_ta
 solve_l1(ε, guess) = NonlinearSolve.solve(NonlinearProblem(shoot_l1!, [guess], ε),
                                           NewtonRaphson(; autodiff=AutoFiniteDiff());
                                           abstol=1e-10, reltol=1e-10)
-εs = exp.(range(log(1), log(1e-4); length=10))
-cont = let guess = 0.2
+εs = 10 .^ range(0, -4; length=13)
+cont = let guess = 0.0
     map(εs) do ε
         sol = solve_l1(ε, guess); guess = sol.u[1]; sol
     end
 end
-fixed = [solve_l1(ε, 0.2) for ε in εs]
 ok(sol) = sol.retcode == NonlinearSolve.ReturnCode.Success
-check(all(ok, cont), "continuation: every shooting of the continuation converges")
-check(abs(cont[end].u[1] - exp(-1)) < 1e-4, "continuation: p0(1e-4) is within 1e-4 of e^-1")
-check(all(ok, fixed), "continuation: from the fixed guess 0.2, every shooting converges too")
-check(cont[end].stats.nsteps < minimum(s.stats.nsteps for s in fixed),
-      "continuation: the last shootings need fewer iterations than from the fixed guess")
+p0s = [sol.u[1] for sol in cont]
+errs = abs.(p0s .- exp(-1))
+check(all(ok, cont), "continuation: from p0 = 0 at ε = 1, every shooting converges down to ε = 1e-4")
+check(abs(p0s[end] - exp(-1)) < 1e-4, "continuation: p0(1e-4) is within 1e-4 of e^-1")
+check(all(0.08 < errs[i + 3] / errs[i] < 0.12 for i in 7:10),
+      "continuation: from ε = 1e-2 on, the error on p0 is divided by 10 when ε is")
+uε(t) = u_barrier(0, p0s[end] * exp(t), εs[end])
+check(uε(0.5) < 1e-3 && uε(1.5) > 1 - 1e-3, "continuation: at ε = 1e-4, u ≈ 0 then u ≈ 1")
+check(0.05 < u_barrier(0, p0s[1], εs[1]) && u_barrier(0, p0s[1] * exp(2), εs[1]) < 0.95,
+      "continuation: at ε = 1, the control stays away from 0 and 1")
