@@ -86,7 +86,14 @@ docp = discretize(ocp, discretizer)
 
 The result is a discretised optimal control problem, or DOCP, of type
 `OptimalControl.DiscretizedModel`: the problem, the discretizer, and a cache the discretizer
-fills once, for every NLP built from it. It fixes the grid, the unknowns and the equations of
+fills once, for every NLP built from it. The display is short on purpose: the cache shows its
+type only, and its own display gives the scheme, the number of steps, and the size of the NLP:
+
+```@repl main
+docp.cache
+```
+
+The DOCP fixes the grid, the unknowns and the equations of
 the scheme, but not yet how they are evaluated and differentiated: that is the job of the
 modeler, at the next step. It keeps the problem it comes from:
 
