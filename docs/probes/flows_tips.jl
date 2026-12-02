@@ -127,3 +127,64 @@ for N in (50, 200)
     check(abs(N * y(true, N) - y(false, N)) < 1e-3, "wagon N=$N: box dual / h equals the path dual")
 end
 check(abs(y(false, 200) - 38.4) < 0.05, "wagon N=200: the path dual is close to μ = 38.4")
+
+# --- Shooting unknowns of different sizes: normalise them --------------------------------
+using LinearAlgebra: norm
+k_big = 1e6
+d_big = detect(k_big)
+ξ_big = d_big.guess(d_big.relative)
+shoot_big! = shooting_function(k_big)
+raw = NonlinearSolve.solve(NonlinearProblem(shoot_big!, ξ_big), NewtonRaphson();
+                           abstol=1e-10, reltol=1e-10, maxiters=50)
+check(
+    raw.retcode != NonlinearSolve.ReturnCode.Success && isapprox(raw.u[4:7], exact; atol=1e-4),
+    "Goddard k=1e6: raw Newton stops at 50 iterations, with the right times",
+)
+function shoot_norm!(s, ξ, _)
+    shoot_big!(s, [k_big * ξ[1:3]; ξ[4:7]], nothing)
+    s[2:5] ./= k_big
+    s[7] /= k_big
+    return nothing
+end
+nrm = NonlinearSolve.solve(NonlinearProblem(shoot_norm!, [ξ_big[1:3] / k_big; ξ_big[4:7]]),
+                           NewtonRaphson(); abstol=1e-10, reltol=1e-10, maxiters=50)
+check(
+    nrm.retcode == NonlinearSolve.ReturnCode.Success && nrm.stats.nsteps < 10,
+    "Goddard k=1e6: normalised Newton converges in fewer than 10 iterations",
+)
+
+# --- A long horizon: shoot from the middle -------------------------------------------------
+y_start, y_end = [1.0, 1.0], [3.0, 0.0]
+y_static, p_static = [2.0, 0.0], [-2.0, -2.0]
+function turnpike_shots(T)
+    ocp = @def begin
+        t ∈ [0, T], time
+        y = (y₁, y₂) ∈ R², state
+        u ∈ R, control
+        y(0) == y_start
+        y(T) == y_end
+        ẏ(t) == [y₂(t), 1 - y₁(t) + y₂(t)^3 + u(t)]
+        ∫((y₁(t) - 1)^2 + (y₂(t) - 1)^2 + (u(t) - 2)^2) → min
+    end
+    f = Flow(ocp, (y, p) -> 2 + p[2] / 2)
+    simple!(s, p0, _) = (s[:] = f(0, y_start, p0, T; unsafe=true)[1] - y_end; nothing)
+    function middle!(s, ξ, _)
+        s[1:2] = f(T / 2, ξ[1:2], ξ[3:4], 0; unsafe=true)[1] - y_start
+        s[3:4] = f(T / 2, ξ[1:2], ξ[3:4], T; unsafe=true)[1] - y_end
+        return nothing
+    end
+    p0_direct = costate(solve(ocp; display=false))(0)
+    res(F!, ξ) = (sol = NonlinearSolve.solve(NonlinearProblem(F!, ξ); abstol=1e-10, reltol=1e-10, maxiters=50);
+                  s = similar(ξ); F!(s, sol.u, nothing); norm(s))
+    mid = NonlinearSolve.solve(NonlinearProblem(middle!, [y_static; p_static]); abstol=1e-10, reltol=1e-10)
+    sm = zeros(4); middle!(sm, mid.u, nothing)
+    return (simple_static=res(simple!, copy(p_static)), simple_direct=res(simple!, p0_direct),
+            middle_ok=mid.retcode == NonlinearSolve.ReturnCode.Success, middle_res=norm(sm))
+end
+for T in (5, 10, 20)
+    r = turnpike_shots(T)
+    check(r.simple_static > 1 && r.simple_direct > 1, "turnpike T=$T: the simple shooting fails")
+    check(r.middle_ok && r.middle_res < 1e-8, "turnpike T=$T: the shooting from the middle converges")
+end
+r40 = turnpike_shots(40)
+check(!r40.middle_ok && r40.middle_res < 1e-6, "turnpike T=40: from the middle, stops at a small residual")

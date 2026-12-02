@@ -23,6 +23,7 @@ using NLPModelsIpopt
 using OrdinaryDiffEqTsit5
 using NonlinearSolve
 using Printf
+using LinearAlgebra: norm
 nothing # hide
 ```
 
@@ -272,3 +273,189 @@ constraint, ``x(t) - l_b \ge 0``, and compares its dual with the multiplier of t
 directly; the [state constraint example](@ref examples-state-constraint-first-order) writes a
 box and divides its dual by ``h``. See [Solution object](@ref results-solution) for the duals
 and their sign.
+
+## [Shooting unknowns of different sizes: normalise them](@id flows-tips-normalise-shooting)
+
+!!! tip "Normalise the unknowns and the equations of the shooting function"
+    When the unknowns of a shooting function, or its equations, differ by orders of magnitude,
+    the solver may stop before the requested tolerance, even near the solution. Change the
+    unknowns, and scale the equations, so that each is of order 1, or set the tolerances to the
+    size of each equation.
+
+Take the Goddard problem of the first tip, with its cost multiplied by ``k = 10^6``: the
+initial costate is of order ``10^6``, the times of order ``10^{-2}`` to ``10^{-1}``, and the
+transversality conditions and the conditions on ``H_1``, ``H_{01}`` and ``H_0`` are linear in
+the costate, so of order ``10^6`` too.
+
+::: details The guess from the direct solution, as in the first tip
+
+```@example tips
+function shooting_guess(sol)
+    tg = time_grid(sol); x_d = state(sol); p_d = costate(sol)
+    φ = [H1(x_d(t), p_d(t)) for t in tg]
+    t13 = tg[abs.(φ) .≤ 1e-3 * maximum(abs, φ)]
+    on_boundary = tg[0 .≤ g.(x_d.(tg)) .≤ 1e-3]
+    return [p_d(t0); minimum(t13); minimum(on_boundary); maximum(on_boundary); variable(sol)]
+end
+nothing # hide
+```
+
+:::
+
+From the guess of the direct solution, Newton's method stops at 50 iterations, without reaching
+the tolerance:
+
+```@repl tips
+k = 1e6;
+ξ_big = shooting_guess(solve(goddard(k); display=false));
+shoot_big! = shooting_function(k);
+sol_big = NonlinearSolve.solve(NonlinearProblem(shoot_big!, ξ_big), NewtonRaphson();
+                               abstol=1e-10, reltol=1e-10, maxiters=50);
+sol_big.retcode
+s = zeros(7); shoot_big!(s, sol_big.u, nothing); norm(s)
+sol_big.u[4:7]   # t1, t2, t3, tf
+```
+
+The times are right, but the residual stays far above the tolerance: on quantities of order
+``10^6``, the relative precision of the floating-point numbers, about ``2 \cdot 10^{-16}``, is
+an absolute precision of about ``2 \cdot 10^{-10}``, the size of the tolerance asked for. The
+residual cannot be computed more precisely than that.
+
+Normalise: take ``\tilde p_0 = p_0 / k`` as unknown, and divide by ``k`` the equations that are
+linear in the costate:
+
+```@example tips
+function normalised(shoot!, k)
+    return function (s, ξ, _)
+        shoot!(s, [k * ξ[1:3]; ξ[4:7]], nothing)
+        s[2:5] ./= k   # transversality, H₁ and H₀₁: linear in the costate
+        s[7] /= k      # H₀: linear in the costate
+        return nothing
+    end
+end
+nothing # hide
+```
+
+```@repl tips
+shoot_norm! = normalised(shoot_big!, k);
+ξ_norm = [ξ_big[1:3] / k; ξ_big[4:7]];
+sol_norm = NonlinearSolve.solve(NonlinearProblem(shoot_norm!, ξ_norm), NewtonRaphson();
+                                abstol=1e-10, reltol=1e-10, maxiters=50);
+sol_norm.retcode, sol_norm.stats.nsteps
+sol_norm.u[4:7]   # t1, t2, t3, tf
+```
+
+```@example tips
+@assert sol_big.retcode != NonlinearSolve.ReturnCode.Success                    # hide
+@assert isapprox(sol_big.u[4:7], [0.02351, 0.05974, 0.10157, 0.20205]; atol=1e-4) # hide
+@assert norm(s) > 1e-9                                                          # hide
+@assert sol_norm.retcode == NonlinearSolve.ReturnCode.Success                   # hide
+@assert sol_norm.stats.nsteps < 10                                              # hide
+@assert isapprox(sol_norm.u[4:7], [0.02351, 0.05974, 0.10157, 0.20205]; atol=1e-4) # hide
+nothing # hide
+```
+
+The initial costate of the problem is ``k\, \tilde p_0``. In exact arithmetic, Newton's method
+is invariant under such changes: with ``\xi = D \tilde\xi`` and the equations multiplied by a
+constant invertible matrix, its iterates correspond one to one. What the normalisation changes
+is what is not invariant: the stopping test, here an absolute tolerance on the residual, the
+rounding errors, and the globalisation of a solver (the radius of a trust region, measured on
+the unknowns, and the decrease of the residual, measured on the equations). In the language of
+linear algebra, scaling the equations is a left preconditioning, and changing the unknowns a
+right one.
+
+Here the costate scales with the cost; in a problem in physical units, the sizes of the state,
+of the costate and of the times come from the units, and the same change of unknowns applies.
+See also the tip [Normalise](@ref solve-tips-normalise) of the direct method.
+
+## [A long horizon: shoot from the middle](@id flows-tips-shoot-middle)
+
+!!! tip "On a turnpike problem, take the point at the middle of the horizon as unknown"
+    On a long horizon, the extremal of a turnpike problem stays near a stationary point in the
+    middle, and the shooting from the initial time integrates an unstable dynamics: an error on
+    the initial costate grows with the horizon. Take the state and the costate at the middle as
+    unknowns, integrate backward to the initial time and forward to the final time, and start
+    from the stationary point.
+
+Take the turnpike problem of Trélat and Zuazua[^TZ], on the horizon ``T = 20``:
+
+```@example tips
+y_start, y_end = [1.0, 1.0], [3.0, 0.0]
+horizon = 20
+turnpike = @def begin
+    t ∈ [0, horizon], time
+    y = (y₁, y₂) ∈ R², state
+    u ∈ R, control
+    y(0) == y_start
+    y(horizon) == y_end
+    ẏ(t) == [y₂(t), 1 - y₁(t) + y₂(t)^3 + u(t)]
+    ∫((y₁(t) - 1)^2 + (y₂(t) - 1)^2 + (u(t) - 2)^2) → min
+end
+nothing # hide
+```
+
+With the conventions of [Notation and conventions](@ref modelling-formulation-conventions), the
+maximising control is ``u = 2 + p_2/2``. The stationary point minimises the cost among the
+equilibria, ``y_2 = 0`` and ``u = y_1 - 1``: ``\bar y = (2, 0)``, ``\bar u = 1``, and the adjoint
+equation at rest gives ``\bar p = (-2, -2)``.
+
+```@example tips
+f_turnpike = Flow(turnpike, (y, p) -> 2 + p[2] / 2)
+y_static, p_static = [2.0, 0.0], [-2.0, -2.0]
+nothing # hide
+```
+
+The simple shooting, from the initial time, fails from the stationary costate and from the
+costate of the direct solution: along the iterations, the integration of the extremal from
+``t = 0`` blows up, and the integrator stops with a warning (the warnings are hidden on this
+page).
+
+```@example tips
+Base.CoreLogging.disable_logging(Base.CoreLogging.Warn) # hide
+nothing # hide
+```
+
+```@repl tips
+simple!(s, p0, _) = (s[:] = f_turnpike(0, y_start, p0, horizon; unsafe=true)[1] - y_end; nothing);
+sol_direct = solve(turnpike; display=false);
+shoot_simple(guess) = NonlinearSolve.solve(NonlinearProblem(simple!, guess);
+                                           abstol=1e-10, reltol=1e-10, maxiters=50);
+s2 = zeros(2);
+simple!(s2, shoot_simple(p_static).u, nothing); norm(s2)
+simple!(s2, shoot_simple(costate(sol_direct)(0)).u, nothing); norm(s2)
+```
+
+From the middle, the unknowns are the state and the costate at ``T/2``, and the conditions are
+the initial and final states:
+
+```@repl tips
+function middle!(s, ξ, _)
+    ym, pm = ξ[1:2], ξ[3:4]
+    s[1:2] = f_turnpike(horizon / 2, ym, pm, 0; unsafe=true)[1] - y_start
+    s[3:4] = f_turnpike(horizon / 2, ym, pm, horizon; unsafe=true)[1] - y_end
+    return nothing
+end;
+sol_middle = NonlinearSolve.solve(NonlinearProblem(middle!, [y_static; p_static]);
+                                  abstol=1e-10, reltol=1e-10);
+sol_middle.retcode
+s4 = zeros(4); middle!(s4, sol_middle.u, nothing); norm(s4)
+sol_middle.u   # state and costate at T/2
+```
+
+```@example tips
+simple!(s2, shoot_simple(p_static).u, nothing)                            # hide
+@assert norm(s2) > 1                                                      # hide
+simple!(s2, shoot_simple(costate(sol_direct)(0)).u, nothing)              # hide
+@assert norm(s2) > 1                                                      # hide
+@assert sol_middle.retcode == NonlinearSolve.ReturnCode.Success           # hide
+@assert norm(s4) < 1e-8                                                   # hide
+@assert norm(sol_middle.u - [y_static; p_static]) < 0.05                  # hide
+Base.CoreLogging.disable_logging(Base.CoreLogging.BelowMinLevel)          # hide
+nothing # hide
+```
+
+At the middle, the extremal is close to the stationary point, which is why it is a good guess.
+On this problem, the shooting from the middle converges for ``T = 5``, ``10`` and ``20``; for
+``T = 40``, from the same guess, it stops at a residual of about ``10^{-8}``.
+
+[^TZ]: E. Trélat, E. Zuazua, *The turnpike property in finite-dimensional nonlinear optimal control*, J. Differential Equations, 258 (2015), no. 1, 81–114.
