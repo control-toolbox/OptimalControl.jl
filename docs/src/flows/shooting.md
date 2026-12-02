@@ -122,7 +122,7 @@ f_blowup(0, 10.0, 1; unsafe=true)
 
 This is why `shoot!` above calls the flows with `unsafe=true`.
 
-## Where the initial guess comes from
+## [Where the initial guess comes from](@id flows-shooting-initial-guess)
 
 A shooting method converges from a good initial guess, and the direct method provides one:
 
