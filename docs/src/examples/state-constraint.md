@@ -321,7 +321,7 @@ plot!(plt_bd; subplot=1, legend=:best)   # one legend, on the first subplot
 The [shooting](@ref flows-shooting) depends on the structure of the solution, one tab per
 case:
 
-:::tabs key:bryson-denham
+::::tabs key:bryson-denham
 
 == No contact, a = 0.3
 
@@ -552,7 +552,7 @@ a = a_arc                                                                       
 nothing                                                                           # hide
 ```
 
-:::
+::::
 
 ### [Comparison](@id examples-state-constraint-second-order-comparison)
 
