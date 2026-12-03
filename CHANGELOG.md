@@ -186,6 +186,7 @@ See [BREAKING.md](BREAKING.md).
 - ct-conventions pinned at `v0.15.0` in `AGENTS.md`.
 
 - *Discretisation* (`modelling/discretisation.md`) displays `docp` and the built model, now that their display is short (CTSolvers 0.7.1, [#1086](https://github.com/control-toolbox/OptimalControl.jl/issues/1086)). *AD backend* and *Flows overview* say that one `ad_backend=` value works for the operations and for `Flow`, and that a backend follows `method`.
+- A page-by-page review of the documentation, in two passes ([#953](https://github.com/control-toolbox/OptimalControl.jl/pull/953), [#1063](https://github.com/control-toolbox/OptimalControl.jl/pull/1063)), and a coherence pass across pages ([#1105](https://github.com/control-toolbox/OptimalControl.jl/pull/1105)): wording, cross-references and the consistency of the examples, page by page.
 
 ### 📦 Dependencies
 
@@ -198,6 +199,7 @@ See [BREAKING.md](BREAKING.md).
   `0.20` → `0.20.2`, CTLie `0.3` → `0.3.2`, in `Project.toml` and `docs/Project.toml`: the first
   releases with `ad_backend=` in both forms, the precedence rule of `plot`, and indexed `@init`.
 - CTDirect `2` → `2.1`, in `Project.toml` and `docs/Project.toml` ([#1086](https://github.com/control-toolbox/OptimalControl.jl/issues/1086)): the first release with a display of the caches of a DOCP (`DOCPCache`, `ExaBuildCache`). The Discretisation page shows `docp`, `built` and `docp.cache`.
+- DocStringExtensions `0.9` → `0.9, 0.10` ([#985](https://github.com/control-toolbox/OptimalControl.jl/pull/985)), in `Project.toml`.
 
 ### ✅ Compatibility
 

@@ -1,0 +1,283 @@
+# The request of the release of OptimalControl v3.0.0-beta, for the release workflow of CTActions.
+# Written by `release.jl facts`, completed by the agent after the human's validation, checked
+# by `release.jl request` and again by the workflow. The proposal is in .releases/v3.0.0-beta.md.
+
+[release]
+package = "OptimalControl"
+version = "3.0.0-beta"
+kind = "beta"
+mode = "supervised"
+requested_by = "ocots"
+reference = "2.2.1-beta"
+base = "82f0fe9be2d063e0e6185ec3bffce53f810a4b2e"
+
+[versions]
+ct_agents = "v0.5.0"
+ct_conventions = "v0.15.0"
+ctactions = "9477ec1"
+
+[facts]
+expected_version = "3.0.0-beta"
+breaking = true
+feature = true
+rel7 = 110
+jump = "none"
+labels = ["run breakage", "run breakage applications", "run ci github-runner", "run ci kkt-runner", "run documentation", "documentation push preview"]
+
+[[review]]
+id = "pr-955"
+what = "#955 [AUTO] JuliaFormatter.jl run — touches docs; not cited in the changelog since `v2.2.1-beta`"
+verdict = "not-user-facing"
+note = "Automated formatting only; no content change."
+
+[[review]]
+id = "pr-953"
+what = "#953 docs: page-by-page review of the documentation — touches docs; not cited in the changelog since `v2.2.1-beta`"
+verdict = "added"
+note = "Cited in the Documentation entry added for the two page-by-page reviews and the coherence pass (#953, #1063, #1105)."
+
+[[review]]
+id = "pr-970"
+what = "#970 [AUTO] JuliaFormatter.jl run — touches docs; not cited in the changelog since `v2.2.1-beta`"
+verdict = "not-user-facing"
+note = "Automated formatting only; no content change."
+
+[[review]]
+id = "pr-983"
+what = "#983 fix(docs): pin nolebase enhanced-readabilities to 2.18.2 — touches docs; not cited in the changelog since `v2.2.1-beta`"
+verdict = "not-user-facing"
+note = "Docs-site build dependency pin; no documentation content change."
+
+[[review]]
+id = "pr-984"
+what = "#984 chore(docs): pin npm dependencies to exact versions (SITE14) — touches docs; not cited in the changelog since `v2.2.1-beta`"
+verdict = "not-user-facing"
+note = "Docs-site build tooling pin (SITE14); no documentation content change."
+
+[[review]]
+id = "pr-988"
+what = "#988 ci(docs): previews on request, cleaned up when the PR is closed — touches docs; not cited in the changelog since `v2.2.1-beta`"
+verdict = "not-user-facing"
+note = "CI wiring for documentation previews; the user-visible deploy behaviour is covered by the SITE13 entry (#1042)."
+
+[[review]]
+id = "pr-989"
+what = "#989 chore: pin ct-conventions v0.5.0 — touches docs, src; not cited in the changelog since `v2.2.1-beta`"
+verdict = "covered"
+note = "Covered by the Documentation entry 'ct-conventions pinned at 0.5.0 in AGENTS.md'."
+
+[[review]]
+id = "pr-985"
+what = "#985 CompatHelper: bump compat for DocStringExtensions to 0.10, (keep existing compat) — touches Project.toml; not cited in the changelog since `v2.2.1-beta`"
+verdict = "added"
+note = "Cited in the Dependencies entry added for DocStringExtensions 0.9, 0.10."
+
+[[review]]
+id = "pr-1012"
+what = "#1012 fix(docs): append repo root to LOAD_PATH — touches docs; not cited in the changelog since `v2.2.1-beta`"
+verdict = "not-user-facing"
+note = "Docs build plumbing (module resolution in docs/make.jl); no documentation content change."
+
+[[review]]
+id = "pr-1036"
+what = "#1036 [AUTO] JuliaFormatter.jl run — touches docs; not cited in the changelog since `v2.2.1-beta`"
+verdict = "not-user-facing"
+note = "Automated formatting only; no content change."
+
+[[review]]
+id = "pr-1043"
+what = "#1043 [AUTO] JuliaFormatter.jl run — touches docs; not cited in the changelog since `v2.2.1-beta`"
+verdict = "not-user-facing"
+note = "Automated formatting only; no content change."
+
+[[review]]
+id = "pr-1051"
+what = "#1051 deps: move the control-toolbox compat to the current releases — touches Project.toml, docs; not cited in the changelog since `v2.2.1-beta`"
+verdict = "covered"
+note = "Covered by the Dependencies entry '[compat] of Project.toml and docs/Project.toml moves to the current releases of the ecosystem'."
+
+[[review]]
+id = "pr-971"
+what = "#971 docs: ADNLPModels 0.8.15 fixes the constant component of the dynamics — touches docs; not cited in the changelog since `v2.2.1-beta`"
+verdict = "covered"
+note = "Covered by the bug-fix entry for #481 and the Dependencies entry 'ADNLPModels 0.8 → 0.8.15'."
+
+[[review]]
+id = "pr-1060"
+what = "#1060 chore: .JuliaFormatter.toml and no favicon placeholder (#982, themes 4 and 5) — touches docs; not cited in the changelog since `v2.2.1-beta`"
+verdict = "not-user-facing"
+note = "Repository tooling config and docs-site asset plumbing; nothing a user of the package gets."
+
+[[review]]
+id = "pr-1064"
+what = "#1064 chore: pin ct-conventions v0.14.0; build the docs with --project=docs — touches docs; not cited in the changelog since `v2.2.1-beta`"
+verdict = "covered"
+note = "Covered by the Documentation entry 'ct-conventions pinned at v0.14.0 in AGENTS.md; julia --project=docs docs/make.jl'."
+
+[[review]]
+id = "pr-1075"
+what = "#1075 docs: read the sibling packages' local inventories only on request — touches docs; not cited in the changelog since `v2.2.1-beta`"
+verdict = "covered"
+note = "Covered by the Documentation entry 'A local docs build resolves the sibling packages against their published inventories' (CT_LOCAL_INVENTORIES)."
+
+[[review]]
+id = "pr-1074"
+what = "#1074 [AUTO] JuliaFormatter.jl run — touches docs, src; not cited in the changelog since `v2.2.1-beta`"
+verdict = "not-user-facing"
+note = "Automated formatting only; no content change."
+
+[[review]]
+id = "pr-1063"
+what = "#1063 docs: page-by-page review of the documentation (2026-11) — touches Project.toml, docs, src; not cited in the changelog since `v2.2.1-beta`"
+verdict = "added"
+note = "Cited in the Documentation entry added for the two page-by-page reviews and the coherence pass (#953, #1063, #1105)."
+
+[[review]]
+id = "pr-1102"
+what = "#1102 [AUTO] JuliaFormatter.jl run — touches docs; not cited in the changelog since `v2.2.1-beta`"
+verdict = "not-user-facing"
+note = "Automated formatting only; no content change."
+
+[[review]]
+id = "pr-1105"
+what = "#1105 docs: coherence pass across pages — touches docs; not cited in the changelog since `v2.2.1-beta`"
+verdict = "added"
+note = "Cited in the Documentation entry added for the two page-by-page reviews and the coherence pass (#953, #1063, #1105)."
+
+[[review]]
+id = "pr-1111"
+what = "#1111 fix(docs): list multiplier and freeze_multiplier in the qualified theme — touches docs; not cited in the changelog since `v2.2.1-beta`"
+verdict = "covered"
+note = "Covered by the feature entry 'OptimalControl.freeze_multiplier and OptimalControl.multiplier reachable qualified, not exported' (#1085)."
+
+[[review]]
+id = "pr-1109"
+what = "#1109 ci: run the documentation probes on request and every Monday (#1080) — touches docs; not cited in the changelog since `v2.2.1-beta`"
+verdict = "covered"
+note = "Covered by the weekly-probe statements of the Tips and GPU documentation entries ('checks the claims again every week')."
+
+[[review]]
+id = "pr-1119"
+what = "#1119 docs(modelling): Tips page — touches docs; not cited in the changelog since `v2.2.1-beta`"
+verdict = "covered"
+note = "Covered by the Documentation entry 'Tips for modelling' (#1082)."
+
+[[review]]
+id = "pr-1131"
+what = "#1131 [AUTO] JuliaFormatter.jl run — touches docs; not cited in the changelog since `v2.2.1-beta`"
+verdict = "not-user-facing"
+note = "Automated formatting only; no content change."
+
+[[review]]
+id = "pr-1132"
+what = "#1132 docs: normalise figure legend, stray ::: in state-constraint tabs — touches docs; not cited in the changelog since `v2.2.1-beta`"
+verdict = "not-user-facing"
+note = "Minor docs polish (a figure legend position and a stray markup token), below changelog-entry granularity."
+
+[[review]]
+id = "export-constraint"
+what = "`constraint` is exported or public at `v2.2.1-beta`, not any more: breaking, or renamed?"
+verdict = "covered"
+note = "Still exported: re-exported via `@reexport import CTModels.Models: constraint`; the `export` statement of the deleted `src/imports/redefine.jl` forwarders is what went away. Part of the staged-pipeline/API work (#1077)."
+
+[[review]]
+id = "export-discretize"
+what = "`discretize` is exported or public at `v2.2.1-beta`, not any more: breaking, or renamed?"
+verdict = "covered"
+note = "Still exported: re-exported via `@reexport import CTSolvers.DOCP: discretize` (the generic moved to CTSolvers.DOCP, CTDirect implements it). The changelog cites `discretize` among the exported pipeline functions (#1077)."
+
+[[review]]
+id = "export-objective"
+what = "`objective` is exported or public at `v2.2.1-beta`, not any more: breaking, or renamed?"
+verdict = "covered"
+note = "Still exported: re-exported via `@reexport import CTModels.Components` / `CTModels.Models`; the `export` statement of the deleted `src/imports/redefine.jl` forwarders is what went away."
+
+[[review]]
+id = "export-variable"
+what = "`variable` is exported or public at `v2.2.1-beta`, not any more: breaking, or renamed?"
+verdict = "covered"
+note = "Still exported: re-exported via `@reexport import CTModels.Components` (trajectory accessors); the `export` statement of the deleted `src/imports/redefine.jl` forwarders is what went away."
+
+[[review]]
+id = "compat-ADNLPModels"
+what = "`[compat]` of `ADNLPModels`: `0.8` → `0.8.15`"
+verdict = "covered"
+note = "Covered by the Dependencies entry 'ADNLPModels 0.8 → 0.8.15' and the #481 bug-fix entry."
+
+[[review]]
+id = "compat-CTBase"
+what = "`[compat]` of `CTBase`: `0.30` → `0.30.17`"
+verdict = "covered"
+note = "Covered by the Dependencies entries 'moves to the current releases of the ecosystem' and 'CTBase 0.30.15 → 0.30.17'."
+
+[[review]]
+id = "compat-CTDirect"
+what = "`[compat]` of `CTDirect`: `1` → `2.1`"
+verdict = "covered"
+note = "Covered by the Dependencies entries 'CTDirect 1 → 2' and 'CTDirect 2 → 2.1' (#1086)."
+
+[[review]]
+id = "compat-CTFlows"
+what = "`[compat]` of `CTFlows`: `0.18` → `0.20.2`"
+verdict = "covered"
+note = "Covered by the Dependencies entries 'CTFlows 0.18 → 0.18.3' and 'CTFlows 0.20 → 0.20.2'."
+
+[[review]]
+id = "compat-CTLie"
+what = "`[compat]` of `CTLie`: `0.2` → `0.3.2`"
+verdict = "covered"
+note = "Covered by the Dependencies entries 'CTLie 0.2 → 0.3' and 'CTLie 0.3 → 0.3.2'."
+
+[[review]]
+id = "compat-CTModels"
+what = "`[compat]` of `CTModels`: `0.19` → `0.21.4`"
+verdict = "covered"
+note = "Covered by the Dependencies entries 'CTModels 0.19 → 0.21.1' and 'CTModels 0.21.3 → 0.21.4'."
+
+[[review]]
+id = "compat-CTParser"
+what = "`[compat]` of `CTParser`: `0.9` → `0.9.7`"
+verdict = "covered"
+note = "Covered by the Dependencies entries 'CTParser 0.9 → 0.9.6' and 'CTParser 0.9.6 → 0.9.7'."
+
+[[review]]
+id = "compat-CTSolvers"
+what = "`[compat]` of `CTSolvers`: `0.5` → `0.7`"
+verdict = "covered"
+note = "Covered by the Dependencies entry 'CTSolvers 0.5 → 0.7'."
+
+[[review]]
+id = "compat-DocStringExtensions"
+what = "`[compat]` of `DocStringExtensions`: `0.9` → `0.9, 0.10`"
+verdict = "added"
+note = "Cited in the Dependencies entry added for DocStringExtensions 0.9, 0.10 (#985)."
+
+[[review]]
+id = "wording-8f79edc9"
+what = "under `### 📚 Documentation`, “deprecated”: The docs load `JSON` instead of the deprecated `JSON3` ([#993](https://github.com/control-toolbox/OptimalControl.jl/issues/993)): since CTModels 0.20, `format=:…"
+verdict = "covered"
+note = "Not an API break: the docs environment loads JSON where it loaded JSON3 (CTModels owns `format=`); correctly placed under Documentation."
+
+[[review]]
+id = "wording-b99ec41d"
+what = "under `### 📚 Documentation`, “removed”: The exceptions of the documentation are shown by `@repl` itself ([#904](https://github.com/control-toolbox/OptimalControl.jl/issues/904)): the 49 `try` / `catch…"
+verdict = "covered"
+note = "Not an API break: 'removed' refers to try/catch wrappers inside the documentation sources; correctly placed under Documentation."
+
+[[review]]
+id = "wording-8140c174"
+what = "under `### 📚 Documentation`, “no longer”: `docs/make.jl` takes the deploy decision once and gives it to `MarkdownVitepress` (`SITE13`, [#1042](https://github.com/control-toolbox/OptimalControl.jl/issues…"
+verdict = "covered"
+note = "Not an API break: docs build/deploy machinery; correctly placed under Documentation."
+
+[[review]]
+id = "wording-f3ea19bc"
+what = "under `### 📚 Documentation`, “removed”: The warning \"A constant component\" is removed from the Abstract syntax page, and the probe `docs/probes/abstract_syntax_constants_ad.jl`, which recorded the bug…"
+verdict = "covered"
+note = "Not an API break: a warning removed from a docs page and a probe updated after the upstream fix; correctly placed under Documentation."
+
+[[review]]
+id = "wording-a9518def"
+what = "under `### 📦 Dependencies`, “no longer”: ADNLPModels `0.8` → `0.8.15`, in `Project.toml` and `docs/Project.toml`: the first release where a constant in a vector expression of `@def` no longer breaks th…"
+verdict = "covered"
+note = "Not an API break: a compat bump bringing the upstream fix of #481; 'no longer' refers to the bug, and the bug-fix entry is under 🐛."
