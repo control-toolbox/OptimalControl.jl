@@ -350,6 +350,21 @@ for file in ["guided-tour.jl"]
 end
 
 # ═══════════════════════════════════════════════════════════════════════════════
+# Build progress
+# ═══════════════════════════════════════════════════════════════════════════════
+# While Documenter expands the pages, print which page is running, its `k/N` counter, its
+# time and whether it is a draft, then a report of where the time went (concentration,
+# critical pages with their compile share, light pages). The generated site is unchanged.
+# The page times are also written to a TSV file, kept out of `build/` (DocumenterVitepress
+# moves its content) and git-ignored.
+CTBase.DevTools.track_documentation_build(;
+    critical_share=0.5,
+    max_critical=12,
+    show_sections=true,
+    tsv_path=joinpath(@__DIR__, ".page-times.tsv"),
+)
+
+# ═══════════════════════════════════════════════════════════════════════════════
 # Build documentation
 # ═══════════════════════════════════════════════════════════════════════════════
 with_api_reference(src_dir, ext_dir) do api_pages
