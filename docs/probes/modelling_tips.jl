@@ -41,8 +41,10 @@ unlabelled = @def begin
     ẋ(t) == [v(t), u(t)]
     0.5∫(u(t)^2) → min
 end
-check(startswith(string(only(state_constraints_box(unlabelled)[4])), "label##"),
-      "labels: a constraint without a label gets a generated name label##…")
+check(
+    startswith(string(only(state_constraints_box(unlabelled)[4])), "label##"),
+    "labels: a constraint without a label gets a generated name label##…",
+)
 labelled = @def begin
     t ∈ [0, 1], time
     x = (q, v) ∈ R², state
@@ -55,8 +57,10 @@ labelled = @def begin
 end
 sol_labelled = solve(labelled; display=false)
 μ = dual(sol_labelled, labelled, :speed_limit)
-check(μ(0.5) > 1e-3 && abs(μ(0.05)) < 1e-6 && abs(μ(0.95)) < 1e-6,
-      "labels: the dual of speed_limit is positive in the middle, zero near the ends")
+check(
+    μ(0.5) > 1e-3 && abs(μ(0.05)) < 1e-6 && abs(μ(0.95)) < 1e-6,
+    "labels: the dual of speed_limit is positive in the middle, zero near the ends",
+)
 
 # --- A bound on one component: write it as a box ------------------------------------------
 as_path = @def begin
@@ -70,19 +74,26 @@ as_path = @def begin
     0.5∫(u(t)^2) → min
 end
 function nlp_size(ocp)
-    docp = OptimalControl.discretize(ocp, OptimalControl.Collocation(grid_size=200, scheme=:trapeze))
+    docp = OptimalControl.discretize(
+        ocp, OptimalControl.Collocation(; grid_size=200, scheme=:trapeze)
+    )
     nlp = nlp_model(docp, build_initial_guess(ocp, nothing), OptimalControl.ADNLP())
     return (variables=nlp.meta.nvar, constraints=nlp.meta.ncon)
 end
 size_box, size_path = nlp_size(unlabelled), nlp_size(as_path)
 check(size_box.variables == size_path.variables, "box: same number of unknowns")
-check(size_path.constraints - size_box.constraints == 201,
-      "box: the path form adds 201 constraints on 200 steps")
+check(
+    size_path.constraints - size_box.constraints == 201,
+    "box: the path form adds 201 constraints on 200 steps",
+)
 sol_box = solve(unlabelled; grid_size=200, display=false)
 sol_path = solve(as_path; grid_size=200, display=false)
-check(successful(sol_box) && successful(sol_path) &&
-      isapprox(objective(sol_box), objective(sol_path); rtol=1e-6),
-      "box: both forms converge to the same cost")
+check(
+    successful(sol_box) &&
+        successful(sol_path) &&
+        isapprox(objective(sol_box), objective(sol_path); rtol=1e-6),
+    "box: both forms converge to the same cost",
+)
 
 # --- A singular control: simplify the bracket formula -------------------------------------
 t0 = 0
@@ -119,9 +130,14 @@ function shooting(f)
         return nothing
     end
 end
-shoot_with(f) = NonlinearSolve.solve(NonlinearProblem(shooting(f), ξ_guess),
-                                     NewtonRaphson(; autodiff=AutoFiniteDiff());
-                                     abstol=1e-10, reltol=1e-10)
+function shoot_with(f)
+    return NonlinearSolve.solve(
+        NonlinearProblem(shooting(f), ξ_guess),
+        NewtonRaphson(; autodiff=AutoFiniteDiff());
+        abstol=1e-10,
+        reltol=1e-10,
+    )
+end
 H01 = @Lie {H0, H1}
 H001 = @Lie {H0, H01}
 H101 = @Lie {H1, H01}
@@ -135,9 +151,12 @@ check(maximum(abs, sol_bracket.u - sol_simple.u) < 1e-8, "singular: to the same 
 ξ = sol_simple.u
 q0, p0, tf = [x0, y0, ξ[4]], ξ[1:3], ξ[5]
 time_of(f) = minimum(@elapsed(f(t0, q0, p0, tf; variable=tf)) for _ in 1:5)
-time_of(f_bracket); time_of(f_simple)
-check(time_of(f_bracket) > 3 * time_of(f_simple),
-      "singular: the flow with the bracket formula is more than 3 times slower")
+time_of(f_bracket);
+time_of(f_simple)
+check(
+    time_of(f_bracket) > 3 * time_of(f_simple),
+    "singular: the flow with the bracket formula is more than 3 times slower",
+)
 q_b, p_b = f_bracket(t0, q0, p0 .+ [0, 0, 0.05], tf; variable=tf)
 q_s, p_s = f_simple(t0, q0, p0 .+ [0, 0, 0.05], tf; variable=tf)
 check(abs(p_b[3] - p_s[3]) > 1e-2, "singular: off the arc, the two flows differ")
