@@ -2,7 +2,7 @@
 
 julia_version = "1.12.7"
 manifest_format = "2.0"
-project_hash = "e2765b437a6108cebbad8008dd3000ccf35f4ecb"
+project_hash = "8614ba0bd1f498c87fc21c9dd3c44e5f1ae8446a"
 
 [[deps.ADNLPModels]]
 deps = ["ADTypes", "DifferentiationInterface", "ForwardDiff", "LinearAlgebra", "NLPModels", "ReverseDiff", "SparseArrays", "SparseConnectivityTracer", "SparseMatrixColorings"]
@@ -271,17 +271,19 @@ version = "1.0.3+0"
 
 [[deps.CTBase]]
 deps = ["ADTypes", "DocStringExtensions"]
-git-tree-sha1 = "ca05794d2470aa1f6732656ea3605a1189ba6e49"
+git-tree-sha1 = "fe29fe974f48d38d5a8ef17af57a38088cd05e29"
 uuid = "54762871-cc72-4466-b8e8-f6c8b58076cd"
-version = "0.30.17"
+version = "0.30.18"
 
     [deps.CTBase.extensions]
     CTBaseAqua = ["Aqua", "Test"]
     CTBaseDifferentiationInterface = ["DifferentiationInterface"]
+    CTBaseForwardDiff = ["ForwardDiff"]
     CTBaseMakie = ["Makie"]
     CTBaseMooncake = ["Mooncake"]
     CTBasePlots = ["Plots"]
     CoveragePostprocessing = ["Coverage"]
+    DocumenterProgress = ["Documenter"]
     DocumenterReference = ["Documenter", "Markdown", "MarkdownAST"]
     TestRunner = ["Test"]
 
@@ -290,6 +292,7 @@ version = "0.30.17"
     Coverage = "a2441757-f6aa-5fb2-8edb-039e3f45d037"
     DifferentiationInterface = "a0c0ee7d-e4b9-4e03-894e-1c5f64a51d63"
     Documenter = "e30172f5-a6a5-5a46-863b-614d45cd2de4"
+    ForwardDiff = "f6369f11-7733-5829-9624-2563aa707210"
     Makie = "ee78f7c6-11fb-53f2-987a-cfe4a2b5a57a"
     Markdown = "d6f4376e-aef5-505a-96c1-9c027394607a"
     MarkdownAST = "d0879d2d-cac2-40c8-9cee-1863dc0c7391"
@@ -2448,7 +2451,7 @@ version = "0.5.6+0"
 
 [[deps.OptimalControl]]
 deps = ["ADNLPModels", "CTBase", "CTDirect", "CTFlows", "CTLie", "CTModels", "CTParser", "CTSolvers", "CommonSolve", "DifferentiationInterface", "DocStringExtensions", "ExaModels", "ForwardDiff", "LinearAlgebra", "RecipesBase", "Reexport"]
-path = "/storage/mschanen/github-actions/actions_runner_ct/_work/OptimalControl.jl/OptimalControl.jl"
+path = "/home/runner/work/OptimalControl.jl/OptimalControl.jl"
 uuid = "5f98b655-cc9a-415a-b60e-744165666948"
 version = "2.2.1-beta"
 
@@ -2499,9 +2502,9 @@ version = "2.6.3"
 
 [[deps.OrdinaryDiffEqDifferentiation]]
 deps = ["ADTypes", "ArrayInterface", "ConcreteStructs", "ConstructionBase", "DiffEqBase", "DifferentiationInterface", "FastBroadcast", "FiniteDiff", "ForwardDiff", "FunctionWrappersWrappers", "LinearAlgebra", "LinearSolve", "OrdinaryDiffEqCore", "SciMLBase", "SciMLOperators", "SparseMatrixColorings", "StaticArraysCore"]
-git-tree-sha1 = "7bab95310a175e7b24b419cdc49d234c35a13a22"
+git-tree-sha1 = "8bc1ee215d3d6b7c75bd6dbbffe1c0547bc98fd7"
 uuid = "4302a76b-040a-498a-8c04-15b101fed76b"
-version = "3.12.5"
+version = "3.13.0"
 weakdeps = ["SparseArrays"]
 
     [deps.OrdinaryDiffEqDifferentiation.extensions]
@@ -3269,9 +3272,9 @@ version = "0.1.2"
 
 [[deps.StaticArrays]]
 deps = ["LinearAlgebra", "PrecompileTools", "Random", "StaticArraysCore"]
-git-tree-sha1 = "c8bf24c3f713c724e7bceaf9d0bb6729dbd3c8cc"
+git-tree-sha1 = "e2d2ac3446375f17ddd340b197c2ea9fffbb6daa"
 uuid = "90137ffa-7385-5640-81b9-e52037218182"
-version = "1.9.25"
+version = "1.9.26"
 weakdeps = ["ChainRulesCore", "Statistics"]
 
     [deps.StaticArrays.extensions]
