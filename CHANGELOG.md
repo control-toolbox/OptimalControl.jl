@@ -9,6 +9,8 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [3.0.0-beta] - 2026-12-03
+
 ### 💥 Breaking Changes
 
 #### Constrained flows take `multipliers=`; the accessors of a flow lose `get_` (CTFlows 0.20)
