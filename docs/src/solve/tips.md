@@ -634,7 +634,7 @@ ts_units = time_grid(sol_units)
 ts_normalised = time_grid(sol_normalised)
 plt_norm = plot(ts_normalised, [z[3] for z in state(sol_normalised).(ts_normalised)];
                 label="normalised", xlabel="t", ylabel="θ₂", size=(600, 300),
-                legend=:bottomleft)
+                legend=:topright)
 plot!(plt_norm, ts_units, [x[3] / c for x in state(sol_units).(ts_units)];
       label="in units, q₂ / c")
 nothing # hide
