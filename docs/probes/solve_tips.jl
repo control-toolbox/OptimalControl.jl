@@ -60,7 +60,9 @@ sol_100 = solve(turnpike(0); grid_size=100, display=false)
 sol_150 = solve(turnpike(0); grid_size=150, display=false)
 check(variation(sol_osc) > 4, "turnpike: the control oscillates on the default grid")
 check(abs(variation(sol_reg) - 2) < 0.1, "turnpike: ε = 1e-4 removes the oscillations")
-check(abs(objective(sol_reg) - 3 / 16) < 5e-4, "turnpike: ε = 1e-4 changes the cost by ~1e-4")
+check(
+    abs(objective(sol_reg) - 3 / 16) < 5e-4, "turnpike: ε = 1e-4 changes the cost by ~1e-4"
+)
 check(variation(sol_100) < 2.5, "turnpike: almost no oscillation with grid_size=100")
 check(variation(sol_150) > 4, "turnpike: the oscillations come back with grid_size=150")
 
@@ -129,14 +131,17 @@ check(
     "bounds: -1 ≤ u(t) ≤ 1 is a box, u(t)^2 ≤ 1 a path constraint",
 )
 u_start(ocp, u0) = control(solve(ocp; init=(control=u0,), max_iter=0, display=false))(0.5)
-check(0.98 < u_start(bound_box, 3.0) < 1, "bounds: a box moves the guess u = 3 inside, to 0.99")
+check(
+    0.98 < u_start(bound_box, 3.0) < 1,
+    "bounds: a box moves the guess u = 3 inside, to 0.99",
+)
 check(0.98 < u_start(bound_box, 1.0) < 1, "bounds: a box moves a guess on the bound inside")
 check(u_start(bound_path, 3.0) == 3, "bounds: a path constraint keeps the guess u = 3")
 
 # --- A fine grid: start from a coarse one -------------------------------------------------
 const r0, v0, m0, mf = 1, 0, 1, 0.6
 const Cd, Tmax, β, b = 310, 3.5, 500, 2
-F0(x) = (D = Cd * x[2]^2 * exp(-β * (x[1] - 1)); [x[2], -D / x[3] - 1 / x[1]^2, 0])
+F0(x) = (D=Cd * x[2]^2 * exp(-β * (x[1] - 1)); [x[2], -D / x[3] - 1 / x[1]^2, 0])
 F1(x) = [0, Tmax / x[3], -b * Tmax]
 goddard = @def begin
     tf ∈ R, variable
@@ -181,9 +186,11 @@ grids = [20, 40, 80, 160, 320]
 sols = [solve(oscillator; grid_size=N, display=false) for N in grids]
 errors = objective.(sols) .- ω^2
 check(all(successful, sols), "oscillator: every grid reports success")
-check(errors[1] > 0.05 * ω^2, "oscillator: with 20 steps, the cost is more than 5 % too high")
 check(
-    all(3.5 .< errors[1:end-1] ./ errors[2:end] .< 4.5),
+    errors[1] > 0.05 * ω^2, "oscillator: with 20 steps, the cost is more than 5 % too high"
+)
+check(
+    all(3.5 .< errors[1:(end - 1)] ./ errors[2:end] .< 4.5),
     "oscillator: the error is divided by about 4 when the grid is doubled",
 )
 
@@ -207,8 +214,13 @@ pendulums_normalised = @def begin
     ż(t) == [ω₁(t), -sin(θ₁(t)) + w₁(t), ω₂(t), -sin(θ₂(t)) + w₂(t)]
     0.5∫(w₁(t)^2 + w₂(t)^2) → min
 end
-energy(sol, i, scale) = (ts = time_grid(sol); w = [u[i] / scale for u in control(sol).(ts)];
-    0.5 * sum(diff(ts) .* w[1:end-1] .^ 2))
+function energy(sol, i, scale)
+    return (
+        ts=time_grid(sol);
+        w=[u[i] / scale for u in control(sol).(ts)];
+        0.5 * sum(diff(ts) .* w[1:(end - 1)] .^ 2)
+    )
+end
 sol_units = solve(pendulums; display=false)
 sol_normalised = solve(pendulums_normalised; display=false)
 check(successful(sol_normalised), "pendulums: the normalised solve reports success")
@@ -220,30 +232,37 @@ check(
 # --- A square root in the dynamics: a smooth version -------------------------------------
 using MadNLP
 asqrt(x; ε=1e-9) = sqrt(sqrt(x^2 + ε^2))
-tank(f; bound=true) = bound ? @def(begin
-        t ∈ [0, 3], time
-        x ∈ R, state
-        u ∈ R, control
-        0 ≤ u(t) ≤ 1
-        x(t) ≥ 0
-        x(0) == 1
-        x(3) == 0.5
-        ẋ(t) == -f(x(t)) + u(t)
-        ∫(u(t)^2) → min
-    end) : @def(begin
-        t ∈ [0, 3], time
-        x ∈ R, state
-        u ∈ R, control
-        0 ≤ u(t) ≤ 1
-        x(0) == 1
-        x(3) == 0.5
-        ẋ(t) == -f(x(t)) + u(t)
-        ∫(u(t)^2) → min
-    end)
+function tank(f; bound=true)
+    return bound ? @def(
+        begin
+            t ∈ [0, 3], time
+            x ∈ R, state
+            u ∈ R, control
+            0 ≤ u(t) ≤ 1
+            x(t) ≥ 0
+            x(0) == 1
+            x(3) == 0.5
+            ẋ(t) == -f(x(t)) + u(t)
+            ∫(u(t)^2) → min
+        end
+    ) : @def(
+        begin
+            t ∈ [0, 3], time
+            x ∈ R, state
+            u ∈ R, control
+            0 ≤ u(t) ≤ 1
+            x(0) == 1
+            x(3) == 0.5
+            ẋ(t) == -f(x(t)) + u(t)
+            ∫(u(t)^2) → min
+        end
+    )
+end
 sol_sqrt = solve(tank(sqrt); display=false)
 check(successful(sol_sqrt), "tank: sqrt converges from the default guess")
 err = try
-    solve(tank(sqrt); init=(state=-0.1,), display=false); nothing
+    solve(tank(sqrt); init=(state=-0.1,), display=false)
+    nothing
 catch e
     e
 end
