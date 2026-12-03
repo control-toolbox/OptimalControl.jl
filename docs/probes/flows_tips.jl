@@ -8,40 +8,6 @@ using NLPModelsIpopt
 using OrdinaryDiffEqTsit5
 using NonlinearSolve
 
-# --- Known upstream bug, CTBase.jl#680 (must be the first ForwardDiff use of this file) ----
-# The first NonlinearSolve shooting through a flow with ForwardDiff fails when it is the first
-# use of ForwardDiff of the session: NonlinearSolve's tag was counted while precompiling, so it
-# counts more than the inner tag of the flow (ForwardDiff.jl#714). When fixed, this check fails: drop the
-# note "Finite differences for the Jacobian" of the continuation tip, and this check.
-let
-    ocp = @def begin
-        t ∈ [0, 1], time
-        x ∈ R, state
-        u ∈ R, control
-        x(0) == 0
-        x(1) == 0.5
-        ẋ(t) == -x(t) + u(t)
-        0.5∫(u(t)^2) → min
-    end
-    f = Flow(ocp, (x, p) -> p)
-    shoot!(s, ξ, _) = (s[1]=f(0, 0.0, ξ[1], 1)[1] - 0.5; nothing)
-    attempt() =
-        try
-            NonlinearSolve.solve(NonlinearProblem(shoot!, [0.2])).retcode ==
-            NonlinearSolve.ReturnCode.Success
-        catch e
-            if occursin("Cannot determine ordering of Dual tags", sprint(showerror, e))
-                :tag_error
-            else
-                rethrow()
-            end
-        end
-    check(
-        attempt() === :tag_error,
-        "CTBase.jl#680: the first ForwardDiff shooting of the session fails on the tag ordering",
-    )
-end
-
 # --- A singular arc: a threshold relative to the switching function ----------------------
 const t0, r0, v0, m0, vmax, mf = 0, 1, 0, 1, 0.1, 0.6
 const Cd, Tmax, β, b = 310, 3.5, 500, 2
@@ -300,8 +266,7 @@ f_l1 = Flow(l1, u_barrier)
 shoot_l1!(s, ξ, ε) = (s[1]=f_l1(0, x_start, ξ[1], 2; variable=ε)[1] - x_target; nothing)
 function solve_l1(ε, guess)
     return NonlinearSolve.solve(
-        NonlinearProblem(shoot_l1!, [guess], ε),
-        NewtonRaphson(; autodiff=AutoFiniteDiff());
+        NonlinearProblem(shoot_l1!, [guess], ε);
         abstol=1e-10,
         reltol=1e-10,
     )

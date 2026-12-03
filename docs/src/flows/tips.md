@@ -509,8 +509,7 @@ each shooting started from the previous solution:
 p0s, steps = Float64[], Int[]
 let guess = 0.0
     for ε in εs
-        sol = NonlinearSolve.solve(NonlinearProblem(shoot_l1!, [guess], ε),
-                                   NewtonRaphson(; autodiff=AutoFiniteDiff());
+        sol = NonlinearSolve.solve(NonlinearProblem(shoot_l1!, [guess], ε);
                                    abstol=1e-10, reltol=1e-10)
         @assert sol.retcode == NonlinearSolve.ReturnCode.Success # hide
         guess = sol.u[1]
@@ -574,10 +573,3 @@ the guess. It can be improved in several ways:
 - a step adapted to the shooting: smaller after a failure, larger after a fast convergence;
 - a pseudo-arclength continuation, as in BifurcationKit.jl, which follows the curve of solutions
   beyond its turning points, where a continuation in the parameter stops.
-
-!!! note "Finite differences for the Jacobian"
-    The shootings above use `NewtonRaphson(; autodiff=AutoFiniteDiff())`. With ForwardDiff,
-    the default of `NonlinearSolve`, the first shooting through a flow fails with "Cannot
-    determine ordering of Dual tags" when it is the first use of ForwardDiff in the session,
-    for instance in a script without a direct solve before
-    ([CTBase.jl#680](https://github.com/control-toolbox/CTBase.jl/issues/680)).
