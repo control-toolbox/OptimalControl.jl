@@ -197,9 +197,9 @@ See [BREAKING.md](BREAKING.md).
   ecosystem, all in General: CTBase `0.30` → `0.30.13`, CTModels `0.19` → `0.21.1`, CTParser
   `0.9` → `0.9.6`, CTSolvers `0.5` → `0.7`, CTDirect `1` → `2`, CTFlows `0.18` → `0.18.3`,
   CTLie `0.2` → `0.3`. The lower bounds are the ones CTDirect `2` and CTFlows `0.18.3` require.
-- CTBase `0.30.15` → `0.30.17`, CTModels `0.21.3` → `0.21.4`, CTParser `0.9.6` → `0.9.7`, CTFlows
+- CTBase `0.30.15` → `0.30.18`, CTModels `0.21.3` → `0.21.4`, CTParser `0.9.6` → `0.9.7`, CTFlows
   `0.20` → `0.20.2`, CTLie `0.3` → `0.3.2`, in `Project.toml` and `docs/Project.toml`: the first
-  releases with `ad_backend=` in both forms, the precedence rule of `plot`, and indexed `@init`.
+  releases with `ad_backend=` in both forms, the precedence rule of `plot`, and indexed `@init`; CTBase `0.30.18` also fixes the first ForwardDiff shooting through a flow (CTBase#680).
 - CTDirect `2` → `2.1`, in `Project.toml` and `docs/Project.toml` ([#1086](https://github.com/control-toolbox/OptimalControl.jl/issues/1086)): the first release with a display of the caches of a DOCP (`DOCPCache`, `ExaBuildCache`). The Discretisation page shows `docp`, `built` and `docp.cache`.
 - DocStringExtensions `0.9` → `0.9, 0.10` ([#985](https://github.com/control-toolbox/OptimalControl.jl/pull/985)), in `Project.toml`.
 
