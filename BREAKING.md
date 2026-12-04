@@ -12,7 +12,7 @@ change or be aware of.
 
 ---
 
-## Unreleased
+## [3.0.0-beta] - 2026-12-03
 
 ### Constrained flows take `multipliers=`; the accessors of a flow lose `get_` (CTFlows 0.20)
 
