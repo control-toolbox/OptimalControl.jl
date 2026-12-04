@@ -266,9 +266,7 @@ f_l1 = Flow(l1, u_barrier)
 shoot_l1!(s, ξ, ε) = (s[1]=f_l1(0, x_start, ξ[1], 2; variable=ε)[1] - x_target; nothing)
 function solve_l1(ε, guess)
     return NonlinearSolve.solve(
-        NonlinearProblem(shoot_l1!, [guess], ε);
-        abstol=1e-10,
-        reltol=1e-10,
+        NonlinearProblem(shoot_l1!, [guess], ε); abstol=1e-10, reltol=1e-10
     )
 end
 εs = 10 .^ range(0, -4; length=13)
