@@ -9,11 +9,11 @@
     <link rel="preload stylesheet" href="/OptimalControl.jl/dev/assets/style.B879WdUx.css" as="style">
     <link rel="preload stylesheet" href="/OptimalControl.jl/dev/vp-icons.css" as="style">
     
-    <script type="module" src="/OptimalControl.jl/dev/assets/app.Cn0i7Mkl.js"></script>
+    <script type="module" src="/OptimalControl.jl/dev/assets/app.DsvHWxPP.js"></script>
     <link rel="preload" href="/OptimalControl.jl/dev/assets/inter-roman-latin.Di8DUHzh.woff2" as="font" type="font/woff2" crossorigin="">
-    <link rel="modulepreload" href="/OptimalControl.jl/dev/assets/chunks/theme.CDLOdnFw.js">
+    <link rel="modulepreload" href="/OptimalControl.jl/dev/assets/chunks/theme.D3yBQzIt.js">
     <link rel="modulepreload" href="/OptimalControl.jl/dev/assets/chunks/framework.BNDCfgpM.js">
-    <link rel="modulepreload" href="/OptimalControl.jl/dev/assets/about.md.TnVbGgmH.lean.js">
+    <link rel="modulepreload" href="/OptimalControl.jl/dev/assets/about.md.BkYfXFm4.lean.js">
     <link rel="stylesheet" href="https://control-toolbox.org/assets/css/vitepress-documentation.css">
     <script src="/OptimalControl.jl/versions.js"></script>
     <script src="https://control-toolbox.org/assets/js/vitepress-documentation.js"></script>
@@ -29,14 +29,13 @@
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  Official https://julialang.org release</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">Platform Info:</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  OS: Linux (x86_64-linux-gnu)</span></span>
-<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  CPU: 20 × Intel(R) Xeon(R) CPU E5-2640 v4 @ 2.40GHz</span></span>
+<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  CPU: 4 × Intel(R) Xeon(R) 6975P-C</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  WORD_SIZE: 64</span></span>
-<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  LLVM: libLLVM-18.1.7 (ORCJIT, broadwell)</span></span>
+<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  LLVM: libLLVM-18.1.7 (ORCJIT, graniterapids)</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  GC: Built with stock GC</span></span>
-<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">Threads: 1 default, 1 interactive, 1 GC (on 20 virtual cores)</span></span>
+<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">Threads: 1 default, 1 interactive, 1 GC (on 4 virtual cores)</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">Environment:</span></span>
-<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  JULIA_PKG_SERVER_REGISTRY_PREFERENCE = eager</span></span>
-<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  JULIA_DEPOT_PATH = /projects/ctb/gha-runner/julia_depot</span></span></code></pre></div><p><strong>Direct dependencies</strong></p><div class="language- vp-adaptive-theme"><button title="Copy Code" class="copy"></button><span class="lang"></span><pre class="shiki shiki-themes github-light github-dark vp-code" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">Status `/projects/ctb/gha-runner/_work/OptimalControl.jl/OptimalControl.jl/docs/Project.toml`</span></span>
+<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  JULIA_PKG_SERVER_REGISTRY_PREFERENCE = eager</span></span></code></pre></div><p><strong>Direct dependencies</strong></p><div class="language- vp-adaptive-theme"><button title="Copy Code" class="copy"></button><span class="lang"></span><pre class="shiki shiki-themes github-light github-dark vp-code" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">Status `~/work/OptimalControl.jl/OptimalControl.jl/docs/Project.toml`</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [54578032] ADNLPModels v0.8.15</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [54762871] CTBase v0.30.18</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [790bbbee] CTDirect v2.1.0</span></span>
@@ -55,34 +54,30 @@
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [d12716ef] DocumenterInterLinks v1.1.0</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [4710194d] DocumenterVitepress v0.3.10</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">⌅ [1037b233] ExaModels v0.12.2</span></span>
-<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [f6369f11] ForwardDiff v1.5.0</span></span>
+<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [f6369f11] ForwardDiff v1.5.1</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [033835bb] JLD2 v0.6.7</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [682c06a0] JSON v1.13.4</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [98b081ad] Literate v2.21.1</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [16fef848] LiveServer v1.6.0</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">⌃ [434a0bcb] MadNCL v0.2.4</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">⌅ [2621e9c9] MadNLP v0.10.3</span></span>
-<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">⌅ [d72a61cc] MadNLPGPU v0.10.3</span></span>
+<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">⌅ [d72a61cc] MadNLPGPU v0.10.4</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [d0879d2d] MarkdownAST v0.1.3</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">⌃ [da2b9cff] Mooncake v0.5.63</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [a4795742] NLPModels v0.21.12</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [f4238b75] NLPModelsIpopt v0.11.4</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [bec4dd0d] NLPModelsKnitro v0.10.6</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [8913a72c] NonlinearSolve v4.32.0</span></span>
-<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [5f98b655] OptimalControl v3.0.0-beta `/projects/ctb/gha-runner/_work/OptimalControl.jl/OptimalControl.jl`</span></span>
+<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [5f98b655] OptimalControl v3.0.0-beta `~/work/OptimalControl.jl/OptimalControl.jl`</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [1dea7af3] OrdinaryDiffEq v7.8.1</span></span>
-<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [b1df2697] OrdinaryDiffEqTsit5 v2.1.5</span></span>
+<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [b1df2697] OrdinaryDiffEqTsit5 v2.1.6</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [79d7bb75] OrdinaryDiffEqVerner v2.4.2</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [91a5bcdd] Plots v1.41.10</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [1baa60ac] UnoSolver v0.3.10</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [37e2e46d] LinearAlgebra v1.12.0</span></span>
-<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">Info Packages marked with ⌃ and ⌅ have new versions available. Those with ⌃ may be upgradable, but those with ⌅ are restricted by compatibility constraints from upgrading. To see why use `status --outdated`</span></span></code></pre></div><p><strong>Full dependency tree</strong></p><div class="language- vp-adaptive-theme"><button title="Copy Code" class="copy"></button><span class="lang"></span><pre class="shiki shiki-themes github-light github-dark vp-code" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">Status `/projects/ctb/gha-runner/_work/OptimalControl.jl/OptimalControl.jl/docs/Manifest.toml`</span></span>
-<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">Precompiling packages...</span></span>
-<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">   2459.3 ms  ✓ CUDA_Runtime_jll</span></span>
-<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  1 dependency successfully precompiled in 3 seconds. 30 already precompiled.</span></span>
-<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  3 dependencies precompiled but different versions are currently loaded (Dates, Printf and TOML). Restart julia to access the new versions. Otherwise, 7 dependents of these packages may trigger further precompilation to work with the unexpected versions.</span></span>
+<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">Info Packages marked with ⌃ and ⌅ have new versions available. Those with ⌃ may be upgradable, but those with ⌅ are restricted by compatibility constraints from upgrading. To see why use `status --outdated`</span></span></code></pre></div><p><strong>Full dependency tree</strong></p><div class="language- vp-adaptive-theme"><button title="Copy Code" class="copy"></button><span class="lang"></span><pre class="shiki shiki-themes github-light github-dark vp-code" tabindex="0"><code><span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">Status `~/work/OptimalControl.jl/OptimalControl.jl/docs/Manifest.toml`</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [54578032] ADNLPModels v0.8.15</span></span>
-<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [47edcb42] ADTypes v1.24.0</span></span>
+<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [47edcb42] ADTypes v1.25.0</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [14f7f29c] AMD v0.5.4</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [a4c015fc] ANSIColoredPrinters v0.0.1</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [621f4979] AbstractFFTs v1.5.0</span></span>
@@ -101,7 +96,7 @@
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [ab4f0b2a] BFloat16s v0.6.5</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [18cc8868] BaseDirs v1.4.0</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [b2a6c25c] BinaryHeaps v1.1.0</span></span>
-<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [70df07ce] BracketingNonlinearSolve v1.13.0</span></span>
+<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [70df07ce] BracketingNonlinearSolve v1.14.0</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">⌅ [fa961155] CEnum v0.5.0</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [96374032] CRlibm v1.2.0</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [54762871] CTBase v0.30.18</span></span>
@@ -119,7 +114,7 @@
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">⌅ [9e67e8f6] CUPTI v6.2.0</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [159f3aea] Cairo v1.1.1</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [13f3f980] CairoMakie v0.15.17</span></span>
-<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [d360d2e6] ChainRulesCore v1.26.8</span></span>
+<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [d360d2e6] ChainRulesCore v1.26.10</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [0b6fb165] ChunkCodecCore v1.0.2</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [4c0bbee4] ChunkCodecLibZlib v1.1.0</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [55437552] ChunkCodecLibZstd v1.0.0</span></span>
@@ -145,9 +140,9 @@
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [e2d170a0] DataValueInterfaces v1.0.0</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [927a84f5] DelaunayTriangulation v1.7.0</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [8bb1440f] DelimitedFiles v1.9.1</span></span>
-<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [2b5f629d] DiffEqBase v7.22.0</span></span>
+<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [2b5f629d] DiffEqBase v7.23.0</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [163ba53b] DiffResults v1.1.0</span></span>
-<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [b552c78f] DiffRules v1.18.0</span></span>
+<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [b552c78f] DiffRules v1.18.1</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [a0c0ee7d] DifferentiationInterface v0.7.22</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [8d63f2c5] DispatchDoctor v0.4.29</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [31c24e10] Distributions v0.25.136</span></span>
@@ -157,9 +152,9 @@
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [d12716ef] DocumenterInterLinks v1.1.0</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [4710194d] DocumenterVitepress v0.3.10</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [4e289a0a] EnumX v1.0.7</span></span>
-<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [f151be2c] EnzymeCore v0.8.28</span></span>
+<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [f151be2c] EnzymeCore v0.8.29</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">⌅ [1037b233] ExaModels v0.12.2</span></span>
-<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [429591f6] ExactPredicates v2.2.9</span></span>
+<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [429591f6] ExactPredicates v2.3.0</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [e2ba6199] ExprTools v0.1.11</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [21656369] ExpressionExplorer v1.1.6</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [c87230d0] FFMPEG v0.4.6</span></span>
@@ -176,7 +171,7 @@
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [6a86dc24] FiniteDiff v2.33.0</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">⌅ [53c48c17] FixedPointNumbers v0.8.6</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [1fa38f19] Format v1.3.7</span></span>
-<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [f6369f11] ForwardDiff v1.5.0</span></span>
+<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [f6369f11] ForwardDiff v1.5.1</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [b38be410] FreeType v4.1.1</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [663a7486] FreeTypeAbstraction v0.10.8</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [069b7b12] FunctionWrappers v1.1.3</span></span>
@@ -185,8 +180,8 @@
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">⌅ [46192b85] GPUArraysCore v0.2.1</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">⌅ [61eb1bfa] GPUCompiler v1.23.0</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">⌅ [096a3bc2] GPUToolbox v1.1.1</span></span>
-<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [28b8d3ca] GR v0.73.27</span></span>
-<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [a0844989] Gamma v1.2.1</span></span>
+<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [28b8d3ca] GR v0.73.29</span></span>
+<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [a0844989] Gamma v1.2.2</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [5c1252a2] GeometryBasics v0.5.13</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [d7ba0133] Git v1.6.0</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [a2bd30eb] Graphics v1.1.3</span></span>
@@ -208,7 +203,7 @@
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [d1acc4aa] IntervalArithmetic v1.0.14</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [8197267c] IntervalSets v0.7.15</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [3587e190] InverseFunctions v0.1.18</span></span>
-<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [b6b21f68] Ipopt v1.17.0</span></span>
+<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [b6b21f68] Ipopt v1.17.1</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [92d709cd] IrrationalConstants v0.2.7</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [f1662d9f] Isoband v0.1.1</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [c8e1da08] IterTools v1.11.0</span></span>
@@ -231,9 +226,9 @@
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [0e77f7df] LazilyInitializedFields v1.3.0</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [21706172] LazyJLLWrappers v1.2.7</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [8cdb02fc] LazyModules v0.3.1</span></span>
-<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [87fe0de2] LineSearch v0.1.20</span></span>
+<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [87fe0de2] LineSearch v0.1.21</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [5c8ed15e] LinearOperators v2.14.4</span></span>
-<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [7ed4a6bd] LinearSolve v5.19.0</span></span>
+<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [7ed4a6bd] LinearSolve v5.19.1</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [98b081ad] Literate v2.21.1</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [16fef848] LiveServer v1.6.0</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [2ab3a3ac] LogExpFunctions v1.0.6</span></span>
@@ -243,7 +238,7 @@
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [1914dd2f] MacroTools v0.5.17</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">⌃ [434a0bcb] MadNCL v0.2.4</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">⌅ [2621e9c9] MadNLP v0.10.3</span></span>
-<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">⌅ [d72a61cc] MadNLPGPU v0.10.3</span></span>
+<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">⌅ [d72a61cc] MadNLPGPU v0.10.4</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [ee78f7c6] Makie v0.24.17</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [dbb5928d] MappedArrays v0.4.3</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [d0879d2d] MarkdownAST v0.1.3</span></span>
@@ -269,21 +264,21 @@
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [5959db7a] NonlinearSolveFirstOrder v2.10.0</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [9a2c21bd] NonlinearSolveQuasiNewton v1.16.0</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [26075421] NonlinearSolveSpectralMethods v1.8.4</span></span>
-<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [510215fc] Observables v0.5.5</span></span>
+<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [510215fc] Observables v0.5.6</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [6fe1bfb0] OffsetArrays v1.18.0</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [52e1d378] OpenEXR v0.3.3</span></span>
-<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [5f98b655] OptimalControl v3.0.0-beta `/projects/ctb/gha-runner/_work/OptimalControl.jl/OptimalControl.jl`</span></span>
+<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [5f98b655] OptimalControl v3.0.0-beta `~/work/OptimalControl.jl/OptimalControl.jl`</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [bac558e1] OrderedCollections v2.0.3</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [1dea7af3] OrdinaryDiffEq v7.8.1</span></span>
-<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [6ad6398a] OrdinaryDiffEqBDF v2.4.15</span></span>
+<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">⌃ [6ad6398a] OrdinaryDiffEqBDF v2.4.15</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [bbf590c4] OrdinaryDiffEqCore v4.20.0</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [50262376] OrdinaryDiffEqDefault v2.6.3</span></span>
-<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [4302a76b] OrdinaryDiffEqDifferentiation v3.13.0</span></span>
+<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [4302a76b] OrdinaryDiffEqDifferentiation v3.13.1</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [127b3ac7] OrdinaryDiffEqNonlinearSolve v2.10.0</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [43230ef6] OrdinaryDiffEqRosenbrock v2.7.5</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [b4bd8bb3] OrdinaryDiffEqRosenbrockTableaus v2.4.2</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [2d112036] OrdinaryDiffEqSDIRK v2.9.9</span></span>
-<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [b1df2697] OrdinaryDiffEqTsit5 v2.1.5</span></span>
+<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [b1df2697] OrdinaryDiffEqTsit5 v2.1.6</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [79d7bb75] OrdinaryDiffEqVerner v2.4.2</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [90014a1f] PDMats v0.11.41</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [f57f5aa1] PNGFiles v0.4.5</span></span>
@@ -291,7 +286,7 @@
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [5432bcbf] PaddedViews v0.5.12</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [d96e819e] Parameters v0.13.1</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [69de0a69] Parsers v3.0.6</span></span>
-<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [eebad327] PkgVersion v0.3.3</span></span>
+<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [eebad327] PkgVersion v0.3.4</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [ccf2f8ad] PlotThemes v3.3.0</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [995b91a9] PlotUtils v1.5.1</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [91a5bcdd] Plots v1.41.10</span></span>
@@ -303,7 +298,7 @@
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [27ebfcd6] Primes v0.5.7</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [92933f4c] ProgressMeter v1.13.0</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [43287f4e] PtrArrays v1.4.0</span></span>
-<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [0c0d3e7f] PureKLU v1.6.0</span></span>
+<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [0c0d3e7f] PureKLU v1.7.0</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [4b34888f] QOI v1.0.3</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [1fd47b50] QuadGK v2.11.3</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [74087812] Random123 v1.7.1</span></span>
@@ -313,7 +308,7 @@
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [a3311ec8] ReactantCore v0.1.28</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [3cdcf5f2] RecipesBase v1.4.0</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [01d81517] RecipesPipeline v0.6.12</span></span>
-<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [731186ca] RecursiveArrayTools v4.5.6</span></span>
+<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [731186ca] RecursiveArrayTools v4.6.0</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [189a3867] Reexport v1.2.2</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [2792f1a3] RegistryInstances v0.1.0</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [05181044] RelocatableFolders v1.0.1</span></span>
@@ -322,30 +317,30 @@
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [9fe22ead] RespecializeParams v1.3.0</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [37e2e3b7] ReverseDiff v1.18.11</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [79098fc4] Rmath v0.9.0</span></span>
-<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [f2b01f46] Roots v3.0.15</span></span>
+<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [f2b01f46] Roots v3.0.16</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [5eaf0fd0] RoundingEmulator v0.2.1</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [7e49a35a] RuntimeGeneratedFunctions v0.5.27</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [fdea26ae] SIMD v3.8.2</span></span>
-<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [0bca4576] SciMLBase v3.58.0</span></span>
+<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [0bca4576] SciMLBase v3.59.0</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [19f34311] SciMLJacobianOperators v0.1.20</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [a6db7da4] SciMLLogging v2.1.0</span></span>
-<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [c0aeaf25] SciMLOperators v1.30.4</span></span>
+<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [c0aeaf25] SciMLOperators v1.30.5</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [431bcebd] SciMLPublic v1.3.0</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [53ae85a6] SciMLStructures v1.10.6</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [7e506255] ScopedValues v1.6.2</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [6c6a2e73] Scratch v1.3.0</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [efcf1570] Setfield v1.2.0</span></span>
-<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [65257c39] ShaderAbstractions v0.5.1</span></span>
+<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [65257c39] ShaderAbstractions v0.5.2</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [992d4aef] Showoff v1.1.1</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [73760f76] SignedDistanceFields v0.4.1</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [67d14529] SimpleImageMetadata v0.1.0</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [727e6d20] SimpleNonlinearSolve v2.14.6</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [699a6c99] SimpleTraits v0.9.6</span></span>
-<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [45858cf5] Sixel v0.1.6</span></span>
+<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [45858cf5] Sixel v0.1.7</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [ed01d8cd] Sobol v1.5.0</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [ff4d7338] SolverCore v0.3.10</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [a2af1166] SortingAlgorithms v1.2.3</span></span>
-<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [a57abbd0] SparseColumnPivotedQR v2.1.8</span></span>
+<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [a57abbd0] SparseColumnPivotedQR v2.2.0</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [9f842d2f] SparseConnectivityTracer v1.2.5</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [0a514795] SparseMatrixColorings v0.4.30</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [276daf66] SpecialFunctions v2.9.2</span></span>
@@ -402,7 +397,7 @@
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">⌅ [d7e528f0] FreeType2_jll v2.14.3+1</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [559328eb] FriBidi_jll v1.0.19+0</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [0656b61e] GLFW_jll v3.5.1+0</span></span>
-<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [d2c73de3] GR_jll v0.73.27+0</span></span>
+<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [d2c73de3] GR_jll v0.73.29+0</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">⌅ [b0724c58] GettextRuntime_jll v0.22.4+0</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [61579ee1] Ghostscript_jll v10.8.0+0</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [59f7168a] Giflib_jll v6.1.3+0</span></span>
@@ -420,8 +415,8 @@
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [aacddb02] JpegTurbo_jll v3.2.1+0</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [9c1d0b0a] JuliaNVTXCallbacks_jll v0.2.1+0</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [0e6b36f8] KNITRO_jll v16.0.0</span></span>
-<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [c1c5ebd0] LAME_jll v3.100.3+0</span></span>
-<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [88015f11] LERC_jll v4.3.0+0</span></span>
+<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [c1c5ebd0] LAME_jll v4.1.0</span></span>
+<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [88015f11] LERC_jll v4.3.1</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">⌅ [dad2f222] LLVMExtra_jll v0.0.47+0</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [1d63c593] LLVMOpenMP_jll v23.1.1+0</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [ad6e5548] LibTracyClient_jll v0.13.1+0</span></span>
@@ -445,7 +440,7 @@
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [9bd350c2] OpenSSH_jll v10.6.2+0</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [efe28fd5] OpenSpecFun_jll v0.5.6+0</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [91d4177d] Opus_jll v1.6.1+0</span></span>
-<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [36c8627f] Pango_jll v1.58.2+0</span></span>
+<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [36c8627f] Pango_jll v1.58.3+0</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [30392449] Pixman_jll v0.46.4+0</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [c0090381] Qt6Base_jll v6.10.2+2</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [629bc702] Qt6Declarative_jll v6.10.2+2</span></span>
@@ -458,12 +453,12 @@
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [a44049a8] Vulkan_Loader_jll v1.3.243+0</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [a2964d1f] Wayland_jll v1.24.0+0</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [02c8fc9c] XML2_jll v2.15.6</span></span>
-<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [ffd25f8a] XZ_jll v5.8.4+0</span></span>
+<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [ffd25f8a] XZ_jll v5.8.5+0</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [f67eecfb] Xorg_libICE_jll v1.1.2+0</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [c834827a] Xorg_libSM_jll v1.2.6+0</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [4f6342f7] Xorg_libX11_jll v1.8.14+1</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [0c0b7dd1] Xorg_libXau_jll v1.0.13+0</span></span>
-<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [935fb764] Xorg_libXcursor_jll v1.2.4+0</span></span>
+<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [935fb764] Xorg_libXcursor_jll v1.2.4+1</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [a3789734] Xorg_libXdmcp_jll v1.1.6+0</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [1082639a] Xorg_libXext_jll v1.3.8+0</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [d091e8ba] Xorg_libXfixes_jll v6.0.2+0</span></span>
@@ -495,12 +490,13 @@
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [8e53e030] libdrm_jll v2.4.134+0</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [2db6ffa8] libevdev_jll v1.13.4+0</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [f638f0a6] libfdk_aac_jll v3.0.0+0</span></span>
-<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [36db933b] libinput_jll v1.28.1+0</span></span>
+<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [36db933b] libinput_jll v1.30.4+0</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [b53b4c65] libpng_jll v1.6.59+1</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [075b6546] libsixel_jll v1.80.702+0</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [9a156e7d] libva_jll v2.24.1+0</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [f27f6e37] libvorbis_jll v1.3.8+0</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [c5f90fcd] libwebp_jll v1.6.1+0</span></span>
+<span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [3205ef68] mpg123_jll v1.34.0</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [009596ad] mtdev_jll v1.1.7+0</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [1317d2d5] oneTBB_jll v2023.1.0+0</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [1270edf5] x264_jll v10165.0.0+0</span></span>
@@ -557,7 +553,7 @@
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [8e850ede] nghttp2_jll v1.64.0+1</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">  [3f19e933] p7zip_jll v17.7.0+0</span></span>
 <span class="line"><span style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;">Info Packages marked with ⌃ and ⌅ have new versions available. Those with ⌃ may be upgradable, but those with ⌅ are restricted by compatibility constraints from upgrading. To see why use `status --outdated -m`</span></span></code></pre></div></details></div></div></main><footer class="VPDocFooter" data-v-83890dd9 data-v-4f9813fa><!--[--><!--]--><div class="edit-info" data-v-4f9813fa><div class="edit-link" data-v-4f9813fa><a class="VPLink link vp-external-link-icon no-icon edit-link-button" href="https://github.com/control-toolbox/OptimalControl.jl/edit/main/docs/src/about.md" target="_blank" rel="noreferrer" data-v-4f9813fa><!--[--><span class="vpi-square-pen edit-link-icon" data-v-4f9813fa></span> Edit this page<!--]--></a></div><!----></div><nav class="prev-next" aria-labelledby="doc-footer-aria-label" data-v-4f9813fa><span class="visually-hidden" id="doc-footer-aria-label" data-v-4f9813fa>Pager</span><div class="pager" data-v-4f9813fa><a class="VPLink link pager-link prev" href="/OptimalControl.jl/dev/migration" data-v-4f9813fa><!--[--><span class="desc" data-v-4f9813fa>Previous page</span><span class="title" data-v-4f9813fa>Migrating from v2.0</span><!--]--></a></div><div class="pager" data-v-4f9813fa><!----></div></nav></footer><!--[--><!--]--></div></div></div><!--[--><!--]--></div></div><footer class="VPFooter has-sidebar" data-v-a9a9e638 data-v-c970a860><div class="container" data-v-c970a860><p class="message" data-v-c970a860>Made with <a href="https://luxdl.github.io/DocumenterVitepress.jl/dev/" target="_blank"><strong>DocumenterVitepress.jl</strong></a><br></p><p class="copyright" data-v-c970a860>© Copyright 2026.</p></div></footer><!--[--><!--]--></div></div>
-    <script>window.__VP_HASH_MAP__=JSON.parse("{\"about.md\":\"TnVbGgmH\",\"api_deprecated.md\":\"BEfEGe_m\",\"api_ecosystem.md\":\"29J2zUXa\",\"api_flows.md\":\"6Tjgneye\",\"api_geometry.md\":\"CxsPtAx4\",\"api_internals.md\":\"0OBEgrj5\",\"api_io.md\":\"CUdrrF5W\",\"api_levels.md\":\"BKwKFuLr\",\"api_modelling.md\":\"B5gjgGVO\",\"api_options.md\":\"BCSCmGjz\",\"api_problem.md\":\"Bx57L5oZ\",\"api_qualified.md\":\"COSg6jnN\",\"api_solution.md\":\"BQkxnrQ0\",\"api_solving.md\":\"CD7R-1tm\",\"api_types.md\":\"C52hAUzC\",\"errors.md\":\"Cm--1wH_\",\"examples_control-and-variable.md\":\"BRoz1RWD\",\"examples_control-free.md\":\"BB2XatQ7\",\"examples_double-integrator-energy.md\":\"CmDQpWFm\",\"examples_double-integrator-time.md\":\"DzEEubVz\",\"examples_gallery.md\":\"BX07hVR7\",\"examples_logo.md\":\"NqlMAbm3\",\"examples_singular-control.md\":\"BzWJGA7a\",\"examples_state-constraint.md\":\"BxpzNYGr\",\"examples_turnpike.md\":\"DRqup3Fh\",\"flows_accessors.md\":\"BS7W7RyO\",\"flows_constrained-arcs.md\":\"CGaTtVWa\",\"flows_from-hamiltonians.md\":\"Der0nOqE\",\"flows_from-ocp.md\":\"C4Kyc77u\",\"flows_gpu.md\":\"DhfwXw5B\",\"flows_multi-phase.md\":\"DpGB6W2z\",\"flows_overview.md\":\"Butwhig1\",\"flows_shooting.md\":\"CaWgixbM\",\"flows_simulation.md\":\"PdC9q3pq\",\"flows_tips.md\":\"6I7e--Zc\",\"geometry_ad-backend.md\":\"DNlE3q0H\",\"geometry_ad.md\":\"BKa1Xn9K\",\"geometry_lie-macro.md\":\"BNITDW0O\",\"geometry_lift.md\":\"BS_Sn9Vx\",\"geometry_overview.md\":\"BtndCej2\",\"geometry_poisson.md\":\"_Ik8b-4t\",\"getting-started_first-problem.md\":\"CJ7rQv0d\",\"getting-started_guided-tour.md\":\"BjkNdKDZ\",\"getting-started_installation.md\":\"BUlG0GcZ\",\"index.md\":\"5fi_JtcG\",\"migration.md\":\"BqkyWbFb\",\"modelling_abstract-syntax.md\":\"DFxkd46v\",\"modelling_discretisation.md\":\"DIa4Vapt\",\"modelling_formulation.md\":\"CzIinrvH\",\"modelling_functional-api.md\":\"B_ZnTx0L\",\"modelling_hamiltonians.md\":\"Bxs7op2m\",\"modelling_inspect.md\":\"BjxvN1Yk\",\"modelling_tips.md\":\"B4svzCmZ\",\"modelling_with-ai.md\":\"DDca4f7G\",\"modelling_without-control.md\":\"BHp2LN8v\",\"results_plot-makie.md\":\"BIly3olz\",\"results_plot.md\":\"Bw5PgwpM\",\"results_save-load.md\":\"C8uTbN_i\",\"results_solution.md\":\"DZ0iOfIA\",\"solve_choosing-a-method.md\":\"CoTBGXkY\",\"solve_explicit-mode.md\":\"tVS1dAXZ\",\"solve_gpu.md\":\"QClFVp6r\",\"solve_initial-guess.md\":\"Devz6jGf\",\"solve_options.md\":\"Cqb2FfhJ\",\"solve_overview.md\":\"D4V6Q8Yc\",\"solve_tips.md\":\"VV7CZBOX\"}");window.__VP_SITE_DATA__=JSON.parse("{\"lang\":\"en-US\",\"dir\":\"ltr\",\"title\":\"OptimalControl.jl\",\"description\":\"Documentation for OptimalControl.jl\",\"base\":\"/OptimalControl.jl/dev/\",\"head\":[],\"router\":{\"prefetchLinks\":true},\"appearance\":true,\"themeConfig\":{\"outline\":\"deep\",\"logo\":{\"src\":\"/logo.svg\",\"width\":24,\"height\":24},\"search\":{\"provider\":\"local\",\"options\":{\"detailedView\":true}},\"nav\":[{\"text\":\"Home\",\"link\":\"/index\"},{\"component\":\"VersionPicker\"}],\"sidebar\":[{\"text\":\"Getting started\",\"items\":[{\"text\":\"Installation\",\"link\":\"/getting-started/installation\"},{\"text\":\"Your first problem\",\"link\":\"/getting-started/first-problem\"},{\"text\":\"Guided tour\",\"link\":\"/getting-started/guided-tour\"},{\"text\":\"Examples\",\"link\":\"/examples/gallery\"}]},{\"text\":\"Modelling\",\"collapsed\":true,\"items\":[{\"text\":\"Formulation\",\"link\":\"/modelling/formulation\"},{\"text\":\"Abstract syntax (@def)\",\"link\":\"/modelling/abstract-syntax\"},{\"text\":\"Functional API\",\"link\":\"/modelling/functional-api\"},{\"text\":\"Control-free problems\",\"link\":\"/modelling/without-control\"},{\"text\":\"Inspect a problem\",\"link\":\"/modelling/inspect\"},{\"text\":\"Hamiltonians of a problem\",\"link\":\"/modelling/hamiltonians\"},{\"text\":\"Discretisation\",\"link\":\"/modelling/discretisation\"},{\"text\":\"With AI\",\"link\":\"/modelling/with-ai\"},{\"text\":\"Tips\",\"link\":\"/modelling/tips\"}]},{\"text\":\"Solve (direct)\",\"collapsed\":true,\"items\":[{\"text\":\"Overview\",\"link\":\"/solve/overview\"},{\"text\":\"Choosing a method\",\"link\":\"/solve/choosing-a-method\"},{\"text\":\"Options\",\"link\":\"/solve/options\"},{\"text\":\"Explicit mode\",\"link\":\"/solve/explicit-mode\"},{\"text\":\"Initial guess\",\"link\":\"/solve/initial-guess\"},{\"text\":\"GPU\",\"link\":\"/solve/gpu\"},{\"text\":\"Tips\",\"link\":\"/solve/tips\"}]},{\"text\":\"Results\",\"collapsed\":true,\"items\":[{\"text\":\"Solution object\",\"link\":\"/results/solution\"},{\"text\":\"Plot with Plots\",\"link\":\"/results/plot\"},{\"text\":\"Plot with Makie\",\"link\":\"/results/plot-makie\"},{\"text\":\"Save & load\",\"link\":\"/results/save-load\"}]},{\"text\":\"Flows (indirect)\",\"collapsed\":true,\"items\":[{\"text\":\"Overview\",\"link\":\"/flows/overview\"},{\"text\":\"From an OCP\",\"link\":\"/flows/from-ocp\"},{\"text\":\"Shooting\",\"link\":\"/flows/shooting\"},{\"text\":\"Multi-phase flows\",\"link\":\"/flows/multi-phase\"},{\"text\":\"Constrained arcs\",\"link\":\"/flows/constrained-arcs\"},{\"text\":\"Simulation\",\"link\":\"/flows/simulation\"},{\"text\":\"From Hamiltonians\",\"link\":\"/flows/from-hamiltonians\"},{\"text\":\"Accessors\",\"link\":\"/flows/accessors\"},{\"text\":\"GPU\",\"link\":\"/flows/gpu\"},{\"text\":\"Tips\",\"link\":\"/flows/tips\"}]},{\"text\":\"Geometry\",\"collapsed\":true,\"items\":[{\"text\":\"Overview\",\"link\":\"/geometry/overview\"},{\"text\":\"Lift\",\"link\":\"/geometry/lift\"},{\"text\":\"Lie derivative and Lie bracket\",\"link\":\"/geometry/ad\"},{\"text\":\"Poisson bracket\",\"link\":\"/geometry/poisson\"},{\"text\":\"The @Lie macro\",\"link\":\"/geometry/lie-macro\"},{\"text\":\"AD backend\",\"link\":\"/geometry/ad-backend\"}]},{\"text\":\"Reference\",\"collapsed\":true,\"items\":[{\"text\":\"API Reference\",\"collapsed\":true,\"items\":[{\"text\":\"API levels\",\"link\":\"/api/levels\"},{\"text\":\"Modelling\",\"link\":\"/api/modelling\"},{\"text\":\"Problem\",\"link\":\"/api/problem\"},{\"text\":\"Solving\",\"link\":\"/api/solving\"},{\"text\":\"Options and strategies\",\"link\":\"/api/options\"},{\"text\":\"Solution\",\"link\":\"/api/solution\"},{\"text\":\"Flows\",\"link\":\"/api/flows\"},{\"text\":\"Geometry\",\"link\":\"/api/geometry\"},{\"text\":\"Types\",\"link\":\"/api/types\"},{\"text\":\"Plotting and I/O\",\"link\":\"/api/io\"},{\"text\":\"Qualified access\",\"link\":\"/api/qualified\"},{\"text\":\"Deprecated\",\"link\":\"/api/deprecated\"},{\"text\":\"Internals\",\"link\":\"/api/internals\"},{\"text\":\"Ecosystem\",\"link\":\"/api/ecosystem\"}]},{\"text\":\"Errors\",\"link\":\"/errors\"},{\"text\":\"Migrating from v2.0\",\"link\":\"/migration\"},{\"text\":\"About\",\"link\":\"/about\"}]}],\"sidebarDrawer\":true,\"editLink\":{\"pattern\":\"https://github.com/control-toolbox/OptimalControl.jl/edit/main/docs/src/:path\"},\"socialLinks\":[{\"icon\":\"github\",\"link\":\"https://github.com/control-toolbox/OptimalControl.jl\"}],\"footer\":{\"message\":\"Made with <a href=\\\"https://luxdl.github.io/DocumenterVitepress.jl/dev/\\\" target=\\\"_blank\\\"><strong>DocumenterVitepress.jl</strong></a><br>\",\"copyright\":\"© Copyright 2026.\"}},\"locales\":{},\"scrollOffset\":134,\"cleanUrls\":true}");</script>
+    <script>window.__VP_HASH_MAP__=JSON.parse("{\"about.md\":\"BkYfXFm4\",\"api_deprecated.md\":\"BEfEGe_m\",\"api_ecosystem.md\":\"29J2zUXa\",\"api_flows.md\":\"dQmDWqmS\",\"api_geometry.md\":\"CxsPtAx4\",\"api_internals.md\":\"0OBEgrj5\",\"api_io.md\":\"CUdrrF5W\",\"api_levels.md\":\"BKwKFuLr\",\"api_modelling.md\":\"B5gjgGVO\",\"api_options.md\":\"BCSCmGjz\",\"api_problem.md\":\"Bx57L5oZ\",\"api_qualified.md\":\"COSg6jnN\",\"api_solution.md\":\"BnotVxa4\",\"api_solving.md\":\"CD7R-1tm\",\"api_types.md\":\"C52hAUzC\",\"errors.md\":\"Cm--1wH_\",\"examples_control-and-variable.md\":\"B1edYnDR\",\"examples_control-free.md\":\"C0M_uOTl\",\"examples_double-integrator-energy.md\":\"DogVsKJr\",\"examples_double-integrator-time.md\":\"CDpgsp1W\",\"examples_gallery.md\":\"BX07hVR7\",\"examples_logo.md\":\"kabfEZzG\",\"examples_singular-control.md\":\"e9ppypuR\",\"examples_state-constraint.md\":\"BqLzfLEQ\",\"examples_turnpike.md\":\"DTou3YP-\",\"flows_accessors.md\":\"BS7W7RyO\",\"flows_constrained-arcs.md\":\"KoHPC_1l\",\"flows_from-hamiltonians.md\":\"Der0nOqE\",\"flows_from-ocp.md\":\"DjVgy44O\",\"flows_gpu.md\":\"DFSgb21A\",\"flows_multi-phase.md\":\"DisjtmO5\",\"flows_overview.md\":\"DAfV7FHq\",\"flows_shooting.md\":\"POVvc7p_\",\"flows_simulation.md\":\"DbcIjtK-\",\"flows_tips.md\":\"D4GkgtZt\",\"geometry_ad-backend.md\":\"DNlE3q0H\",\"geometry_ad.md\":\"BKa1Xn9K\",\"geometry_lie-macro.md\":\"BNITDW0O\",\"geometry_lift.md\":\"BS_Sn9Vx\",\"geometry_overview.md\":\"BtndCej2\",\"geometry_poisson.md\":\"CV65pysf\",\"getting-started_first-problem.md\":\"MO057mvG\",\"getting-started_guided-tour.md\":\"di312Nbn\",\"getting-started_installation.md\":\"BUlG0GcZ\",\"index.md\":\"0yGudwhf\",\"migration.md\":\"BqkyWbFb\",\"modelling_abstract-syntax.md\":\"DFxkd46v\",\"modelling_discretisation.md\":\"u18jGJ9Q\",\"modelling_formulation.md\":\"CzIinrvH\",\"modelling_functional-api.md\":\"BOVFvCWS\",\"modelling_hamiltonians.md\":\"Bxs7op2m\",\"modelling_inspect.md\":\"B5XkAokk\",\"modelling_tips.md\":\"WYvZFTT7\",\"modelling_with-ai.md\":\"DDca4f7G\",\"modelling_without-control.md\":\"De58dgn1\",\"results_plot-makie.md\":\"DlYcnPrD\",\"results_plot.md\":\"DRjz3ZfX\",\"results_save-load.md\":\"DLhvlgkW\",\"results_solution.md\":\"Dnv_vJJh\",\"solve_choosing-a-method.md\":\"tZfyCWkO\",\"solve_explicit-mode.md\":\"tVS1dAXZ\",\"solve_gpu.md\":\"8Y1CfA5y\",\"solve_initial-guess.md\":\"DSdxuxFn\",\"solve_options.md\":\"C6ueSnOX\",\"solve_overview.md\":\"DF6m-L_g\",\"solve_tips.md\":\"C8gwIxVE\"}");window.__VP_SITE_DATA__=JSON.parse("{\"lang\":\"en-US\",\"dir\":\"ltr\",\"title\":\"OptimalControl.jl\",\"description\":\"Documentation for OptimalControl.jl\",\"base\":\"/OptimalControl.jl/dev/\",\"head\":[],\"router\":{\"prefetchLinks\":true},\"appearance\":true,\"themeConfig\":{\"outline\":\"deep\",\"logo\":{\"src\":\"/logo.svg\",\"width\":24,\"height\":24},\"search\":{\"provider\":\"local\",\"options\":{\"detailedView\":true}},\"nav\":[{\"text\":\"Home\",\"link\":\"/index\"},{\"component\":\"VersionPicker\"}],\"sidebar\":[{\"text\":\"Getting started\",\"items\":[{\"text\":\"Installation\",\"link\":\"/getting-started/installation\"},{\"text\":\"Your first problem\",\"link\":\"/getting-started/first-problem\"},{\"text\":\"Guided tour\",\"link\":\"/getting-started/guided-tour\"},{\"text\":\"Examples\",\"link\":\"/examples/gallery\"}]},{\"text\":\"Modelling\",\"collapsed\":true,\"items\":[{\"text\":\"Formulation\",\"link\":\"/modelling/formulation\"},{\"text\":\"Abstract syntax (@def)\",\"link\":\"/modelling/abstract-syntax\"},{\"text\":\"Functional API\",\"link\":\"/modelling/functional-api\"},{\"text\":\"Control-free problems\",\"link\":\"/modelling/without-control\"},{\"text\":\"Inspect a problem\",\"link\":\"/modelling/inspect\"},{\"text\":\"Hamiltonians of a problem\",\"link\":\"/modelling/hamiltonians\"},{\"text\":\"Discretisation\",\"link\":\"/modelling/discretisation\"},{\"text\":\"With AI\",\"link\":\"/modelling/with-ai\"},{\"text\":\"Tips\",\"link\":\"/modelling/tips\"}]},{\"text\":\"Solve (direct)\",\"collapsed\":true,\"items\":[{\"text\":\"Overview\",\"link\":\"/solve/overview\"},{\"text\":\"Choosing a method\",\"link\":\"/solve/choosing-a-method\"},{\"text\":\"Options\",\"link\":\"/solve/options\"},{\"text\":\"Explicit mode\",\"link\":\"/solve/explicit-mode\"},{\"text\":\"Initial guess\",\"link\":\"/solve/initial-guess\"},{\"text\":\"GPU\",\"link\":\"/solve/gpu\"},{\"text\":\"Tips\",\"link\":\"/solve/tips\"}]},{\"text\":\"Results\",\"collapsed\":true,\"items\":[{\"text\":\"Solution object\",\"link\":\"/results/solution\"},{\"text\":\"Plot with Plots\",\"link\":\"/results/plot\"},{\"text\":\"Plot with Makie\",\"link\":\"/results/plot-makie\"},{\"text\":\"Save & load\",\"link\":\"/results/save-load\"}]},{\"text\":\"Flows (indirect)\",\"collapsed\":true,\"items\":[{\"text\":\"Overview\",\"link\":\"/flows/overview\"},{\"text\":\"From an OCP\",\"link\":\"/flows/from-ocp\"},{\"text\":\"Shooting\",\"link\":\"/flows/shooting\"},{\"text\":\"Multi-phase flows\",\"link\":\"/flows/multi-phase\"},{\"text\":\"Constrained arcs\",\"link\":\"/flows/constrained-arcs\"},{\"text\":\"Simulation\",\"link\":\"/flows/simulation\"},{\"text\":\"From Hamiltonians\",\"link\":\"/flows/from-hamiltonians\"},{\"text\":\"Accessors\",\"link\":\"/flows/accessors\"},{\"text\":\"GPU\",\"link\":\"/flows/gpu\"},{\"text\":\"Tips\",\"link\":\"/flows/tips\"}]},{\"text\":\"Geometry\",\"collapsed\":true,\"items\":[{\"text\":\"Overview\",\"link\":\"/geometry/overview\"},{\"text\":\"Lift\",\"link\":\"/geometry/lift\"},{\"text\":\"Lie derivative and Lie bracket\",\"link\":\"/geometry/ad\"},{\"text\":\"Poisson bracket\",\"link\":\"/geometry/poisson\"},{\"text\":\"The @Lie macro\",\"link\":\"/geometry/lie-macro\"},{\"text\":\"AD backend\",\"link\":\"/geometry/ad-backend\"}]},{\"text\":\"Reference\",\"collapsed\":true,\"items\":[{\"text\":\"API Reference\",\"collapsed\":true,\"items\":[{\"text\":\"API levels\",\"link\":\"/api/levels\"},{\"text\":\"Modelling\",\"link\":\"/api/modelling\"},{\"text\":\"Problem\",\"link\":\"/api/problem\"},{\"text\":\"Solving\",\"link\":\"/api/solving\"},{\"text\":\"Options and strategies\",\"link\":\"/api/options\"},{\"text\":\"Solution\",\"link\":\"/api/solution\"},{\"text\":\"Flows\",\"link\":\"/api/flows\"},{\"text\":\"Geometry\",\"link\":\"/api/geometry\"},{\"text\":\"Types\",\"link\":\"/api/types\"},{\"text\":\"Plotting and I/O\",\"link\":\"/api/io\"},{\"text\":\"Qualified access\",\"link\":\"/api/qualified\"},{\"text\":\"Deprecated\",\"link\":\"/api/deprecated\"},{\"text\":\"Internals\",\"link\":\"/api/internals\"},{\"text\":\"Ecosystem\",\"link\":\"/api/ecosystem\"}]},{\"text\":\"Errors\",\"link\":\"/errors\"},{\"text\":\"Migrating from v2.0\",\"link\":\"/migration\"},{\"text\":\"About\",\"link\":\"/about\"}]}],\"sidebarDrawer\":true,\"editLink\":{\"pattern\":\"https://github.com/control-toolbox/OptimalControl.jl/edit/main/docs/src/:path\"},\"socialLinks\":[{\"icon\":\"github\",\"link\":\"https://github.com/control-toolbox/OptimalControl.jl\"}],\"footer\":{\"message\":\"Made with <a href=\\\"https://luxdl.github.io/DocumenterVitepress.jl/dev/\\\" target=\\\"_blank\\\"><strong>DocumenterVitepress.jl</strong></a><br>\",\"copyright\":\"© Copyright 2026.\"}},\"locales\":{},\"scrollOffset\":134,\"cleanUrls\":true}");</script>
     
   </body>
 </html>
