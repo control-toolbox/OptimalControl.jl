@@ -47,6 +47,10 @@ For more details about this problem, please check the basic example presented in
 
 OptimalControl.jl is the umbrella package of a multi-repository ecosystem with a layered testing strategy: each sub-package has its own suite combining unit tests, integration tests, and code-quality checks, while the umbrella package adds strong end-to-end tests solving complete problems by both direct and indirect methods. Continuous integration runs on Linux, macOS, and Windows, on both CPU and GPU, through reusable workflows centralized in [CTActions](https://github.com/control-toolbox/CTActions), with code coverage tracked on Codecov and downstream packages guarded against regressions through breakage tests. Part of the test code is written with AI assistance, always under human review.
 
+## Logo
+
+The logo is [the solution of an optimal control problem](https://control-toolbox.org/OptimalControl.jl/dev/examples/logo). Its colours and the arrangement of its three dots come from the [Julia logo](https://github.com/JuliaLang/julia-logo-graphics), © 2012-2022 Stefan Karpinski, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+
 ## Citing us
 
 If you use OptimalControl.jl in your work, please cite us:

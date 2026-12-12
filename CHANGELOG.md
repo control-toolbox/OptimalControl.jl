@@ -9,6 +9,17 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### 📚 Documentation
+
+- **Logo**: a small version, with thicker lines and larger dots, for the navigation bar and
+  the new favicon; the navigation bar keeps the exact colours of the Julia logo in dark mode;
+  the code of the logo page gives the proportions of the published file; the Julia logo is
+  credited on that page and in the README. The main logo is unchanged.
+
+### ✅ Compatibility
+
+- **No breaking changes**: documentation only. See [BREAKING.md](BREAKING.md).
+
 ## [3.0.0-beta] - 2026-12-03
 
 ### 💥 Breaking Changes

@@ -33,6 +33,7 @@ export default defineConfig({
   ignoreDeadLinks: true,
   outDir: 'REPLACE_ME_DOCUMENTER_VITEPRESS', // This is required for MarkdownVitepress to work correctly...
   head: [
+    ['link', { rel: 'icon', type: 'image/svg+xml', href: `${baseTemp.base}logo-small.svg` }],
     ['link', { rel: 'stylesheet', href: 'https://control-toolbox.org/assets/css/vitepress-documentation.css' }],
     ['script', {src: `${getBaseRepository(baseTemp.base)}versions.js`}],
     ['script', {src: 'https://control-toolbox.org/assets/js/vitepress-documentation.js'}],
@@ -105,7 +106,8 @@ export default defineConfig({
   },
   themeConfig: {
     outline: 'deep',
-    logo: 'REPLACE_ME_DOCUMENTER_VITEPRESS',
+    // staged into `public/` by docs/make.jl; theme/style.css swaps the file in dark mode
+    logo: { src: '/logo-small.svg', width: 24, height: 24 },
     search: {
       provider: 'local',
       options: {

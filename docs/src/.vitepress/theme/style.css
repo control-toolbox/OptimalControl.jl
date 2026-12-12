@@ -337,13 +337,12 @@ mjx-container svg path {
 }
 
 /* ============================================================================
-   Dark mode: navbar logo. The home page hero swaps an exact light/dark SVG pair, but
-   the navbar logo is a single `<img>` (DocumenterVitepress fills `logo:` with one
-   src) at 24px, where the filter's ~10% desaturation is imperceptible. Same
-   `invert(0.894) hue-rotate(180deg)` recipe as the figures below.
+   Dark mode: navbar logo. The file is swapped, so the colours stay those of the Julia
+   logo. It is swapped here and not with `logo: { light, dark }` in config.mts, which
+   renders both images in the DocumenterVitepress navbar title.
    ============================================================================ */
 .dark .VPNavBarTitle .VPImage {
-    filter: invert(0.894) hue-rotate(180deg);
+    content: url('/logo-small-dark.svg');
 }
 
 /* ============================================================================
@@ -358,8 +357,8 @@ mjx-container svg path {
    VitePress dark surface (#1b1b1f). `hue-rotate(180deg)` leaves that neutral grey
    untouched (its matrix rows sum to 1) and only rotates the coloured marks back
    toward their hue — approximately; data colours come out ~10% flatter, an accepted
-   trade-off (see .reports/documentation-review-2026-09.md option A). The logo uses an
-   exact light/dark SVG pair instead (docs/make.jl, config.mts) and is not touched here.
+   trade-off (see .reports/documentation-review-2026-09.md option A). The logo uses
+   exact light/dark SVG pairs instead (docs/make.jl, config.mts) and is not touched here.
    ============================================================================ */
 .dark .vp-doc img[alt=""] {
     filter: invert(0.894) hue-rotate(180deg);

@@ -176,28 +176,20 @@ for f in ("Manifest.toml", "Project.toml")
     cp(joinpath(@__DIR__, f), joinpath(@__DIR__, "src", "public", "assets", f); force=true)
 end
 
-# Logo: `logo.svg` is the tracked light artwork; `logo-dark.svg` is the same file with
-# the white backdrop swapped for the VitePress dark surface (#1b1b1f), Julia mark colours
-# unchanged — generated here (git-ignored). Both are staged into `src/public/`: the
-# home-page hero reads them from there (front matter, not bundled by Vite), and the navbar
-# uses `/logo.svg` (DVP fills `logo:` with it; a `.dark` filter recolours it there).
-write(
-    joinpath(@__DIR__, "src", "assets", "logo-dark.svg"),
-    replace(
-        read(joinpath(@__DIR__, "src", "assets", "logo.svg"), String),
-        "#ffffff" => "#1b1b1f",
-    ),
-)
-cp(
-    joinpath(@__DIR__, "src", "assets", "logo.svg"),
-    joinpath(@__DIR__, "src", "public", "logo.svg");
-    force=true,
-)
-cp(
-    joinpath(@__DIR__, "src", "assets", "logo-dark.svg"),
-    joinpath(@__DIR__, "src", "public", "logo-dark.svg");
-    force=true,
-)
+# Logo: `logo.svg` and `logo-small.svg` are the tracked light artworks, both drawn by the
+# code of `src/examples/logo.md`; the small one has thicker lines and larger dots, to stay
+# readable at 16 to 32 px. Each `-dark.svg` is the same file with the white backdrop swapped
+# for the VitePress dark surface (#1b1b1f), Julia mark colours unchanged — generated here
+# (git-ignored). All are staged into `src/public/`, where the site reads them: the home-page
+# hero takes the `logo` pair (front matter, not bundled by Vite), the navbar the `logo-small`
+# pair (swapped in `theme/style.css`), the favicon `logo-small.svg`.
+for name in ("logo", "logo-small")
+    light = read(joinpath(@__DIR__, "src", "assets", "$name.svg"), String)
+    dark = replace(light, "#ffffff" => "#1b1b1f")
+    write(joinpath(@__DIR__, "src", "assets", "$name-dark.svg"), dark)
+    write(joinpath(@__DIR__, "src", "public", "$name.svg"), light)
+    write(joinpath(@__DIR__, "src", "public", "$name-dark.svg"), dark)
+end
 
 # ═══════════════════════════════════════════════════════════════════════════════
 # Configuration
