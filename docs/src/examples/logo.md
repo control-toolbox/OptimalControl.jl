@@ -192,29 +192,55 @@ jl = Colors.JULIA_LOGO_COLORS   # (red, green, blue, purple)
 # departure points placed as the Julia-logo dots — green on top
 arms = [(7π / 6, jl.red), (π / 2, jl.green), (11π / 6, jl.purple)]
 
-fig = Figure(size=(300, 300), backgroundcolor=:transparent)
-ax  = Axis(fig[1, 1]; aspect=DataAspect(), backgroundcolor=:transparent)
-hidedecorations!(ax)
-hidespines!(ax)
-limits!(ax, -1.32rf, 1.32rf, -1.32rf, 1.32rf)
+function draw_logo(; linewidth=6.5, dot=30, halo=40)
+    fig = Figure(size=(300, 300), figure_padding=8, backgroundcolor=:transparent)
+    ax  = Axis(fig[1, 1]; aspect=DataAspect(), backgroundcolor=:transparent)
+    hidedecorations!(ax)
+    hidespines!(ax)
+    limits!(ax, -1.32rf, 1.32rf, -1.32rf, 1.32rf)
 
-poly!(ax, circle(rf); color=:white)   # white disk behind everything
+    poly!(ax, circle(rf); color=:white)   # white disk behind everything
 
-for (ψ, c) in arms
-    P = [Point2f(rot(ψ) * p) for p in arc]
-    lines!(ax, P; color=c, linewidth=6.5)
-    scatter!(ax, P[1]; color=:white, markersize=40)   # halo
-    scatter!(ax, P[1]; color=c,      markersize=30)   # coloured dot
+    for (ψ, c) in arms
+        P = [Point2f(rot(ψ) * p) for p in arc]
+        lines!(ax, P; color=c, linewidth)
+    end
+    for (ψ, c) in arms   # dots last, above all the arcs
+        p = Point2f(rot(ψ) * arc[1])
+        scatter!(ax, p; color=:white, markersize=halo)
+        scatter!(ax, p; color=c,      markersize=dot)
+    end
+
+    lines!(ax, circle(rf); color=jl.blue, linewidth)            # target orbit
+    scatter!(ax, Point2f(0, 0); color=jl.blue, markersize=50)   # central body
+    return fig
 end
 
-lines!(ax, circle(rf); color=jl.blue, linewidth=6.5)   # target orbit
-scatter!(ax, Point2f(0, 0); color=:white,  markersize=25)
-scatter!(ax, Point2f(0, 0); color=jl.blue, markersize=50)
-
-fig
+fig = draw_logo()
 ```
 
 That is the figure the site uses as its logo.
+
+At the size of an icon, the three dots of this figure are only two pixels wide. The
+navigation bar and the browser tab therefore use a small version, the same figure with
+thicker lines and larger dots:
+
+```@example logo
+draw_logo(linewidth=13, dot=62, halo=80)
+```
+
+## Credits
+
+The colours and the arrangement of the three dots come from the
+[Julia logo](https://github.com/JuliaLang/julia-logo-graphics), © 2012-2022 Stefan Karpinski,
+licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The dots
+are drawn smaller here, and the transfers, the orbit and the central body are added. The
+Julia project does not endorse OptimalControl.jl.
+
+The logo of OptimalControl.jl is © Jean-Baptiste Caillau, Olivier Cots, Joseph Gergaud and
+Pierre Martinon. It is distributed under the same licence, CC BY-NC-SA 4.0, which excludes
+commercial use. The rest of the package, including the code of this page, is under
+the MIT licence.
 
 ## See also
 

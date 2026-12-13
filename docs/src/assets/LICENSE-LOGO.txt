@@ -1,0 +1,24 @@
+Licence of the OptimalControl.jl logo
+=====================================
+
+This notice covers the logo of OptimalControl.jl: the files logo.svg and
+logo-small.svg of this folder, and the files made from them when the
+documentation is built (dark versions, favicon).
+
+Copyright (c) 2026 Jean-Baptiste Caillau, Olivier Cots, Joseph Gergaud,
+Pierre Martinon.
+
+These files are licensed under the Creative Commons
+Attribution-NonCommercial-ShareAlike 4.0 International licence (CC BY-NC-SA 4.0):
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+The logo is adapted from the Julia logo, Copyright (c) 2012-2022 Stefan Karpinski,
+under the same licence:
+https://github.com/JuliaLang/julia-logo-graphics
+
+Changes made: the colours and the arrangement of the three dots are kept; the
+dots are drawn smaller, and the transfers, the orbit and the central body are
+added. Neither Stefan Karpinski nor the Julia project endorses OptimalControl.jl.
+
+The rest of the repository, including the code that draws the logo, is under the
+MIT licence: see the file LICENSE at the root of the repository.
