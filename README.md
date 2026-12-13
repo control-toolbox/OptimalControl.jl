@@ -26,19 +26,29 @@ The **control-toolbox** ecosystem brings together <a href="https://julialang.org
   Julia
 </a> packages for mathematical control and its applications.  
 
-- The root package, [OptimalControl.jl](https://github.com/control-toolbox/OptimalControl.jl), provides tools to model and solve optimal control problems defined by ordinary differential equations. It supports both direct and indirect methods, and can run on CPU or GPU.  
+Three packages cover optimal control together: a collection of problems, a modeller and a solver. They complement each other, and each of them can also be used on its own.
+
+- [OptimalControlProblems.jl](https://github.com/control-toolbox/OptimalControlProblems.jl) is a collection of optimal control problems, for testing and benchmarking. Each problem is available in one or more modelings (**OptimalControl**, **JuMP**, **ModelingToolkit**), ready to be solved with the solver of your choice.
 
 <p align="right">
-  <a href="http://control-toolbox.org/OptimalControl.jl">
-    <img src="https://img.shields.io/badge/Documentation-OptimalControl.jl-blue" alt="Documentation OptimalControl.jl">
+  <a href="https://control-toolbox.org/OptimalControlProblems.jl">
+    <img src="https://img.shields.io/badge/Documentation-OptimalControlProblems.jl-blue" alt="Documentation OptimalControlProblems.jl">
   </a>
 </p>
 
-- Complementing it, [OptimalControlProblems.jl](https://github.com/control-toolbox/OptimalControlProblems.jl) offers a curated collection of benchmark optimal control problems formulated with ODEs in Julia. Each problem is available both in the **OptimalControl** DSL and in **JuMP**, with discretised versions ready to be solved using the solver of your choice. This makes the package particularly useful for benchmarking and comparing different solution strategies.  
+- [OptimalControlModels.jl](https://github.com/control-toolbox/OptimalControlModels.jl) is a modeller: it describes optimal control problems, quantum control included, with a functional API or an abstract syntax close to the mathematics, for any solver or tool.
 
 <p align="right">
-  <a href="http://control-toolbox.org/OptimalControlProblems.jl">
-    <img src="https://img.shields.io/badge/Documentation-OptimalControlProblems.jl-blue" alt="Documentation OptimalControlProblems.jl">
+  <a href="https://control-toolbox.org/OptimalControlModels.jl">
+    <img src="https://img.shields.io/badge/Documentation-OptimalControlModels.jl-blue" alt="Documentation OptimalControlModels.jl">
+  </a>
+</p>
+
+- [OptimalControl.jl](https://github.com/control-toolbox/OptimalControl.jl) is a solver: it solves optimal control problems defined by ordinary differential equations, by direct and indirect methods, on CPU and GPU.
+
+<p align="right">
+  <a href="https://control-toolbox.org/OptimalControl.jl">
+    <img src="https://img.shields.io/badge/Documentation-OptimalControl.jl-blue" alt="Documentation OptimalControl.jl">
   </a>
 </p>
 
@@ -91,7 +101,7 @@ For more details about this problem, please check the basic example presented in
 
 ## Testing
 
-OptimalControl.jl is the umbrella package of a multi-repository ecosystem with a layered testing strategy: each sub-package has its own suite combining unit tests, integration tests, and code-quality checks, while the umbrella package adds strong end-to-end tests solving complete problems by both direct and indirect methods. Continuous integration runs on Linux, macOS, and Windows, on both CPU and GPU, through reusable workflows centralized in [CTActions](https://github.com/control-toolbox/CTActions), with code coverage tracked on Codecov and downstream packages guarded against regressions through breakage tests. Part of the test code is written with AI assistance, always under human review.
+OptimalControl.jl is built on several packages, each in its own repository, with a layered testing strategy: each of them has its own suite combining unit tests, integration tests, and code-quality checks, while OptimalControl.jl adds strong end-to-end tests solving complete problems by both direct and indirect methods. Continuous integration runs on Linux, macOS, and Windows, on both CPU and GPU, through reusable workflows centralized in [CTActions](https://github.com/control-toolbox/CTActions), with code coverage tracked on Codecov and downstream packages guarded against regressions through breakage tests. Part of the test code is written with AI assistance, always under human review.
 
 ## Citing us
 

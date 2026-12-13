@@ -35,11 +35,11 @@ If you want to ask a question, feel free to start a discussion [here](https://gi
 
 ## Testing
 
-OptimalControl.jl is the umbrella package of a multi-repository ecosystem, and testing is
-organised in layers. Each sub-package (`CTBase`, `CTDirect`, `CTFlows`, `CTModels`, `CTLie`,
+OptimalControl.jl is built on several packages, each in its own repository, and testing is
+organised in layers. Each of these packages (`CTBase`, `CTDirect`, `CTFlows`, `CTModels`, `CTLie`,
 `CTSolvers`, `CTParser`) has its own test suite combining unit tests, integration
 tests, and code-quality checks (e.g. with [Aqua.jl](https://github.com/JuliaTesting/Aqua.jl)).
-At the umbrella level, OptimalControl.jl adds strong end-to-end integration tests that
+On top of them, OptimalControl.jl adds strong end-to-end integration tests that
 solve complete optimal control problems with both direct and indirect methods.
 
 Continuous integration runs on Linux, macOS, and Windows, on both CPU and GPU (via a
