@@ -394,6 +394,8 @@ with_api_reference(src_dir, ext_dir) do api_pages
                 # order; each page links the previous and the next one
                 # (src/components/ExampleNav.vue).
                 "Examples" => "examples/gallery.md",
+                # The only example listed here, so that the logo is easy to find.
+                "The logo" => "examples/logo.md",
             ],
             "Modelling" => [
                 "Formulation" => "modelling/formulation.md",
