@@ -317,15 +317,6 @@ links = InterLinks(
         "https://control-toolbox.org/CTBase.jl/stable/",
         joinpath(@__DIR__, "inventories", "CTFlowsAliases.toml"),
     ),
-    # The documentation is built with the latest CTBase, betas included, whose docstrings can
-    # link to names that the stable inventory above does not have yet, such as
-    # `CTBase.Exceptions.Issue` (CTBase 0.30.19-beta). The inventories are searched in order,
-    # so this one serves only the names missing from the others. Remove it once the stable
-    # documentation of CTBase has `Issue`.
-    "CTBaseDev" => (
-        "https://control-toolbox.org/CTBase.jl/dev/",
-        "https://control-toolbox.org/CTBase.jl/dev/objects.inv",
-    ),
 )
 
 # ═══════════════════════════════════════════════════════════════════════════════
