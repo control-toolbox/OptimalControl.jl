@@ -49,7 +49,7 @@ OptimalControl.jl is the umbrella package of a multi-repository ecosystem with a
 
 ## Logo
 
-The logo is [the solution of an optimal control problem](https://control-toolbox.org/OptimalControl.jl/dev/examples/logo). Its colours and the arrangement of its three dots come from the [Julia logo](https://github.com/JuliaLang/julia-logo-graphics), © 2012-2022 Stefan Karpinski, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+The logo is [the solution of an optimal control problem](https://control-toolbox.org/OptimalControl.jl/dev/examples/logo). Its colours and the arrangement of its three dots come from the [Julia logo](https://github.com/JuliaLang/julia-logo-graphics), © 2012-2022 Stefan Karpinski, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/); the dots are drawn smaller, and the transfers, the orbit and the central body are added. The logo is © Jean-Baptiste Caillau, Olivier Cots, Joseph Gergaud and Pierre Martinon, and is distributed [under the same licence](https://github.com/control-toolbox/OptimalControl.jl/blob/main/docs/src/assets/LICENSE-LOGO.txt), which excludes commercial use; the rest of the package is under the MIT licence.
 
 ## Citing us
 

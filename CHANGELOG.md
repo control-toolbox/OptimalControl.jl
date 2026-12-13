@@ -15,6 +15,8 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   the new favicon; the navigation bar keeps the exact colours of the Julia logo in dark mode;
   the code of the logo page gives the proportions of the published file; the Julia logo is
   credited on that page and in the README. The main logo is unchanged.
+- **Licence of the logo**: the logo files are under CC BY-NC-SA 4.0, the licence of the Julia
+  logo (see `docs/src/assets/LICENSE-LOGO.txt`); the rest of the package stays under MIT.
 
 ### ✅ Compatibility
 

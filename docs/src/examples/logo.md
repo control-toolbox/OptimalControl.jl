@@ -237,6 +237,11 @@ licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4
 are drawn smaller here, and the transfers, the orbit and the central body are added. The
 Julia project does not endorse OptimalControl.jl.
 
+The logo of OptimalControl.jl is © Jean-Baptiste Caillau, Olivier Cots, Joseph Gergaud and
+Pierre Martinon. It is distributed under the same licence, CC BY-NC-SA 4.0, which excludes
+commercial use. The rest of the package, including the code of this page, is under
+the MIT licence.
+
 ## See also
 
 - [Initial guess](@ref solve-initial-guess): the warm start used here, and the other forms.
