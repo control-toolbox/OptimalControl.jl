@@ -18,6 +18,9 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   "Getting started". The main logo is unchanged.
 - **Licence of the logo**: the logo files are under CC BY-NC-SA 4.0, the licence of the Julia
   logo (see `docs/src/assets/LICENSE-LOGO.txt`); the rest of the package stays under MIT.
+- **Links to CTBase**: the names that only the development documentation of CTBase has, such
+  as `CTBase.Exceptions.Issue`, are found there; the documentation builds again with the
+  latest beta of CTBase.
 
 ### ✅ Compatibility
 
