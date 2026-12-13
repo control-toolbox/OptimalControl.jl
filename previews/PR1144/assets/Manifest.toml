@@ -277,9 +277,9 @@ version = "1.0.3+0"
 
 [[deps.CTBase]]
 deps = ["ADTypes", "DocStringExtensions"]
-git-tree-sha1 = "fe29fe974f48d38d5a8ef17af57a38088cd05e29"
+git-tree-sha1 = "811f2ef49491cabc85611be581bf68cd48ab8ebf"
 uuid = "54762871-cc72-4466-b8e8-f6c8b58076cd"
-version = "0.30.18"
+version = "0.30.19-beta"
 
     [deps.CTBase.extensions]
     CTBaseAqua = ["Aqua", "Test"]
@@ -2360,9 +2360,9 @@ version = "2.10.0"
 
 [[deps.NonlinearSolveQuasiNewton]]
 deps = ["ArrayInterface", "CommonSolve", "ConcreteStructs", "LinearAlgebra", "LinearSolve", "MaybeInplace", "NonlinearSolveBase", "PrecompileTools", "Reexport", "SciMLBase", "SciMLLogging", "SciMLOperators", "StaticArraysCore"]
-git-tree-sha1 = "f0156ade635d8465ff2442f21a637491b3e2d400"
+git-tree-sha1 = "a9a2348e5e871d5423145b6d45f98de18c509b54"
 uuid = "9a2c21bd-3a47-402d-9113-8faf9a0ee114"
-version = "1.16.0"
+version = "1.16.1"
 weakdeps = ["ForwardDiff"]
 
     [deps.NonlinearSolveQuasiNewton.extensions]
