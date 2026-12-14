@@ -18,6 +18,17 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   "Getting started". The main logo is unchanged.
 - **Licence of the logo**: the logo files are under CC BY-NC-SA 4.0, the licence of the Julia
   logo (see `docs/src/assets/LICENSE-LOGO.txt`); the rest of the package stays under MIT.
+- **Migration from v2.0**: the migration page and a new section of `BREAKING.md`, "From v2.0 to
+  v3.0", are written for a user of the last stable release, 2.0.4, who never saw the betas. They
+  add what was missing: the signs of the multipliers and of the costate, the objective of a flow
+  integrated backward, numbers instead of vectors of length 1 in the functional API, `grid=` in
+  place of `saveat=` on a trajectory call, the pair returned by the trajectory of a Hamiltonian
+  flow, and the options rejected by `solve` in explicit mode.
+- **Redirects**: the pages of the v2.0 documentation (`manual-*.html`, `example-*.html`,
+  `api/*.html`) redirect to their successors (`docs/redirects.jl`).
+- **Solution object**: the page says what the multiplier of a constraint on the state measures
+  when the costate jumps, and that a path multiplier is not reliable on the last step.
+- The notebook of the guided tour and the README link to the stable documentation.
 
 ### ✅ Compatibility
 

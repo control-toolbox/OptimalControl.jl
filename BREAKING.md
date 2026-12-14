@@ -4,13 +4,58 @@ Chronological, newest first. Each `CHANGELOG.md` entry links back here for the f
 record; this file never duplicates a release's own compat table, only what a caller must
 change or be aware of.
 
-- [Unreleased](#unreleased)
+- [From v2.0 to v3.0](#from-v20-to-v30)
+- [Non-breaking note (Unreleased)](#non-breaking-note-unreleased)
+- [3.0.0-beta](#300-beta---2026-12-03)
 - [Non-breaking notes (2.2.1-beta)](#non-breaking-notes-221-beta)
 - [Non-breaking notes (2.2.0-beta)](#non-breaking-notes-220-beta)
 - [Breaking changes: v2.0 → v2.1.0-beta](#breaking-changes-v20--v210-beta)
 - [Breaking changes: v1.x → v2.0](#breaking-changes-v1x--v20)
 
 ---
+
+## From v2.0 to v3.0
+
+Versions 2.1, 2.2 and 3.0.0 were published only as betas, so a user of the stable releases goes
+from 2.0.4 to 3.0 directly. This section gathers the changes of the entries below, as seen from
+2.0.4. What to write instead, with examples, is in the
+[migration page](https://control-toolbox.org/OptimalControl.jl/stable/migration) of the
+documentation.
+
+**The old spelling throws**
+
+- `Flow` needs an integrator: `using OrdinaryDiffEqTsit5`.
+- `Lie(X, f)` and `X ⋅ f` become `ad(X, f)`; `HamiltonianLift` becomes `Lift`.
+- `autonomous=`, `variable=`, `inplace=` become `is_autonomous=`, `is_variable=`, `is_inplace=`.
+- `Flow(f)` of a plain function becomes `Flow(VectorField(f))`, `Flow(Hamiltonian(f))` or
+  `Flow(HamiltonianVectorField(f))`.
+- `f(t0, x0, p0, tf, λ)` becomes `f(t0, x0, p0, tf; variable=λ)`, and `augment=true` becomes
+  `variable_costate=true`.
+- `Flow(ocp, u, g, μ)` becomes `Flow(ocp, u; multipliers=g => μ)`. The keywords `constraint=` and
+  `multiplier=` existed only in the betas.
+- The options of the integrator are given when the flow is built, not when it is called; on a
+  trajectory call, `grid=n` replaces `saveat=`.
+- `time(ocp)` becomes `times(ocp)`, `time(sol)` becomes `time_grid(sol)`, and `success(sol)`
+  becomes `successful(sol)`. `is_empty` is no longer exported.
+- No module name is exported: `CTBase.X`, `CTModels.X`, `CTFlows.X` become `OptimalControl.X`.
+- With `:exa`, `dual` of a path or boundary constraint throws instead of returning `0`.
+- An unknown option given to `solve` in explicit mode throws instead of being ignored.
+
+**The result or the meaning changes, without an error**
+
+- The signs of the multipliers, and of the costate of a `→ max` problem.
+- The objective of a flow integrated backward had the wrong sign. Its times were already
+  returned in increasing order by 2.0.4.
+- In the functional API, the functions of the problem receive a number, not a vector of length
+  1, for a state, a control or a variable of dimension 1.
+- The trajectory of `Flow(Hamiltonian(h))` evaluates to the pair `(x, p)`, not to one vector.
+- `Lift(f)` of a plain function is a function, no longer an `AbstractHamiltonian`.
+- An open-loop law is a function of time, `OpenLoop(t -> u(t))`.
+
+## Non-breaking note (Unreleased)
+
+Documentation only. **Nothing to migrate.** The pages of the v2.0 documentation
+(`manual-*.html`, `example-*.html`, `api/*.html`) redirect to their successors.
 
 ## [3.0.0-beta] - 2026-12-03
 

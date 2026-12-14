@@ -191,6 +191,10 @@ for name in ("logo", "logo-small")
     write(joinpath(@__DIR__, "src", "public", "$name-dark.svg"), dark)
 end
 
+# Redirects from the pages of the v2.0 site, see docs/redirects.jl
+include("redirects.jl")
+write_redirects(joinpath(@__DIR__, "src"), joinpath(@__DIR__, "src", "public"))
+
 # ═══════════════════════════════════════════════════════════════════════════════
 # Configuration
 # ═══════════════════════════════════════════════════════════════════════════════
