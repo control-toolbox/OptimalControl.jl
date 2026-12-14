@@ -18,6 +18,9 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   "Getting started". The main logo is unchanged.
 - **Licence of the logo**: the logo files are under CC BY-NC-SA 4.0, the licence of the Julia
   logo (see `docs/src/assets/LICENSE-LOGO.txt`); the rest of the package stays under MIT.
+- **Place in control-toolbox**: the README and the documentation present OptimalControl.jl next
+  to OptimalControlModels.jl and OptimalControlProblems.jl, at the same level, and no longer as
+  the root package.
 
 ### ✅ Compatibility
 

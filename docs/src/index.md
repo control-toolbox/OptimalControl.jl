@@ -41,7 +41,7 @@ features:
     details: Lifts, Lie and Poisson brackets and the <code>@Lie</code> macro, to compute singular controls.
     link: /geometry/overview
   - title: An ecosystem
-    details: Tutorials, a collection of problems, benchmarks, and applications built on the package.
+    details: Part of control-toolbox, with a modeller and a collection of problems, next to tutorials, benchmarks and applications.
     link: /#home-beyond
 ---
 ```
@@ -105,7 +105,8 @@ The sections below follow the sidebar.
 | Site | What's there |
 | :--- | :--- |
 | [Tutorials](https://control-toolbox.org/Tutorials.jl/stable/) | Longer worked problems and techniques: continuation, initial guesses, MPC, NLP manipulation, … |
-| [OptimalControlProblems.jl](https://control-toolbox.org/OptimalControlProblems.jl/stable/) | A collection of optimal control problems, each modelled with OptimalControl and JuMP. |
+| [OptimalControlModels.jl](https://control-toolbox.org/OptimalControlModels.jl/stable/) | A modeller for optimal control problems, quantum control included, for any solver or tool. |
+| [OptimalControlProblems.jl](https://control-toolbox.org/OptimalControlProblems.jl/stable/) | A collection of optimal control problems, written with OptimalControl, JuMP or ModelingToolkit. |
 | [CTBenchmarks.jl](https://control-toolbox.org/CTBenchmarks.jl/stable/) | Benchmarks of solvers and modelling approaches on those problems: timings, memory, solver statistics. |
 | [Applications](https://control-toolbox.org/applications/) | Applications built on the ecosystem, from bacterial growth and MRI to orbit transfer. |
 | [control-toolbox](https://control-toolbox.org) | The ecosystem: every package, and the discussions. |
