@@ -9,6 +9,12 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### ✨ New Features
+
+- **Plot with Makie**: after `using CairoMakie` or `using GLMakie`, `Makie.plot(sol)` draws a
+  solution, as `plot(sol)` does with Plots. Available since 2.2.1-beta, and not recorded then
+  ([#902](https://github.com/control-toolbox/OptimalControl.jl/pull/902)).
+
 ### 📚 Documentation
 
 - **Logo**: a small version, with thicker lines and larger dots, for the navigation bar and
@@ -30,9 +36,16 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   when the costate jumps, and that a path multiplier is not reliable on the last step.
 - The notebook of the guided tour and the README link to the stable documentation.
 
+### 📦 Dependencies
+
+- Bounds raised since 2.0.4 and not recorded then
+  ([#900](https://github.com/control-toolbox/OptimalControl.jl/pull/900)): ForwardDiff `1`
+  (`0.10` is dropped) and, for the packages loaded by the user, MadNLP `0.10`, MadNLPGPU `0.10`,
+  CUDA `6`, DiffEqBase `7` and OrdinaryDiffEq `7`.
+
 ### ✅ Compatibility
 
-- **No breaking changes**: documentation only. See [BREAKING.md](BREAKING.md).
+- **No breaking changes**: documentation, and changes already in the betas. See [BREAKING.md](BREAKING.md).
 
 ## [3.0.0-beta] - 2026-12-03
 
