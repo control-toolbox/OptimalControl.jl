@@ -15,7 +15,7 @@ The OptimalControl.jl package is part of the [control-toolbox ecosystem](https:/
 | **Package Evaluation** | [![PkgEval](https://img.shields.io/badge/Julia-package-purple)](https://juliahub.com/ui/Packages/General/OptimalControl) [![Dependencies](https://juliahub.com/docs/General/OptimalControl/stable/deps.svg)](https://juliahub.com/ui/Packages/General/OptimalControl?t=2) |
 | **Release / Version** | [![Release](https://img.shields.io/github/v/release/control-toolbox/OptimalControl.jl.svg)](https://github.com/control-toolbox/OptimalControl.jl/releases) |
 | **Citation** | [![DOI](https://zenodo.org/badge/541187171.svg)](https://zenodo.org/doi/10.5281/zenodo.13336563) |
-| **License** | [![License](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/control-toolbox/OptimalControl.jl/blob/master/LICENSE) |
+| **License** | [![License](https://img.shields.io/badge/License-MIT-yellow.svg)](https://github.com/control-toolbox/OptimalControl.jl/blob/main/LICENSE) |
 | **Code Style / Quality** | [![Code Style: Blue](https://img.shields.io/badge/code%20style-blue-4495d1.svg)](https://github.com/JuliaDiff/BlueStyle) [![Aqua.jl](https://raw.githubusercontent.com/JuliaTesting/Aqua.jl/master/badge.svg)](https://github.com/JuliaTesting/Aqua.jl) |
 | **Downloads** | [![Monthly](https://img.shields.io/badge/dynamic/json?url=http%3A%2F%2Fjuliapkgstats.com%2Fapi%2Fv1%2Fmonthly_downloads/OptimalControl&query=total_requests&suffix=%2Fmonth&label=Monthly%20Downloads)](https://juliapkgstats.com/pkg/OptimalControl) [![Total](https://img.shields.io/badge/dynamic/json?url=http%3A%2F%2Fjuliapkgstats.com%2Fapi%2Fv1%2Ftotal_downloads/OptimalControl&query=total_requests&label=Total%20Downloads)](https://juliapkgstats.com/pkg/OptimalControl) |
 
@@ -102,6 +102,10 @@ For more details about this problem, please check the basic example presented in
 ## Testing
 
 OptimalControl.jl is built on several packages, each in its own repository, with a layered testing strategy: each of them has its own suite combining unit tests, integration tests, and code-quality checks, while OptimalControl.jl adds strong end-to-end tests solving complete problems by both direct and indirect methods. Continuous integration runs on Linux, macOS, and Windows, on both CPU and GPU, through reusable workflows centralized in [CTActions](https://github.com/control-toolbox/CTActions), with code coverage tracked on Codecov and downstream packages guarded against regressions through breakage tests. Part of the test code is written with AI assistance, always under human review.
+
+## Logo
+
+The logo is [the solution of an optimal control problem](https://control-toolbox.org/OptimalControl.jl/dev/examples/logo). Its colours and the arrangement of its three dots come from the [Julia logo](https://github.com/JuliaLang/julia-logo-graphics), © 2012-2022 Stefan Karpinski, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/); the dots are drawn smaller, and the transfers, the orbit and the central body are added. The logo is © Jean-Baptiste Caillau, Olivier Cots, Joseph Gergaud and Pierre Martinon, and is distributed [under the same licence](https://github.com/control-toolbox/OptimalControl.jl/blob/main/docs/src/assets/LICENSE-LOGO.txt), which excludes commercial use; the rest of the package is under the MIT licence.
 
 ## Citing us
 
