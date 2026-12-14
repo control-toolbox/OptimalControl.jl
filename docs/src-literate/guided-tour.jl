@@ -37,7 +37,7 @@
 #md # The general problem, with free times and optimisation variables, and the notation used throughout the documentation are on [Formulation](@ref modelling-formulation).
 #nb # The general problem, with free times and optimisation variables, and the notation used throughout the documentation are on [Formulation](https://control-toolbox.org/OptimalControl.jl/stable/modelling/formulation).
 #
-# OptimalControl.jl is the core of the [control-toolbox](https://control-toolbox.org) ecosystem, a modular suite of Julia packages — CTBase (base types & exceptions), CTParser (DSL parsing), CTModels (problem data structures), CTDirect (discretisation & NLP transcription), CTFlows (Hamiltonian flows for indirect methods), CTLie (Lie and Poisson brackets), and CTSolvers (solver orchestration) — that can also be used individually.
+# OptimalControl.jl is built on a modular suite of Julia packages of the [control-toolbox](https://control-toolbox.org) ecosystem — CTBase (base types & exceptions), CTParser (DSL parsing), CTModels (problem data structures), CTDirect (discretisation & NLP transcription), CTFlows (Hamiltonian flows for indirect methods), CTLie (Lie and Poisson brackets), and CTSolvers (solver orchestration) — that can also be used individually.
 #
 # Installation is a single package:
 #

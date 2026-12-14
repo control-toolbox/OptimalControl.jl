@@ -24,6 +24,9 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   "Getting started". The main logo is unchanged.
 - **Licence of the logo**: the logo files are under CC BY-NC-SA 4.0, the licence of the Julia
   logo (see `docs/src/assets/LICENSE-LOGO.txt`); the rest of the package stays under MIT.
+- **Place in control-toolbox**: the README and the documentation present OptimalControl.jl next
+  to OptimalControlModels.jl and OptimalControlProblems.jl, at the same level, and no longer as
+  the root package.
 - **Migration from v2.0**: the migration page and a new section of `BREAKING.md`, "From v2.0 to
   v3.0", are written for a user of the last stable release, 2.0.4, who never saw the betas. They
   add what was missing: the signs of the multipliers and of the costate, the objective of a flow
