@@ -330,7 +330,15 @@ nothing                                                                # hide
     `v(t) + u(t) ≤ 1`), are divided by the time step, whereas the multipliers of box
     constraints are not
     ([CTDirect#639](https://github.com/control-toolbox/CTDirect.jl/issues/639)). So box
-    multipliers are of the order of the step, and decrease when the grid is refined.
+    multipliers are of the order of the step, and decrease when the grid is refined. There
+    is an exception: where the costate jumps, at a contact or a junction with a
+    [state constraint](@ref examples-state-constraint) of order 2, the box multiplier
+    approximates the jump itself, and must not be divided by the step.
+
+    For a path constraint on the control, the multiplier is not reliable on the last step,
+    whatever the grid: with the default `:midpoint` scheme, its values at the last two times
+    are about half of what they should be
+    ([CTDirect#405](https://github.com/control-toolbox/CTDirect.jl/issues/405)).
 
     With `:exa`, the multipliers of the path and boundary constraints are not available
     yet: `dual(sol, ocp, :label)` for such a constraint throws a `PreconditionError`

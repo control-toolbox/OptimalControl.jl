@@ -35,7 +35,7 @@
 #
 # We model and solve **optimal control problems** (OCP): minimise a cost, made of a function of the end points and an integral along the trajectory, subject to controlled dynamics $\dot{x}(t) = f(t, x(t), u(t))$ and constraints.
 #md # The general problem, with free times and optimisation variables, and the notation used throughout the documentation are on [Formulation](@ref modelling-formulation).
-#nb # The general problem, with free times and optimisation variables, and the notation used throughout the documentation are on [Formulation](https://control-toolbox.org/OptimalControl.jl/dev/modelling/formulation).
+#nb # The general problem, with free times and optimisation variables, and the notation used throughout the documentation are on [Formulation](https://control-toolbox.org/OptimalControl.jl/stable/modelling/formulation).
 #
 # OptimalControl.jl is built on a modular suite of Julia packages of the [control-toolbox](https://control-toolbox.org) ecosystem — CTBase (base types & exceptions), CTParser (DSL parsing), CTModels (problem data structures), CTDirect (discretisation & NLP transcription), CTFlows (Hamiltonian flows for indirect methods), CTLie (Lie and Poisson brackets), and CTSolvers (solver orchestration) — that can also be used individually.
 #
@@ -47,7 +47,7 @@
 # ```
 #
 #md # The solvers, plotting and ODE integrators are separate packages, loaded only when needed: see [Installation](@ref getting-started-installation).
-#nb # The solvers, plotting and ODE integrators are separate packages, loaded only when needed: see [Installation](https://control-toolbox.org/OptimalControl.jl/dev/getting-started/installation).
+#nb # The solvers, plotting and ODE integrators are separate packages, loaded only when needed: see [Installation](https://control-toolbox.org/OptimalControl.jl/stable/getting-started/installation).
 #
 # We load OptimalControl.jl to model the problem; the other packages are loaded where they are first used.
 
@@ -80,7 +80,7 @@ xf = [0, 0]
 # ### The `@def` macro
 #
 #md # The [`@def`](@ref modelling-abstract-syntax) macro lets us write the problem almost exactly as the mathematics.
-#nb # The [`@def`](https://control-toolbox.org/OptimalControl.jl/dev/modelling/abstract-syntax) macro lets us write the problem almost exactly as the mathematics.
+#nb # The [`@def`](https://control-toolbox.org/OptimalControl.jl/stable/modelling/abstract-syntax) macro lets us write the problem almost exactly as the mathematics.
 # Each line of the block mirrors a piece of the formulation — time, state, control, boundary conditions, dynamics, then cost — in the order one would write them on paper. Unicode symbols (`∈`, `R²`, `ẋ`, `∫`, `→`) make the code read like the maths; plain ASCII alternatives (`R^2`, `derivative`, `integral`, `=>`) are available for keyboards or workflows that prefer them:
 
 ocp = @def begin
@@ -100,7 +100,7 @@ end
 # ### The same problem with the macro-free (functional) API
 #
 #md # The [functional API](@ref modelling-functional-api) builds the *same* model step by step with plain functions — useful for programmatic problem generation or macro-free library code.
-#nb # The [functional API](https://control-toolbox.org/OptimalControl.jl/dev/modelling/functional-api) builds the *same* model step by step with plain functions — useful for programmatic problem generation or macro-free library code.
+#nb # The [functional API](https://control-toolbox.org/OptimalControl.jl/stable/modelling/functional-api) builds the *same* model step by step with plain functions — useful for programmatic problem generation or macro-free library code.
 #
 # First, the functions of the problem: the dynamics, the boundary conditions and the integrand of the cost. The last argument of each is the optimisation variable, none here.
 
@@ -200,7 +200,7 @@ println("iterations, @init guess:   ", iterations(sol))
 # In this case both guesses give **1 iteration**: the double integrator is a *linear-quadratic* problem, so the NLP is quadratic and Ipopt solves it in a single step regardless of the starting point. Warm-starting only pays off on genuinely nonlinear problems — we will see this with the **Goddard rocket** in the next section.
 
 #md # For all the ways to specify an initial guess, see [Initial guess](@ref solve-initial-guess).
-#nb # For all the ways to specify an initial guess, see [Initial guess](https://control-toolbox.org/OptimalControl.jl/dev/solve/initial-guess).
+#nb # For all the ways to specify an initial guess, see [Initial guess](https://control-toolbox.org/OptimalControl.jl/stable/solve/initial-guess).
 #md # !!! note
 #md #     An initial guess gives the state, the control and the variable, not the costate: it can neither be set in `@init` nor taken from a previous solution with `init=sol`. The costate drawn above with `max_iter=0` is the solver's own initial estimate of the multipliers. See [#1083](https://github.com/control-toolbox/OptimalControl.jl/issues/1083).
 #nb # **Note:** an initial guess gives the state, the control and the variable, not the costate: it can neither be set in `@init` nor taken from a previous solution with `init=sol`. The costate drawn above with `max_iter=0` is the solver's own initial estimate of the multipliers. See [#1083](https://github.com/control-toolbox/OptimalControl.jl/issues/1083).
@@ -211,7 +211,7 @@ println("iterations, @init guess:   ", iterations(sol))
 #
 # The **direct** method turns the infinite-dimensional OCP into a finite-dimensional nonlinear program (NLP) by discretising time on a grid, then hands the NLP to a solver such as [Ipopt](https://coin-or.github.io/Ipopt). It is robust and easy to use.
 #md # How a scheme turns the dynamics and the cost into the equations of the NLP is on [The direct method](@ref modelling-discretisation-direct-method).
-#nb # How a scheme turns the dynamics and the cost into the equations of the NLP is on [The direct method](https://control-toolbox.org/OptimalControl.jl/dev/modelling/discretisation#modelling-discretisation-direct-method).
+#nb # How a scheme turns the dynamics and the cost into the equations of the NLP is on [The direct method](https://control-toolbox.org/OptimalControl.jl/stable/modelling/discretisation#modelling-discretisation-direct-method).
 #
 # ### The Goddard rocket problem
 #
@@ -257,7 +257,7 @@ end
 # ### Changing the solver
 #
 #md # `solve` uses the defaults (collocation, ADNLP modeler, Ipopt, CPU). Switching solver is just loading a package and passing a token (see [Choosing a method](@ref solve-choosing-a-method)):
-#nb # `solve` uses the defaults (collocation, ADNLP modeler, Ipopt, CPU). Switching solver is just loading a package and passing a token (see [Choosing a method](https://control-toolbox.org/OptimalControl.jl/dev/solve/choosing-a-method)):
+#nb # `solve` uses the defaults (collocation, ADNLP modeler, Ipopt, CPU). Switching solver is just loading a package and passing a token (see [Choosing a method](https://control-toolbox.org/OptimalControl.jl/stable/solve/choosing-a-method)):
 
 using MadNLP
 
@@ -309,7 +309,7 @@ plot!(plt; subplot=1, legend=:best)   # one legend, on the first subplot
 # ### Comparison with a bang-bang strategy
 
 #md # How much better is the optimal solution compared to a naive strategy? We simulate **full thrust until fuel depletion, then coast to apogee** — a bang-bang profile with no optimisation, just two ODE integrations using [`Flow`](@ref flows-overview) (see also [Simulation](@ref flows-simulation)) with [OrdinaryDiffEq callbacks](https://docs.sciml.ai/DiffEqDocs/stable/features/callback_functions/) (`ContinuousCallback` and `terminate!` come from `OrdinaryDiffEqTsit5`).
-#nb # How much better is the optimal solution compared to a naive strategy? We simulate **full thrust until fuel depletion, then coast to apogee** — a bang-bang profile with no optimisation, just two ODE integrations using [`Flow`](https://control-toolbox.org/OptimalControl.jl/dev/flows/overview) (see also [Simulation](https://control-toolbox.org/OptimalControl.jl/dev/flows/simulation)) with [OrdinaryDiffEq callbacks](https://docs.sciml.ai/DiffEqDocs/stable/features/callback_functions/) (`ContinuousCallback` and `terminate!` come from `OrdinaryDiffEqTsit5`).
+#nb # How much better is the optimal solution compared to a naive strategy? We simulate **full thrust until fuel depletion, then coast to apogee** — a bang-bang profile with no optimisation, just two ODE integrations using [`Flow`](https://control-toolbox.org/OptimalControl.jl/stable/flows/overview) (see also [Simulation](https://control-toolbox.org/OptimalControl.jl/stable/flows/simulation)) with [OrdinaryDiffEq callbacks](https://docs.sciml.ai/DiffEqDocs/stable/features/callback_functions/) (`ContinuousCallback` and `terminate!` come from `OrdinaryDiffEqTsit5`).
 
 using OrdinaryDiffEqTsit5   # ODE solver + callbacks (ContinuousCallback, terminate!)
 
@@ -471,7 +471,7 @@ end
 # The output above tells which case the machine that built this page was in.
 
 #md # For the full GPU setup, see [GPU](@ref solve-gpu).
-#nb # For the full GPU setup, see [GPU](https://control-toolbox.org/OptimalControl.jl/dev/solve/gpu).
+#nb # For the full GPU setup, see [GPU](https://control-toolbox.org/OptimalControl.jl/stable/solve/gpu).
 
 #src ============================================================================
 # ## The indirect method
@@ -582,7 +582,7 @@ plot!(plt_compare, indirect_sol; label="indirect")
 plot!(plt_compare; subplot=1, legend=:best)   # one legend, on the first subplot
 
 #md # See [From an OCP](@ref flows-from-ocp) for the flow construction, and the [indirect simple shooting tutorial](@extref Tutorials tutorial-indirect-simple-shooting).
-#nb # See [From an OCP](https://control-toolbox.org/OptimalControl.jl/dev/flows/from-ocp) for the flow construction, and the [indirect simple shooting tutorial](https://control-toolbox.org/Tutorials.jl/stable/tutorial-iss.html).
+#nb # See [From an OCP](https://control-toolbox.org/OptimalControl.jl/stable/flows/from-ocp) for the flow construction, and the [indirect simple shooting tutorial](https://control-toolbox.org/Tutorials.jl/stable/tutorial-iss.html).
 
 #src ============================================================================
 # ## Going further
@@ -590,7 +590,7 @@ plot!(plt_compare; subplot=1, legend=:best)   # one legend, on the first subplot
 #
 # **Variables & parameters.** Beyond the control, one can optimise **parameters** naturally, both in an OCP (the `variable` keyword of the DSL) and in a differential-constraint optimisation problem **without any control** (a *control-free* problem).
 #md # See [control-free problems](@ref examples-control-free).
-#nb # See [control-free problems](https://control-toolbox.org/OptimalControl.jl/dev/examples/control-free).
+#nb # See [control-free problems](https://control-toolbox.org/OptimalControl.jl/stable/examples/control-free).
 #src NOTE(v1): parameter estimation is only *mentioned* here. The worked example is an
 #src   extension (out of v1) — see .reports/tutorial-brainstorming.md "Extensions futures".
 #
@@ -599,8 +599,8 @@ plot!(plt_compare; subplot=1, legend=:best)   # one legend, on the first subplot
 #md # - Singular control (control-affine systems) — [singular control](@ref examples-singular-control)
 #md # - State constraint — [state constraint](@ref examples-state-constraint)
 #md # - Goddard problem — free final time, a singular arc, a state constraint and a structured shooting all at once — [Goddard tutorial](@extref Tutorials tutorial-goddard)
-#nb # - Singular control (control-affine systems) — <https://control-toolbox.org/OptimalControl.jl/dev/examples/singular-control>
-#nb # - State constraint — <https://control-toolbox.org/OptimalControl.jl/dev/examples/state-constraint>
+#nb # - Singular control (control-affine systems) — <https://control-toolbox.org/OptimalControl.jl/stable/examples/singular-control>
+#nb # - State constraint — <https://control-toolbox.org/OptimalControl.jl/stable/examples/state-constraint>
 #nb # - Goddard problem — free final time, a singular arc, a state constraint and a structured shooting all at once — <https://control-toolbox.org/Tutorials.jl/stable/tutorial-goddard.html>
 #
 #md # **Discrete continuation** — warm-starting across a family of problems (homotopy on a physical parameter), the grown-up version of the grid continuation above: [Discrete continuation](@extref Tutorials tutorial-continuation).
