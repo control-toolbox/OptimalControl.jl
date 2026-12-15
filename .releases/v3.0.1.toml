@@ -6,7 +6,7 @@
 package = "OptimalControl"
 version = "3.0.1"
 kind = "stable"
-mode = "supervised"
+mode = "autonomous"
 requested_by = "jbcaillau"
 reference = "2.0.4"
 base = "082b3a979bc3610d3648e792c1d09799863c6c8c"
@@ -14,7 +14,7 @@ base = "082b3a979bc3610d3648e792c1d09799863c6c8c"
 [versions]
 ct_agents = "v0.5.0"
 ct_conventions = "v0.15.0"
-ctactions = "ff765de"
+ctactions = "bdcef68"
 
 [facts]
 expected_version = "3.0.1"
