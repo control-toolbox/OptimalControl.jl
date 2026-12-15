@@ -5,7 +5,7 @@ record; this file never duplicates a release's own compat table, only what a cal
 change or be aware of.
 
 - [From v2.0 to v3.0](#from-v20-to-v30)
-- [Non-breaking note (Unreleased)](#non-breaking-note-unreleased)
+- [Non-breaking note (3.0.1)](#non-breaking-note-unreleased)
 - [3.0.0-beta](#300-beta---2026-12-03)
 - [Non-breaking notes (2.2.1-beta)](#non-breaking-notes-221-beta)
 - [Non-breaking notes (2.2.0-beta)](#non-breaking-notes-220-beta)
@@ -52,7 +52,7 @@ documentation.
 - `Lift(f)` of a plain function is a function, no longer an `AbstractHamiltonian`.
 - An open-loop law is a function of time, `OpenLoop(t -> u(t))`.
 
-## Non-breaking note (Unreleased)
+## Non-breaking note (3.0.1)
 
 Documentation only. **Nothing to migrate.** The pages of the v2.0 documentation
 (`manual-*.html`, `example-*.html`, `api/*.html`) redirect to their successors.

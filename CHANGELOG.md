@@ -9,6 +9,8 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [3.0.1] - 2026-12-15
+
 ### ✨ New Features
 
 - **Plot with Makie**: after `using CairoMakie` or `using GLMakie`, `Makie.plot(sol)` draws a
@@ -45,6 +47,8 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   ([#900](https://github.com/control-toolbox/OptimalControl.jl/pull/900)): ForwardDiff `1`
   (`0.10` is dropped) and, for the packages loaded by the user, MadNLP `0.10`, MadNLPGPU `0.10`,
   CUDA `6`, DiffEqBase `7` and OrdinaryDiffEq `7`.
+- ExaModels `0.9` → `0.12` since 2.0.4; the entry of 2.2.0-beta records only the last step,
+  `0.11` → `0.12`.
 
 ### ✅ Compatibility
 

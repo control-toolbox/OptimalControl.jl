@@ -1,0 +1,632 @@
+# The request of the release of OptimalControl v3.0.1, for the release workflow of CTActions.
+# Written by `release.jl facts`, completed by the agent after the human's validation, checked
+# by `release.jl request` and again by the workflow. The proposal is in .releases/v3.0.1.md.
+
+[release]
+package = "OptimalControl"
+version = "3.0.1"
+kind = "stable"
+mode = "autonomous"
+requested_by = "jbcaillau"
+reference = "2.0.4"
+base = "082b3a979bc3610d3648e792c1d09799863c6c8c"
+
+[versions]
+ct_agents = "v0.5.0"
+ct_conventions = "v0.15.0"
+ctactions = "bdcef68"
+
+[facts]
+expected_version = "3.0.1"
+breaking = true
+feature = true
+rel4 = true
+rel7 = 159
+jump = "betas"
+labels = ["run breakage", "run breakage applications", "run ci github-runner", "run ci kkt-runner", "run documentation", "documentation push preview"]
+
+[[review]]
+id = "pr-774"
+what = "#774 [AUTO] JuliaFormatter.jl run — touches docs; not cited in the changelog since `v2.0.4`"
+verdict = "not-user-facing"
+note = "Automated formatting only; no content change."
+
+[[review]]
+id = "pr-797"
+what = "#797 [AUTO] JuliaFormatter.jl run — touches docs, src; not cited in the changelog since `v2.0.4`"
+verdict = "not-user-facing"
+note = "Automated formatting only; no content change."
+
+[[review]]
+id = "pr-806"
+what = "#806 Add tutorial with Literate + Binder setup — touches docs; not cited in the changelog since `v2.0.4`"
+verdict = "covered"
+note = "Covered by the 2.0.5-beta entry 'Paderborn tutorial'."
+
+[[review]]
+id = "pr-809"
+what = "#809 [AUTO] JuliaFormatter.jl run — touches docs; not cited in the changelog since `v2.0.4`"
+verdict = "not-user-facing"
+note = "Automated formatting only; no content change."
+
+[[review]]
+id = "pr-804"
+what = "#804 Clean up minor issues in Project.toml and docs — touches docs; not cited in the changelog since `v2.0.4`"
+verdict = "not-user-facing"
+note = "Cleanup of the test dependencies and of the docs; nothing a user gets."
+
+[[review]]
+id = "pr-814"
+what = "#814 docs: migrate from Documenter.HTML to DocumenterVitepress — touches docs; not cited in the changelog since `v2.0.4`"
+verdict = "covered"
+note = "Covered by the 2.2.0-beta entry 'The documentation site was rewritten onto a new sitemap'."
+
+[[review]]
+id = "pr-826"
+what = "#826 v2.1.0-beta: dependency upgrade, CTLie integration, test rework — touches Project.toml, src; not cited in the changelog since `v2.0.4`"
+verdict = "covered"
+note = "This is the 2.1.0-beta release: its changelog entry, and BREAKING.md."
+
+[[review]]
+id = "pr-850"
+what = "#850 docs: add the documentation-rewrite specification — touches docs; not cited in the changelog since `v2.0.4`"
+verdict = "not-user-facing"
+note = "Internal specification of the documentation rewrite."
+
+[[review]]
+id = "pr-851"
+what = "#851 [AUTO] JuliaFormatter.jl run — touches src; not cited in the changelog since `v2.0.4`"
+verdict = "not-user-facing"
+note = "Automated formatting only; no content change."
+
+[[review]]
+id = "pr-854"
+what = "#854 docs: infrastructure for v2.1 rewrite — touches docs; not cited in the changelog since `v2.0.4`"
+verdict = "covered"
+note = "Covered by the 2.2.0-beta entry 'The documentation site was rewritten onto a new sitemap'."
+
+[[review]]
+id = "pr-856"
+what = "#856 docs(api): thematic API reference generated from coverage manifest — touches docs; not cited in the changelog since `v2.0.4`"
+verdict = "covered"
+note = "Covered by the 2.2.0-beta entry 'The documentation site was rewritten onto a new sitemap'."
+
+[[review]]
+id = "pr-869"
+what = "#869 docs: geometry — touches docs, src; not cited in the changelog since `v2.0.4`"
+verdict = "covered"
+note = "Covered by the 2.2.0-beta entry 'The documentation site was rewritten onto a new sitemap'."
+
+[[review]]
+id = "pr-871"
+what = "#871 Docs/solve — touches docs; not cited in the changelog since `v2.0.4`"
+verdict = "covered"
+note = "Covered by the 2.2.0-beta entry 'The documentation site was rewritten onto a new sitemap'."
+
+[[review]]
+id = "pr-872"
+what = "#872 docs: examples — touches docs; not cited in the changelog since `v2.0.4`"
+verdict = "covered"
+note = "Covered by the 2.2.0-beta entry 'The documentation site was rewritten onto a new sitemap'."
+
+[[review]]
+id = "pr-873"
+what = "#873 docs: getting started — touches docs; not cited in the changelog since `v2.0.4`"
+verdict = "covered"
+note = "Covered by the 2.2.0-beta entry 'The documentation site was rewritten onto a new sitemap'."
+
+[[review]]
+id = "pr-874"
+what = "#874 docs: migration page — touches docs; not cited in the changelog since `v2.0.4`"
+verdict = "covered"
+note = "Covered by the 2.2.0-beta entry 'The documentation site was rewritten onto a new sitemap'."
+
+[[review]]
+id = "pr-877"
+what = "#877 docs: make five example blocks show what they claim — touches docs; not cited in the changelog since `v2.0.4`"
+verdict = "not-user-facing"
+note = "Documentation polish of the rewritten site, below changelog-entry granularity."
+
+[[review]]
+id = "pr-878"
+what = "#878 docs: display exceptions the way the Handbook prescribes — touches docs; not cited in the changelog since `v2.0.4`"
+verdict = "not-user-facing"
+note = "Documentation polish of the rewritten site, below changelog-entry granularity."
+
+[[review]]
+id = "pr-762"
+what = "#762 add joss — touches Project.toml, docs; not cited in the changelog since `v2.0.4`"
+verdict = "not-user-facing"
+note = "JOSS paper; NLPModels and SolverCore leave [deps], where they were unused at run time."
+
+[[review]]
+id = "pr-879"
+what = "#879 docs(api): document the six internals pulled in undocumented — touches src; not cited in the changelog since `v2.0.4`"
+verdict = "not-user-facing"
+note = "Docstrings of internal functions."
+
+[[review]]
+id = "pr-884"
+what = "#884 chore(deps): realign on the released ecosystem — touches Project.toml, docs; not cited in the changelog since `v2.0.4`"
+verdict = "covered"
+note = "Covered by the 2.2.0-beta Dependencies entry 'Realigned on the released ecosystem'."
+
+[[review]]
+id = "pr-886"
+what = "#886 docs: retire the workarounds the upgrade made obsolete, fix the GPU prerequisites — touches docs; not cited in the changelog since `v2.0.4`"
+verdict = "not-user-facing"
+note = "Documentation polish of the rewritten site, below changelog-entry granularity."
+
+[[review]]
+id = "pr-887"
+what = "#887 docs(results): read the time horizon back, free final time included — touches docs; not cited in the changelog since `v2.0.4`"
+verdict = "not-user-facing"
+note = "Documentation polish of the rewritten site, below changelog-entry granularity."
+
+[[review]]
+id = "pr-894"
+what = "#894 docs: correct the v2.1.0-beta / 2.2.0-beta split in CHANGELOG, BREAKING, migration.md — touches docs; not cited in the changelog since `v2.0.4`"
+verdict = "not-user-facing"
+note = "Correction of the changelog files themselves."
+
+[[review]]
+id = "pr-899"
+what = "#899 docs: remove the seven passages three upstream fixes made false (Phase G) — touches docs; not cited in the changelog since `v2.0.4`"
+verdict = "not-user-facing"
+note = "Documentation polish of the rewritten site, below changelog-entry granularity."
+
+[[review]]
+id = "pr-901"
+what = "#901 docs: resolve the API reference @ref collisions, tighten warnonly (Phase D) — touches docs; not cited in the changelog since `v2.0.4`"
+verdict = "covered"
+note = "Covered by the 2.2.1-beta entries on the resolution of every @ref and @extref."
+
+[[review]]
+id = "pr-903"
+what = "#903 docs: force SVG output for Plots-generated figures — touches docs; not cited in the changelog since `v2.0.4`"
+verdict = "not-user-facing"
+note = "Documentation polish of the rewritten site, below changelog-entry granularity."
+
+[[review]]
+id = "pr-913"
+what = "#913 docs(modelling): make abstract-syntax.md executable (Phase E1) — touches docs; not cited in the changelog since `v2.0.4`"
+verdict = "not-user-facing"
+note = "Documentation polish of the rewritten site, below changelog-entry granularity."
+
+[[review]]
+id = "pr-914"
+what = "#914 docs(modelling): trim inspect.md and without-control.md (Phase E2) — touches docs; not cited in the changelog since `v2.0.4`"
+verdict = "not-user-facing"
+note = "Documentation polish of the rewritten site, below changelog-entry granularity."
+
+[[review]]
+id = "pr-915"
+what = "#915 docs: start the left sidebar with every group collapsed — touches docs; not cited in the changelog since `v2.0.4`"
+verdict = "not-user-facing"
+note = "Documentation polish of the rewritten site, below changelog-entry granularity."
+
+[[review]]
+id = "pr-916"
+what = "#916 docs: align guides with their examples (Phase E3) — touches docs; not cited in the changelog since `v2.0.4`"
+verdict = "not-user-facing"
+note = "Documentation polish of the rewritten site, below changelog-entry granularity."
+
+[[review]]
+id = "pr-917"
+what = "#917 docs: coherence pass — one name per page + small fixes (Phase E4 part 1) — touches docs; not cited in the changelog since `v2.0.4`"
+verdict = "not-user-facing"
+note = "Documentation polish of the rewritten site, below changelog-entry granularity."
+
+[[review]]
+id = "pr-918"
+what = "#918 docs: wrap over-long code lines (Phase E4 part 2, F16) — touches docs; not cited in the changelog since `v2.0.4`"
+verdict = "not-user-facing"
+note = "Documentation polish of the rewritten site, below changelog-entry granularity."
+
+[[review]]
+id = "pr-919"
+what = "#919 docs: adopt CTParser 0.9.5-beta — #343/#344 fixed upstream — touches docs; not cited in the changelog since `v2.0.4`"
+verdict = "not-user-facing"
+note = "Documentation polish of the rewritten site, below changelog-entry granularity."
+
+[[review]]
+id = "pr-920"
+what = "#920 docs: make the guided tour execute (Phase E5) — touches docs; not cited in the changelog since `v2.0.4`"
+verdict = "covered"
+note = "Covered by the 2.2.0-beta entry 'The documentation site was rewritten onto a new sitemap'."
+
+[[review]]
+id = "pr-921"
+what = "#921 docs: the logo, the favicon, and the page that explains them (Phase K) — touches docs; not cited in the changelog since `v2.0.4`"
+verdict = "covered"
+note = "Covered by the 2.2.0-beta entry 'The documentation site was rewritten onto a new sitemap'."
+
+[[review]]
+id = "pr-922"
+what = "#922 docs: VitePress code annotations + one mis-rendered list (Phase J) — touches docs; not cited in the changelog since `v2.0.4`"
+verdict = "not-user-facing"
+note = "Documentation polish of the rewritten site, below changelog-entry granularity."
+
+[[review]]
+id = "pr-932"
+what = "#932 [AUTO] JuliaFormatter.jl run — touches docs, src; not cited in the changelog since `v2.0.4`"
+verdict = "not-user-facing"
+note = "Automated formatting only; no content change."
+
+[[review]]
+id = "pr-933"
+what = "#933 docs: render CairoMakie figures as SVG, like Plots — touches docs; not cited in the changelog since `v2.0.4`"
+verdict = "not-user-facing"
+note = "Documentation polish of the rewritten site, below changelog-entry granularity."
+
+[[review]]
+id = "pr-934"
+what = "#934 docs: finish the coherence pass (guided tour residue + logo/abstract-syntax line width) — touches docs; not cited in the changelog since `v2.0.4`"
+verdict = "covered"
+note = "Covered by the 2.2.0-beta entry 'The documentation site was rewritten onto a new sitemap'."
+
+[[review]]
+id = "pr-935"
+what = "#935 docs: Makie plotting page (phase L) — touches docs; not cited in the changelog since `v2.0.4`"
+verdict = "added"
+note = "Documentation page of the Makie entry added to [Unreleased]."
+
+[[review]]
+id = "pr-936"
+what = "#936 docs: convert two ordered lists to bullets (phase M) — touches src; not cited in the changelog since `v2.0.4`"
+verdict = "not-user-facing"
+note = "Formatting of two internal docstrings."
+
+[[review]]
+id = "pr-937"
+what = "#937 docs: minimal 1-D bang–singular–bang example (phase O) — touches docs; not cited in the changelog since `v2.0.4`"
+verdict = "covered"
+note = "Covered by the 2.2.0-beta entry 'The documentation site was rewritten onto a new sitemap'."
+
+[[review]]
+id = "pr-938"
+what = "#938 docs: restore macro-free worked problems on functional-api.md (E7) — touches docs; not cited in the changelog since `v2.0.4`"
+verdict = "covered"
+note = "Covered by the 2.2.0-beta entry 'The documentation site was rewritten onto a new sitemap'."
+
+[[review]]
+id = "pr-940"
+what = "#940 docs: drop docs/attic, close audit F3 (E6 phase B) — touches docs; not cited in the changelog since `v2.0.4`"
+verdict = "not-user-facing"
+note = "Documentation polish of the rewritten site, below changelog-entry granularity."
+
+[[review]]
+id = "pr-939"
+what = "#939 [AUTO] JuliaFormatter.jl run — touches docs; not cited in the changelog since `v2.0.4`"
+verdict = "not-user-facing"
+note = "Automated formatting only; no content change."
+
+[[review]]
+id = "pr-942"
+what = "#942 docs: close the cahier — §12 walk, F4, retire docs/reports/ (E6-C) — touches docs; not cited in the changelog since `v2.0.4`"
+verdict = "not-user-facing"
+note = "Documentation polish of the rewritten site, below changelog-entry granularity."
+
+[[review]]
+id = "pr-941"
+what = "#941 docs: make gpu.md executable (#885, part 1) — touches docs; not cited in the changelog since `v2.0.4`"
+verdict = "covered"
+note = "Covered by the 2.2.0-beta entry 'The documentation site was rewritten onto a new sitemap'."
+
+[[review]]
+id = "pr-945"
+what = "#945 docs: drop the truncated-Available note on gpu.md (CTBase#557 fixed) — touches docs; not cited in the changelog since `v2.0.4`"
+verdict = "not-user-facing"
+note = "Documentation polish of the rewritten site, below changelog-entry granularity."
+
+[[review]]
+id = "pr-955"
+what = "#955 [AUTO] JuliaFormatter.jl run — touches docs; not cited in the changelog since `v2.0.4`"
+verdict = "not-user-facing"
+note = "Automated formatting only; no content change."
+
+[[review]]
+id = "pr-970"
+what = "#970 [AUTO] JuliaFormatter.jl run — touches docs; not cited in the changelog since `v2.0.4`"
+verdict = "not-user-facing"
+note = "Automated formatting only; no content change."
+
+[[review]]
+id = "pr-983"
+what = "#983 fix(docs): pin nolebase enhanced-readabilities to 2.18.2 — touches docs; not cited in the changelog since `v2.0.4`"
+verdict = "not-user-facing"
+note = "Docs-site build dependency pin; no documentation content change."
+
+[[review]]
+id = "pr-984"
+what = "#984 chore(docs): pin npm dependencies to exact versions (SITE14) — touches docs; not cited in the changelog since `v2.0.4`"
+verdict = "not-user-facing"
+note = "Docs-site build tooling pin (SITE14); no documentation content change."
+
+[[review]]
+id = "pr-988"
+what = "#988 ci(docs): previews on request, cleaned up when the PR is closed — touches docs; not cited in the changelog since `v2.0.4`"
+verdict = "not-user-facing"
+note = "CI wiring for documentation previews; the user-visible deploy behaviour is covered by the SITE13 entry (#1042)."
+
+[[review]]
+id = "pr-989"
+what = "#989 chore: pin ct-conventions v0.5.0 — touches docs, src; not cited in the changelog since `v2.0.4`"
+verdict = "covered"
+note = "Covered by the Documentation entry 'ct-conventions pinned at 0.5.0 in AGENTS.md'."
+
+[[review]]
+id = "pr-1012"
+what = "#1012 fix(docs): append repo root to LOAD_PATH — touches docs; not cited in the changelog since `v2.0.4`"
+verdict = "not-user-facing"
+note = "Docs build plumbing (module resolution in docs/make.jl); no documentation content change."
+
+[[review]]
+id = "pr-1036"
+what = "#1036 [AUTO] JuliaFormatter.jl run — touches docs; not cited in the changelog since `v2.0.4`"
+verdict = "not-user-facing"
+note = "Automated formatting only; no content change."
+
+[[review]]
+id = "pr-1043"
+what = "#1043 [AUTO] JuliaFormatter.jl run — touches docs; not cited in the changelog since `v2.0.4`"
+verdict = "not-user-facing"
+note = "Automated formatting only; no content change."
+
+[[review]]
+id = "pr-1051"
+what = "#1051 deps: move the control-toolbox compat to the current releases — touches Project.toml, docs; not cited in the changelog since `v2.0.4`"
+verdict = "covered"
+note = "Covered by the Dependencies entry '[compat] of Project.toml and docs/Project.toml moves to the current releases of the ecosystem'."
+
+[[review]]
+id = "pr-971"
+what = "#971 docs: ADNLPModels 0.8.15 fixes the constant component of the dynamics — touches docs; not cited in the changelog since `v2.0.4`"
+verdict = "covered"
+note = "Covered by the bug-fix entry for #481 and the Dependencies entry 'ADNLPModels 0.8 → 0.8.15'."
+
+[[review]]
+id = "pr-1060"
+what = "#1060 chore: .JuliaFormatter.toml and no favicon placeholder (#982, themes 4 and 5) — touches docs; not cited in the changelog since `v2.0.4`"
+verdict = "not-user-facing"
+note = "Repository tooling config and docs-site asset plumbing; nothing a user of the package gets."
+
+[[review]]
+id = "pr-1064"
+what = "#1064 chore: pin ct-conventions v0.14.0; build the docs with --project=docs — touches docs; not cited in the changelog since `v2.0.4`"
+verdict = "covered"
+note = "Covered by the Documentation entry 'ct-conventions pinned at v0.14.0 in AGENTS.md; julia --project=docs docs/make.jl'."
+
+[[review]]
+id = "pr-1075"
+what = "#1075 docs: read the sibling packages' local inventories only on request — touches docs; not cited in the changelog since `v2.0.4`"
+verdict = "covered"
+note = "Covered by the Documentation entry 'A local docs build resolves the sibling packages against their published inventories' (CT_LOCAL_INVENTORIES)."
+
+[[review]]
+id = "pr-1074"
+what = "#1074 [AUTO] JuliaFormatter.jl run — touches docs, src; not cited in the changelog since `v2.0.4`"
+verdict = "not-user-facing"
+note = "Automated formatting only; no content change."
+
+[[review]]
+id = "pr-1102"
+what = "#1102 [AUTO] JuliaFormatter.jl run — touches docs; not cited in the changelog since `v2.0.4`"
+verdict = "not-user-facing"
+note = "Automated formatting only; no content change."
+
+[[review]]
+id = "pr-1111"
+what = "#1111 fix(docs): list multiplier and freeze_multiplier in the qualified theme — touches docs; not cited in the changelog since `v2.0.4`"
+verdict = "covered"
+note = "Covered by the feature entry 'OptimalControl.freeze_multiplier and OptimalControl.multiplier reachable qualified, not exported' (#1085)."
+
+[[review]]
+id = "pr-1109"
+what = "#1109 ci: run the documentation probes on request and every Monday (#1080) — touches docs; not cited in the changelog since `v2.0.4`"
+verdict = "covered"
+note = "Covered by the weekly-probe statements of the Tips and GPU documentation entries ('checks the claims again every week')."
+
+[[review]]
+id = "pr-1119"
+what = "#1119 docs(modelling): Tips page — touches docs; not cited in the changelog since `v2.0.4`"
+verdict = "covered"
+note = "Covered by the Documentation entry 'Tips for modelling' (#1082)."
+
+[[review]]
+id = "pr-1131"
+what = "#1131 [AUTO] JuliaFormatter.jl run — touches docs; not cited in the changelog since `v2.0.4`"
+verdict = "not-user-facing"
+note = "Automated formatting only; no content change."
+
+[[review]]
+id = "pr-1132"
+what = "#1132 docs: normalise figure legend, stray ::: in state-constraint tabs — touches docs; not cited in the changelog since `v2.0.4`"
+verdict = "not-user-facing"
+note = "Minor docs polish (a figure legend position and a stray markup token), below changelog-entry granularity."
+
+[[review]]
+id = "pr-1135"
+what = "#1135 docs: report the documentation build progress with the CTBase tracker — touches Project.toml, docs; not cited in the changelog since `v2.0.4`"
+verdict = "not-user-facing"
+note = "Progress report of the documentation build; no content change."
+
+[[review]]
+id = "pr-1138"
+what = "#1138 [AUTO] JuliaFormatter.jl run — touches docs; not cited in the changelog since `v2.0.4`"
+verdict = "not-user-facing"
+note = "Automated formatting only; no content change."
+
+[[review]]
+id = "pr-1144"
+what = "#1144 docs(logo): small version and favicon, exact colours in dark mode, Julia logo credit — touches docs; not cited in the changelog since `v2.0.4`"
+verdict = "covered"
+note = "Covered by the [Unreleased] entries on the logo and its licence."
+
+[[review]]
+id = "pr-1145"
+what = "#1145 Present the three packages at the same level — touches docs; not cited in the changelog since `v2.0.4`"
+verdict = "covered"
+note = "Covered by the [Unreleased] entry 'Place in control-toolbox'."
+
+[[review]]
+id = "pr-1148"
+what = "#1148 docs: migration from v2.0.4, redirects and stable links for v3.0 — touches docs; not cited in the changelog since `v2.0.4`"
+verdict = "covered"
+note = "Covered by the [Unreleased] entries 'Migration from v2.0', 'Redirects' and 'Solution object'."
+
+[[review]]
+id = "export-constraint"
+what = "`constraint` is exported or public at `v2.0.4`, not any more: breaking, or renamed?"
+verdict = "covered"
+note = "Still exported: re-exported via `@reexport import CTModels.Models: constraint`; the `export` statement of the deleted `src/imports/redefine.jl` forwarders is what went away. Part of the staged-pipeline/API work (#1077)."
+
+[[review]]
+id = "export-discretize"
+what = "`discretize` is exported or public at `v2.0.4`, not any more: breaking, or renamed?"
+verdict = "covered"
+note = "Still exported: re-exported via `@reexport import CTSolvers.DOCP: discretize` (the generic moved to CTSolvers.DOCP, CTDirect implements it). The changelog cites `discretize` among the exported pipeline functions (#1077)."
+
+[[review]]
+id = "export-objective"
+what = "`objective` is exported or public at `v2.0.4`, not any more: breaking, or renamed?"
+verdict = "covered"
+note = "Still exported: re-exported via `@reexport import CTModels.Components` / `CTModels.Models`; the `export` statement of the deleted `src/imports/redefine.jl` forwarders is what went away."
+
+[[review]]
+id = "export-variable"
+what = "`variable` is exported or public at `v2.0.4`, not any more: breaking, or renamed?"
+verdict = "covered"
+note = "Still exported: re-exported via `@reexport import CTModels.Components` (trajectory accessors); the `export` statement of the deleted `src/imports/redefine.jl` forwarders is what went away."
+
+[[review]]
+id = "dep-CTLie"
+what = "`CTLie`: absent → deps"
+verdict = "covered"
+note = "Covered by the 2.1.0-beta entry: CTLie added as a dependency."
+
+[[review]]
+id = "dep-DifferentiationInterface"
+what = "`DifferentiationInterface`: absent → deps"
+verdict = "covered"
+note = "Covered by the 2.1.0-beta entry 'Extensions are explicitly armed'."
+
+[[review]]
+id = "dep-Documenter"
+what = "`Documenter`: deps → absent"
+verdict = "not-user-facing"
+note = "Unused at run time; removed from [deps]."
+
+[[review]]
+id = "dep-ForwardDiff"
+what = "`ForwardDiff`: absent → deps"
+verdict = "covered"
+note = "Arms the AD extensions, as DifferentiationInterface: 2.1.0-beta entry 'Extensions are explicitly armed'."
+
+[[review]]
+id = "dep-NLPModels"
+what = "`NLPModels`: deps → absent"
+verdict = "not-user-facing"
+note = "Unused at run time; removed from [deps]."
+
+[[review]]
+id = "dep-SolverCore"
+what = "`SolverCore`: deps → absent"
+verdict = "not-user-facing"
+note = "Unused at run time; moved to the test dependencies."
+
+[[review]]
+id = "compat-ADNLPModels"
+what = "`[compat]` of `ADNLPModels`: `0.8` → `0.8.15`"
+verdict = "covered"
+note = "Covered by the Dependencies entry 'ADNLPModels 0.8 → 0.8.15' and the #481 bug-fix entry."
+
+[[review]]
+id = "compat-CTBase"
+what = "`[compat]` of `CTBase`: `0.18` → `0.30.18`"
+verdict = "covered"
+note = "Covered by the Dependencies entries 'moves to the current releases of the ecosystem' and 'CTBase 0.30.15 → 0.30.18'."
+
+[[review]]
+id = "compat-CTDirect"
+what = "`[compat]` of `CTDirect`: `1` → `2.1`"
+verdict = "covered"
+note = "Covered by the Dependencies entries 'CTDirect 1 → 2' and 'CTDirect 2 → 2.1' (#1086)."
+
+[[review]]
+id = "compat-CTFlows"
+what = "`[compat]` of `CTFlows`: `0.8` → `0.20.2`"
+verdict = "covered"
+note = "Covered by the Dependencies entries 'CTFlows 0.18 → 0.18.3' and 'CTFlows 0.20 → 0.20.2'."
+
+[[review]]
+id = "compat-CTLie"
+what = "`[compat]` of `CTLie`: `none` → `0.3.2`"
+verdict = "covered"
+note = "Covered by the Dependencies entries 'CTLie 0.2 → 0.3' and 'CTLie 0.3 → 0.3.2'."
+
+[[review]]
+id = "compat-CTModels"
+what = "`[compat]` of `CTModels`: `0.10` → `0.21.4`"
+verdict = "covered"
+note = "Covered by the Dependencies entries 'CTModels 0.19 → 0.21.1' and 'CTModels 0.21.3 → 0.21.4'."
+
+[[review]]
+id = "compat-CTParser"
+what = "`[compat]` of `CTParser`: `0.8` → `0.9.7`"
+verdict = "covered"
+note = "Covered by the Dependencies entries 'CTParser 0.9 → 0.9.6' and 'CTParser 0.9.6 → 0.9.7'."
+
+[[review]]
+id = "compat-CTSolvers"
+what = "`[compat]` of `CTSolvers`: `0.4` → `0.7`"
+verdict = "covered"
+note = "Covered by the Dependencies entry 'CTSolvers 0.5 → 0.7'."
+
+[[review]]
+id = "compat-DifferentiationInterface"
+what = "`[compat]` of `DifferentiationInterface`: `none` → `0.7`"
+verdict = "covered"
+note = "Bound of the new dependency, see dep-DifferentiationInterface."
+
+[[review]]
+id = "compat-DocStringExtensions"
+what = "`[compat]` of `DocStringExtensions`: `0.9` → `0.9, 0.10`"
+verdict = "covered"
+note = "Cited in the Dependencies entry added for DocStringExtensions 0.9, 0.10 (#985)."
+
+[[review]]
+id = "compat-Documenter"
+what = "`[compat]` of `Documenter`: `1.17.0` → `none`"
+verdict = "not-user-facing"
+note = "Bound of a dependency that was removed, see its dep- entry."
+
+[[review]]
+id = "compat-ExaModels"
+what = "`[compat]` of `ExaModels`: `0.9` → `0.12`"
+verdict = "added"
+note = "Added to [Unreleased], Dependencies: 0.9 → 0.12 since 2.0.4 (the 2.2.0-beta entry records only 0.11 → 0.12)."
+
+[[review]]
+id = "compat-ForwardDiff"
+what = "`[compat]` of `ForwardDiff`: `none` → `1`"
+verdict = "added"
+note = "Added to [Unreleased], Dependencies."
+
+[[review]]
+id = "compat-NLPModels"
+what = "`[compat]` of `NLPModels`: `0.21` → `none`"
+verdict = "not-user-facing"
+note = "Bound of a dependency that was removed, see its dep- entry."
+
+[[review]]
+id = "compat-SolverCore"
+what = "`[compat]` of `SolverCore`: `0.3.9` → `none`"
+verdict = "not-user-facing"
+note = "Bound of a dependency that was removed, see its dep- entry."
+
+[[review]]
+id = "wording-1948c485"
+what = "under `### 📚 Documentation`, “BREAKING”: **Migration from v2.0**: the migration page and a new section of `BREAKING.md`, \"From v2.0 to"
+verdict = "covered"
+note = "The entry names the file BREAKING.md; it describes documentation, and the breaking changes themselves are in the entries of the betas."
