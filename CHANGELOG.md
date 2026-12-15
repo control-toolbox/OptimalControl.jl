@@ -9,6 +9,8 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [3.0.1] - 2026-12-15
+
 ### ✨ New Features
 
 - **Plot with Makie**: after `using CairoMakie` or `using GLMakie`, `Makie.plot(sol)` draws a
