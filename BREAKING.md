@@ -14,6 +14,10 @@ change or be aware of.
 
 ---
 
+## Non-breaking note (Unreleased)
+
+No breaking changes: only the README changes.
+
 ## From v2.0 to v3.0
 
 Versions 2.1, 2.2 and 3.0.0 were published only as betas, so a user of the stable releases goes

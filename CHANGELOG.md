@@ -9,6 +9,15 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### 📚 Documentation
+
+- **Logo in the README**: the README shows the logo of the package, as the READMEs of
+  OptimalControlModels.jl and OptimalControlProblems.jl do.
+
+### ✅ Compatibility
+
+- **No breaking changes**: only the README changes. See [BREAKING.md](BREAKING.md).
+
 ## [3.0.1] - 2026-12-15
 
 ### ✨ New Features
