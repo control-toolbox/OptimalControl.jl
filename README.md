@@ -1,5 +1,7 @@
 # OptimalControl.jl
 
+<img src="docs/src/assets/logo.svg" alt="Logo of OptimalControl.jl" width="120" align="right">
+
 <!-- 
 For instructions on how to customize this README.template.md and use the centralized workflow,
 please see the user guide: https://github.com/orgs/control-toolbox/discussions/67
