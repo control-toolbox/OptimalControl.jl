@@ -13,6 +13,9 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - **Logo in the README**: the README shows the logo of the package, as the READMEs of
   OptimalControlModels.jl and OptimalControlProblems.jl do.
+- **Build of the site**: NonlinearSolveFirstOrder is held at 2.10 in the environment of the
+  documentation. With 2.11, the shooting from the middle of the page of tips on flows stalls, and
+  the build fails.
 
 ### ✅ Compatibility
 
