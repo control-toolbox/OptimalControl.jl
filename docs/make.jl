@@ -191,6 +191,16 @@ for name in ("logo", "logo-small")
     write(joinpath(@__DIR__, "src", "public", "$name-dark.svg"), dark)
 end
 
+# ═══════════════════════════════════════════════════════════════════════════════
+# Quantum control: the pages of the submodule quOC
+# ═══════════════════════════════════════════════════════════════════════════════
+# They come with the installed version of the package CTQuantum, which holds the code of the
+# submodule, and are written in `src/quantum/` (git-ignored), with their images in
+# `src/public/quantum/` and their gallery component in `src/components/`.
+import CTQuantum: CTQuantum   # not `using`: its names (`solve`, `control`, ...) would clash
+include(joinpath(pkgdir(CTQuantum), "docs", "pages.jl"))
+quantum_pages = QuantumPages.write_pages(joinpath(@__DIR__, "src"); folder="quantum")
+
 # Redirects from the pages of the v2.0 site, see docs/redirects.jl
 include("redirects.jl")
 write_redirects(joinpath(@__DIR__, "src"), joinpath(@__DIR__, "src", "public"))
@@ -447,6 +457,7 @@ with_api_reference(src_dir, ext_dir) do api_pages
                 "The @Lie macro" => "geometry/lie-macro.md",
                 "AD backend" => "geometry/ad-backend.md",
             ],
+            "Quantum control" => quantum_pages,
             "Reference" => [
                 "API Reference" => api_pages_final,
                 "Errors" => "errors.md",

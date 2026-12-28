@@ -16,7 +16,10 @@ change or be aware of.
 
 ## Non-breaking note (Unreleased)
 
-No breaking changes: only the README changes.
+No breaking changes. `using OptimalControl` exports one more name, `quOC`, the submodule for quantum
+optimal control. Its dependency CTQuantum needs KernelAbstractions 0.10, hence ExaModels 0.15, and
+MadNLP 0.11: an environment that holds ExaModels 0.12 or MadNLP 0.10 keeps the previous version of
+OptimalControl.
 
 ## From v2.0 to v3.0
 

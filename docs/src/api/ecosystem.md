@@ -12,3 +12,4 @@ OptimalControl re-exports and wires together the lower-level packages below.
 | [CTSolvers](@extref CTSolvers index) | the modelers and the solvers of the discretised problem |
 | [CTFlows](@extref CTFlows index) | flows of vector fields and Hamiltonians, for the indirect method |
 | [CTLie](@extref CTLie index) | Lie derivatives, Lie and Poisson brackets, lifts |
+| [quOC](@ref quoc-tutorial) | the submodule for quantum optimal control, loaded with `using OptimalControl.quOC` |

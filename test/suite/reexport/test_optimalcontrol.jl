@@ -27,14 +27,15 @@ function test_optimalcontrol()
             end
         end
 
-        Test.@testset "No module name exported" begin
+        Test.@testset "No module name exported, except quOC" begin
             # `using OptimalControl` brings no implementation package into the user's
             # namespace (#966, #967): the generated code of `@def`, `@init` and `@Lie`
-            # holds the modules themselves.
+            # holds the modules themselves. `quOC` is the submodule of quantum control
+            # (test_ctquantum.jl).
             exported_modules = filter(
                 n -> getglobal(OptimalControl, n) isa Module, names(OptimalControl)
             )
-            Test.@test exported_modules == [:OptimalControl]
+            Test.@test exported_modules == [:OptimalControl, :quOC]
         end
 
         Test.@testset "Method Signatures" begin
