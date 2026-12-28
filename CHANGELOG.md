@@ -17,9 +17,15 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   documentation. With 2.11, the shooting from the middle of the page of tips on flows stalls, and
   the build fails.
 
+### 📦 Dependencies
+
+- **ExaModels 0.15 is supported** alongside 0.12, and with it KernelAbstractions 0.10. For the
+  packages loaded by the user, MadNLP 0.11, MadNLPGPU 0.11 and CUDSS 1 are supported alongside the
+  versions already allowed.
+
 ### ✅ Compatibility
 
-- **No breaking changes**: only the README changes. See [BREAKING.md](BREAKING.md).
+- **No breaking changes**: the README changes, and bounds are extended, none is removed. See [BREAKING.md](BREAKING.md).
 
 ## [3.0.1] - 2026-12-15
 
