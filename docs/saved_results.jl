@@ -33,7 +33,7 @@ const STORE = joinpath(@__DIR__, ".results")
 const SETUP = joinpath(@__DIR__, "page_setup.jl")
 const HELPERS = [SETUP]          # these files change the results of every page
 const REPOSITORY = "control-toolbox/OptimalControl.jl"
-const GB_PER_WORKER = 4
+const GB_PER_WORKER = 3      # measured: 2.5 GB at most without a GPU
 
 # ── Blocks of a page ─────────────────────────────────────────────────────────────────────
 
