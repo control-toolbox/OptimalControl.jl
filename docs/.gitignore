@@ -8,3 +8,6 @@ build-preview*/
 
 # page times written by CTBase.DevTools.track_documentation_build (docs/make.jl)
 .page-times.tsv
+
+# results of the pages, shared through the branch docs-results (docs/saved_results.jl)
+.results/

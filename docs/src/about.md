@@ -59,9 +59,11 @@ using Pkg
 using InteractiveUtils
 ```
 
-Every page on this site executes its code when the documentation is built, against a
-single pinned environment. You can inspect that environment below, or download it and
-rebuild it locally.
+The results shown on this site come from the code of its pages. A page is executed when its
+code changes, and every page is executed again every week and before each release; in between,
+the build shows the results saved by the last execution. You can inspect the environment of
+the build below, or download it and rebuild it locally. The second table says when, from which
+commit and with which versions the results of each page were computed.
 
 | Download | Contents |
 | :--- | :--- |
@@ -86,6 +88,14 @@ Pkg.status() # hide
 
 ```@example main
 Pkg.status(; mode = PKGMODE_MANIFEST) # hide
+```
+
+:::
+
+::: details When the results of each page were computed
+
+```@eval
+Main.SavedResults.table()
 ```
 
 :::
