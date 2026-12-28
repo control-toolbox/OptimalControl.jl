@@ -275,8 +275,9 @@ function save(name, saved, store=STORE)
     return nothing
 end
 
+# From the root of the repository: `checkout-index` ignores what is above the current folder.
 git(args...; env=[]) =
-    readchomp(pipeline(addenv(`git -C $(@__DIR__) $args`, env...); stderr=devnull))
+    readchomp(pipeline(addenv(`git -C $(dirname(@__DIR__)) $args`, env...); stderr=devnull))
 
 # Extract the branch in `dir`; returns its commit, or `nothing` if there is no such branch.
 function fetch_branch(dir)
