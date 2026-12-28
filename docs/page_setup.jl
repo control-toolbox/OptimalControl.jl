@@ -30,6 +30,12 @@ using NLPModelsIpopt
 using NLPModelsKnitro
 using OrdinaryDiffEq
 
+# GPU: loaded for every page, with or without a GPU. Some outputs, as the options listed by
+# `describe`, depend on these packages, and must not depend on which pages ran before.
+using CUDA: CUDA
+using CUDSS: CUDSS
+using MadNLPGPU: MadNLPGPU
+
 # documentation
 using DocumenterInterLinks
 using Documenter
