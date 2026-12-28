@@ -12,16 +12,17 @@ since its last run. Otherwise the build shows the saved results. Nothing is to b
 pages for this. The mechanism is in [`saved_results.jl`](saved_results.jl).
 
 - **What makes a page run again**: a change in the code of one of its blocks, hidden lines
-  included, or in [`page_setup.jl`](page_setup.jl) (packages loaded, helpers). The text of the
-  page does not count, nor do `src/`, the bounds of `Project.toml` and the versions installed:
-  after such a change, ask for a full run.
+  included; a change in `src/` or in [`page_setup.jl`](page_setup.jl) (packages loaded,
+  helpers) makes every page run again. The text of the page does not count, nor do the bounds of
+  `Project.toml` and the versions installed: after such a change, ask for a full run.
 - **The page is the unit**, since its blocks share their variables. Several short pages are
   better than a long one.
 - **Pages run in parallel**, each in one of several processes, the longest first. A page must
   load what it uses, and not count on another page having run before it.
 - **Never saved**: the pages that describe the build (`versioninfo()`, `Pkg.status()`).
 - **GPU**: results computed without a GPU are replaced when a machine with a GPU builds the
-  site, and those computed on a GPU are kept by the machines without.
+  site. A full run on a machine without a GPU runs these pages as a test, and keeps the results
+  of the GPU. With a GPU, the pages that use it run one after the other.
 
 The results are in `docs/.results/`, git-ignored, one JSON file per page, and shared through the
 branch `docs-results`. That branch has a single commit, replaced at each update. A local build
@@ -38,8 +39,8 @@ On CI:
 
 | Build | Pages run | Results published |
 | :--- | :--- | :--- |
-| pull request | those whose code has changed | no |
+| pull request | those whose code has changed, or all after a change in `src/` | no |
 | pull request of a release (branch `release/...`) | all | yes |
-| push to `main` | those whose code has changed | yes |
+| push to `main` | those whose code has changed, or all after a change in `src/` | yes |
 | every week, or started by hand on `main` | all | yes |
-| tag | those whose code has changed | no |
+| tag | those whose code has changed, or all after a change in `src/` | no |

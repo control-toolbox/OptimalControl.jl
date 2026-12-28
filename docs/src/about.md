@@ -60,7 +60,7 @@ using InteractiveUtils
 ```
 
 The results shown on this site come from the code of its pages. A page is executed when its
-code changes, and every page is executed again every week and before each release; in between,
+code, or the code of the package, changes, and every page is executed again every week and before each release; in between,
 the build shows the results saved by the last execution. You can inspect the environment of
 the build below, or download it and rebuild it locally. The second table says when, from which
 commit and with which versions the results of each page were computed.
@@ -94,8 +94,8 @@ Pkg.status(; mode = PKGMODE_MANIFEST) # hide
 
 ::: details When the results of each page were computed
 
-```@eval
-Main.SavedResults.table()
+```@example main
+Main.SavedResults.table() # hide
 ```
 
 :::

@@ -5,8 +5,8 @@
 # measurable time. The pages to run are shared between several processes.
 #
 # The unit is the page, since its blocks share their variables. Its key is the code of its
-# blocks, hidden lines included, and the files of `HELPERS`: correcting a sentence keeps the
-# results. The results of a page are one JSON file, `docs/.results/pages/<page>.json`. The
+# blocks, hidden lines included, and the files of `HELPERS`, that is docs/page_setup.jl and
+# `src/`: correcting a sentence keeps the results. The results of a page are one JSON file, `docs/.results/pages/<page>.json`. The
 # folder is git-ignored, and shared through the branch `docs-results` of the repository.
 #
 # Environment variables:
@@ -31,7 +31,11 @@ const FORMAT = 1                 # to be raised when the content of the JSON fil
 const BRANCH = "docs-results"
 const STORE = joinpath(@__DIR__, ".results")
 const SETUP = joinpath(@__DIR__, "page_setup.jl")
-const HELPERS = [SETUP]          # these files change the results of every page
+# These files change the results of every page.
+const HELPERS = [SETUP; sort!([
+    joinpath(dir, f) for (dir, _, files) in walkdir(joinpath(@__DIR__, "..", "src")) for
+    f in files if endswith(f, ".jl")
+])]
 const REPOSITORY = "control-toolbox/OptimalControl.jl"
 const GB_PER_WORKER = 3      # measured: 2.5 GB at most without a GPU
 
@@ -93,6 +97,7 @@ function page_code(page::Documenter.Page)
     code || return nothing
     text = String(take!(io))
     describes_build(text) && return nothing
+    gpu = uses_gpu(text)     # the code of the page only: the setup loads CUDA for all
     guess = 5.0 * count(r"@def|solve\(|plot", text)
     files = copy(HELPERS)
     for (name, file) in Main.TEMPLATES
@@ -102,7 +107,7 @@ function page_code(page::Documenter.Page)
         text *= replace(read(file, String), '\r' => "")
     end
     key = bytes2hex(sha256(replace(text, '\r' => "")))
-    return PageCode(key, uses_gpu(text), guess)
+    return PageCode(key, gpu, guess)
 end
 
 # ── Outputs: from the nodes of Documenter to JSON, and back ──────────────────────────────
@@ -228,13 +233,8 @@ function ci_publishes()
     return !of_pull_request() && ref_name() == "main"
 end
 
-function gpu_available()
-    try
-        return success(pipeline(`nvidia-smi -L`; stdout=devnull, stderr=devnull))
-    catch
-        return false
-    end
-end
+# What the pages themselves test.
+gpu_available() = isdefined(Main, :CUDA) && Main.CUDA.functional()
 
 function number_of_workers(n)
     haskey(ENV, "DOCS_WORKERS") && return clamp(parse(Int, ENV["DOCS_WORKERS"]), 1, n)
@@ -245,15 +245,19 @@ end
 run_id() = get(ENV, "GITHUB_RUN_ID", "")
 
 # A page that uses the GPU is worth running again where there is one, if its results come
-# from a machine without. Its results from a GPU are kept where there is none.
+# from a machine without.
 function up_to_date(saved, code::PageCode, mode, gpu)
     saved === nothing && return false
     saved["key"] == code.key || return false
     code.gpu && gpu && !saved["gpu"] && return false
-    code.gpu && !gpu && saved["gpu"] && return true
     mode == "all" || return true
     return !isempty(run_id()) && saved["run"] == run_id()     # the GPU pass of the same run
 end
+
+# In mode `all`, a page that uses the GPU is also run where there is none, as a test: the
+# results from a GPU in store stay the ones shown.
+keeps_gpu_results(saved, code::PageCode, gpu) =
+    saved !== nothing && saved["key"] == code.key && code.gpu && !gpu && saved["gpu"]
 
 # ── Store ────────────────────────────────────────────────────────────────────────────────
 
@@ -448,14 +452,20 @@ function run_pages(doc, stale, codes, gpu)
     root, source, format = doc.user.root, doc.user.source, doc.user.format
     t0 = time()
     workers = addprocs(n; exeflags=`--project=$(Base.active_project()) --startup-file=no`)
-    done, queue, finished = String[], copy(stale), 0
+    done, finished = String[], 0
+    # With a GPU, one process runs the pages that use it, one after the other: they would
+    # share its memory, and `solve/gpu.md` shows computing times.
+    on_gpu = filter(name -> gpu && codes[name].gpu, stale)
+    queue = setdiff(stale, on_gpu)
     try
         @sync for w in workers
             @async begin
                 remotecall_fetch(Base.include, w, Main, SETUP)
                 remotecall_fetch(Base.include, w, Main, @__FILE__)
-                while !isempty(queue)
-                    name = popfirst!(queue)
+                while true
+                    mine = w == first(workers) && !isempty(on_gpu) ? on_gpu : queue
+                    isempty(mine) && break
+                    name = popfirst!(mine)
                     r = remotecall_fetch(run_on_worker, w, name, root, source, format)
                     if isempty(r.errors)
                         page = Dict(
@@ -471,8 +481,10 @@ function run_pages(doc, stale, codes, gpu)
                             "manifest" => manifest,
                             "run" => run_id(),
                         )
-                        save(name, page)
-                        push!(done, name)
+                        if !keeps_gpu_results(load(name), codes[name], gpu)
+                            save(name, page)
+                            push!(done, name)
+                        end
                     else
                         # makedocs stops before rendering, as for a page that it runs itself
                         union!(doc.internal.errors, r.errors)
@@ -492,7 +504,7 @@ function run_pages(doc, stale, codes, gpu)
         rmprocs(workers)
     end
     minutes = round((time() - t0) / 60; digits=1)
-    @info "SavedResults: $(length(done)) page(s) run in $minutes min by $n process(es)"
+    @info "SavedResults: $finished page(s) run in $minutes min by $n process(es)"
     return done
 end
 
@@ -517,25 +529,41 @@ Documenter.Selectors.runner(::Type{SavedBlocks}, node, page, doc) =
 
 # ── Table of the page "About" ────────────────────────────────────────────────────────────
 
-# When, from which commit and with which versions the results shown were computed.
+# When, from which commit and with which versions the results shown were computed. The
+# manifests are copied into the site: the branch keeps only those of its current results.
 function table()
-    SUMMARY[] === nothing && return Markdown.parse(
-        "The examples of this site were all run by this build, in the environment above.",
+    SUMMARY[] === nothing && return HTML(
+        "<p>The examples of this site were all run by this build, in the environment above.</p>",
     )
     io = IOBuffer()
-    println(io, "| Page | Date (UTC) | Commit | Julia | GPU | Versions |")
-    println(io, "| :--- | :--- | :--- | :--- | :--- | :--- |")
-    url = "https://github.com/$REPOSITORY"
+    print(io, "<table><thead><tr>")
+    foreach(h -> print(io, "<th>", h, "</th>"), COLUMNS)
+    print(io, "</tr></thead><tbody>")
     for (name, s) in SUMMARY[]
         s === nothing && continue
-        page = replace(name, '\\' => '/', r"\.md$" => "")
-        date = replace(first(s["date"], 16), "T" => " ")
-        gpu = s["gpu"] ? "yes" : "no"
-        manifest = "[Manifest]($url/blob/$BRANCH/manifests/$(s["manifest"]).toml)"
-        commit = "[$(s["commit"])]($url/commit/$(s["commit"]))"
-        println(io, "| `$page` | $date | $commit | $(s["julia"]) | $gpu | $manifest |")
+        commit, manifest = s["commit"], s["manifest"] * ".toml"
+        file = joinpath(STORE, "manifests", manifest)
+        link = "none"
+        if isfile(file)
+            target = mkpath(joinpath(Main.GALLERY_STAGING, "assets", "manifests"))
+            cp(file, joinpath(target, manifest); force=true)
+            link = "<a href=\"assets/manifests/$manifest\" download>Manifest</a>"
+        end
+        cells = (
+            "<code>$(replace(name, '\\' => '/', r"\.md$" => ""))</code>",
+            replace(first(s["date"], 16), "T" => " "),
+            "<a href=\"https://github.com/$REPOSITORY/commit/$commit\">$commit</a>",
+            s["julia"],
+            s["gpu"] ? "yes" : "no",
+            link,
+        )
+        print(io, "<tr>")
+        foreach(c -> print(io, "<td>", c, "</td>"), cells)
+        print(io, "</tr>")
     end
-    return Markdown.parse(String(take!(io)))
+    print(io, "</tbody></table>")
+    return HTML(String(take!(io)))
 end
+const COLUMNS = ("Page", "Date (UTC)", "Commit", "Julia", "GPU", "Versions")
 
 end # module
