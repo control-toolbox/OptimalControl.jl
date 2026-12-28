@@ -25,7 +25,7 @@ module QuantumOnly
         t ∈ [0, 5], time
         q ∈ L(C²), state
         u ∈ R², control
-        (X, Y) = spin_matrices, operators
+        (X, Y, Z) = spin_matrices, operators
         q̇(t) == -im * (u₁(t) * X₁ + u₂(t) * Y₁) * q(t)
         -ones(2) ≤ u(t) ≤ ones(2)
         gate_infidelity(q(5), [0 1; 1 0]) → min

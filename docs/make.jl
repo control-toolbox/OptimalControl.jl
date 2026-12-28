@@ -197,7 +197,7 @@ end
 # They come with the installed version of the package CTQuantum, which holds the code of the
 # submodule, and are written in `src/quantum/` (git-ignored), with their images in
 # `src/public/quantum/` and their gallery component in `src/components/`.
-import CTQuantum: CTQuantum   # not `using`: its names (`solve`, `control`, ...) would clash
+using CTQuantum: CTQuantum   # the module only: its names (`solve`, `control`, ...) would clash
 include(joinpath(pkgdir(CTQuantum), "docs", "pages.jl"))
 quantum_pages = QuantumPages.write_pages(joinpath(@__DIR__, "src"); folder="quantum")
 
