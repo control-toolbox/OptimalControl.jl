@@ -9,6 +9,8 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [3.0.2] - 2026-12-28
+
 ### 📚 Documentation
 
 - **Logo in the README**: the README shows the logo of the package, as the READMEs of

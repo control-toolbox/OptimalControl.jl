@@ -14,7 +14,7 @@ change or be aware of.
 
 ---
 
-## Non-breaking note (Unreleased)
+## Non-breaking note (3.0.2)
 
 No breaking changes: the README changes, and ExaModels 0.15 is allowed alongside 0.12.
 
