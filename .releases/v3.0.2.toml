@@ -1,0 +1,44 @@
+# The request of the release of OptimalControl v3.0.2, for the release workflow of CTActions.
+# Written by `release.jl facts`, completed by the agent after the human's validation, checked
+# by `release.jl request` and again by the workflow. The proposal is in .releases/v3.0.2.md.
+
+[release]
+package = "OptimalControl"
+version = "3.0.2"
+kind = "stable"
+mode = "autonomous"            # supervised or autonomous: the human's choice
+requested_by = "jbcaillau"    # the GitHub login of the person who validated the proposal
+reference = "3.0.1"
+base = "2f608081e7d7c0a03b242a4c0327cbca065d3316"
+
+[versions]
+ct_agents = "v0.5.0"
+ct_conventions = "v0.15.0"
+ctactions = "605712f"
+
+[facts]
+expected_version = "3.0.2"
+breaking = false
+feature = false
+rel4 = true
+rel7 = 2
+jump = "none"
+labels = ["run breakage", "run breakage applications", "run ci github-runner", "run ci kkt-runner", "run documentation", "documentation push preview"]
+
+[[review]]
+id = "pr-1160"
+what = "#1160 Docs: hold NonlinearSolveFirstOrder at 2.10 — touches docs; not cited in the changelog since `v3.0.1`"
+verdict = "covered"   # covered, added, not-user-facing
+note = "in `[Unreleased]`, under Documentation"
+
+[[review]]
+id = "pr-1157"
+what = "#1157 Support ExaModels 0.15 and MadNLP 0.11 — touches Project.toml, docs; not cited in the changelog since `v3.0.1`"
+verdict = "covered"   # covered, added, not-user-facing
+note = "in `[Unreleased]`, under Dependencies"
+
+[[review]]
+id = "compat-ExaModels"
+what = "`[compat]` of `ExaModels`: `0.12` → `0.12, 0.15`"
+verdict = "covered"   # covered, added, not-user-facing
+note = "in `[Unreleased]`, under Dependencies"
