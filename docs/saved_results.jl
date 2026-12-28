@@ -174,12 +174,13 @@ function run_page(name, root, source, format)
         page = Documenter.Page(src, dst, workdir)
         copy!(page.globals.meta, doc.user.meta)
         for node in blocks(page.mdast)
-            stage = is_meta(node) ? Documenter.Expanders.MetaBlocks : runner(node)
+            meta = is_meta(node)      # before the run, which replaces the element
+            stage = meta ? Documenter.Expanders.MetaBlocks : runner(node)
             s = @elapsed Base.invokelatest(
                 Documenter.Selectors.runner, stage, node, page, doc
             )
             isempty(doc.internal.errors) || break
-            is_meta(node) && continue
+            meta && continue
             push!(outputs, node_to_json(node))
             push!(seconds, round(s; digits=2))
         end
@@ -447,7 +448,7 @@ function run_pages(doc, stale, codes, gpu)
     root, source, format = doc.user.root, doc.user.source, doc.user.format
     t0 = time()
     workers = addprocs(n; exeflags=`--project=$(Base.active_project()) --startup-file=no`)
-    done, queue = String[], copy(stale)
+    done, queue, finished = String[], copy(stale), 0
     try
         @sync for w in workers
             @async begin
@@ -478,7 +479,7 @@ function run_pages(doc, stale, codes, gpu)
                         leave_as_draft!(doc.blueprint.pages[name])
                     end
                     mark = isempty(r.errors) ? "✓" : "✗"
-                    k = length(stale) - length(queue)
+                    k = (finished += 1)
                     println(
                         stderr,
                         "  $mark [$k/$(length(stale))] $name  $(r.total) s (process $w, $(r.memory) GB)",
