@@ -9,17 +9,20 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [3.0.2] - 2026-12-28
+
 ### 📚 Documentation
 
 - **Logo in the README**: the README shows the logo of the package, as the READMEs of
   OptimalControlModels.jl and OptimalControlProblems.jl do.
 - **Build of the site**: NonlinearSolveFirstOrder is held at 2.10 in the environment of the
   documentation. With 2.11, the shooting from the middle of the page of tips on flows stalls, and
-  the build fails.
+  the build fails ([#1160](https://github.com/control-toolbox/OptimalControl.jl/pull/1160)).
 
 ### 📦 Dependencies
 
-- **ExaModels 0.15 is supported** alongside 0.12, and with it KernelAbstractions 0.10. For the
+- **ExaModels 0.15 is supported** alongside 0.12, and with it KernelAbstractions 0.10
+  ([#1157](https://github.com/control-toolbox/OptimalControl.jl/pull/1157)). For the
   packages loaded by the user, MadNLP 0.11, MadNLPGPU 0.11 and CUDSS 1 are supported alongside the
   versions already allowed.
 
