@@ -37,7 +37,7 @@ const HELPERS = [SETUP; sort!([
     f in files if endswith(f, ".jl")
 ])]
 const REPOSITORY = "control-toolbox/OptimalControl.jl"
-const GB_PER_WORKER = 3      # measured: 2.9 GB at most without a GPU
+const GB_PER_WORKER = 3      # measured without a GPU: 2.9 GB at most on a cluster, 3.3 GB on GitHub
 
 # ── Blocks of a page ─────────────────────────────────────────────────────────────────────
 
