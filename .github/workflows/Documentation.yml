@@ -10,6 +10,11 @@ on:
       - main
     tags:
       - 'v[0-9]+\.[0-9]+\.[0-9]+'
+  # Every page is run again once a week, on a manual run and on the pull request of a release;
+  # the other builds run the pages whose code has changed and read the saved results of the
+  # others (docs/saved_results.jl, docs/README.md).
+  schedule:
+    - cron: '0 1 * * 1' # every Monday 01:00 UTC
   # run on a tag by ReleaseTag.yml: a tag it creates triggers no push event
   workflow_dispatch:
     inputs:

@@ -249,7 +249,7 @@ tf_nonneg = @def begin
     ẋ(t) == [x₂(t), u(t)]
     tf + 0.5∫(u(t)^2) → min
 end;
-sol_nonneg = solve(tf_nonneg; display=false);
+sol_nonneg = solve(tf_nonneg; grid_size=50, display=false);
 successful(sol_nonneg)
 variable(sol_nonneg)
 ```
