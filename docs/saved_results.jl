@@ -280,9 +280,29 @@ function save(name, saved, store=STORE)
     return nothing
 end
 
+# The output of a command. An error gives what the command says, never the command itself: once
+# it has an `env`, Julia prints it with the whole environment, and the logs are public.
+function output_of(cmd)
+    out, err = IOBuffer(), IOBuffer()
+    process = try
+        run(pipeline(ignorestatus(cmd); stdout=out, stderr=err))
+    catch
+        nothing    # its error, too, holds the command
+    end
+    process === nothing && error("the command could not be started")
+    success(process) || error("exit code $(process.exitcode): $(strip(String(take!(err))))")
+    return String(chomp(String(take!(out))))
+end
+
 # From the root of the repository: `checkout-index` ignores what is above the current folder.
-git(args...; env=[]) =
-    readchomp(pipeline(addenv(`git -C $(dirname(@__DIR__)) $args`, env...); stderr=devnull))
+# On GitHub, the step that adds ct-registry sends every https://github.com/ address to SSH, with
+# a key that cannot write here. The longest `insteadOf` wins: this one keeps the address of this
+# repository as it is, and the push uses the token of the checkout.
+function git(args...; env=[])
+    url = "https://github.com/$REPOSITORY"
+    cmd = `git -C $(dirname(@__DIR__)) -c url.$url.insteadOf=$url $args`
+    return output_of(addenv(cmd, env...))
+end
 
 # Extract the branch in `dir`; returns its commit, or `nothing` if there is no such branch.
 function fetch_branch(dir)
@@ -348,7 +368,7 @@ function publish(names, pages)
                 ]
                 root = git("rev-parse", "--absolute-git-dir")
                 add = `git --git-dir=$root --work-tree=$dir add --all --force .`
-                run(pipeline(setenv(addenv(add, env...); dir); stderr=devnull))
+                output_of(setenv(addenv(add, env...); dir))
                 tree = git("write-tree"; env)
                 message = "Results of the documentation, commit $(this_commit())"
                 commit = git("commit-tree", tree, "-m", message; env)
@@ -358,7 +378,10 @@ function publish(names, pages)
             @info "SavedResults: $(length(names)) page(s) published on `$BRANCH`"
             return nothing
         catch err
-            attempt == 3 && @warn "SavedResults: the results could not be published" err
+            attempt == 3 &&
+                @warn "SavedResults: the results could not be published" reason = sprint(
+                    showerror, err
+                )
         end
     end
     return nothing
