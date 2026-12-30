@@ -284,7 +284,12 @@ end
 # it has an `env`, Julia prints it with the whole environment, and the logs are public.
 function output_of(cmd)
     out, err = IOBuffer(), IOBuffer()
-    process = run(pipeline(ignorestatus(cmd); stdout=out, stderr=err))
+    process = try
+        run(pipeline(ignorestatus(cmd); stdout=out, stderr=err))
+    catch
+        nothing    # its error, too, holds the command
+    end
+    process === nothing && error("the command could not be started")
     success(process) || error("exit code $(process.exitcode): $(strip(String(take!(err))))")
     return String(chomp(String(take!(out))))
 end
