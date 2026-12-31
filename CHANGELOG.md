@@ -9,6 +9,8 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [3.1.0] - 2026-12-31
+
 ### ✨ New Features
 
 - **Quantum optimal control**: the submodule `quOC` computes the controls of a quantum system, for
