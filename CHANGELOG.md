@@ -9,18 +9,24 @@ Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [3.1.0] - 2026-12-31
+
 ### ✨ New Features
 
 - **Quantum optimal control**: the submodule `quOC` computes the controls of a quantum system, for
   a gate or a transfer of state, on CPU and GPU. It is loaded with `using OptimalControl.quOC`, and
   a solver, for instance `using MadNLP`. Its code is in the package CTQuantum, a new dependency.
-  Its documentation is the section "Quantum control" of the site.
+  Its documentation is the section "Quantum control" of the site
+  ([#1159](https://github.com/control-toolbox/OptimalControl.jl/pull/1159)). Both can be used in the
+  same program: after `using OptimalControl`, the names of the submodule are `quOC.@def`,
+  `quOC.control`, ...
 
 ### 📦 Dependencies
 
-- **CTQuantum is a new dependency.** The submodule `quOC` needs KernelAbstractions 0.10, hence
-  ExaModels 0.15, and MadNLP 0.11.0 if MadNLP is loaded: these are the versions that are now
-  installed.
+- **CTQuantum is a new dependency**
+  ([#1159](https://github.com/control-toolbox/OptimalControl.jl/pull/1159)). The submodule `quOC`
+  needs KernelAbstractions 0.10, hence ExaModels 0.15, and MadNLP 0.11.0 if MadNLP is loaded: these
+  are the versions that are now installed.
 
 ### ✅ Compatibility
 
