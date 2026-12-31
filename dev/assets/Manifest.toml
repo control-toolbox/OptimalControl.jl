@@ -372,16 +372,18 @@ weakdeps = ["LinearAlgebra", "SparseArrays", "StaticArrays"]
     CTParserExaModelsStaticArrays = ["LinearAlgebra", "StaticArrays"]
 
 [[deps.CTQuantum]]
-deps = ["ADTypes", "Atomix", "DifferentiationInterface", "FastLapackInterface", "ForwardDiff", "KernelAbstractions", "LinearAlgebra", "NLPModels", "OptimalControlModels", "Random"]
-git-tree-sha1 = "5cca47c2a4e4f030fc37ed995f1739c5eadab503"
+deps = ["ADTypes", "Atomix", "CTBase", "CommonSolve", "DifferentiationInterface", "FastLapackInterface", "ForwardDiff", "KernelAbstractions", "LinearAlgebra", "NLPModels", "OptimalControlModels", "Random"]
+git-tree-sha1 = "b0ac77cc6b4091db473de276bfd8f3680453b1bb"
 uuid = "c102b6d6-c28e-4a60-9c08-64ea04b25675"
-version = "0.1.0"
-weakdeps = ["CUDA", "MadNLP", "Mooncake", "NLPModelsIpopt"]
+version = "0.1.1"
+weakdeps = ["CUDA", "MadNLP", "Makie", "Mooncake", "NLPModelsIpopt", "Plots"]
 
     [deps.CTQuantum.extensions]
     CTQuantumCUDAExt = "CUDA"
     CTQuantumIpoptExt = "NLPModelsIpopt"
     CTQuantumMadNLPExt = "MadNLP"
+    CTQuantumMakieExt = "Makie"
+    CTQuantumPlotsExt = "Plots"
 
 [[deps.CTSolvers]]
 deps = ["CTBase", "CTModels", "CommonSolve", "DocStringExtensions", "KernelAbstractions", "SolverCore"]
@@ -2570,7 +2572,7 @@ version = "0.5.6+0"
 
 [[deps.OptimalControl]]
 deps = ["ADNLPModels", "CTBase", "CTDirect", "CTFlows", "CTLie", "CTModels", "CTParser", "CTQuantum", "CTSolvers", "CommonSolve", "DifferentiationInterface", "DocStringExtensions", "ExaModels", "ForwardDiff", "LinearAlgebra", "RecipesBase", "Reexport"]
-path = "/home/runner/work/OptimalControl.jl/OptimalControl.jl"
+path = "/projects/ctb/gha-runner/_work/OptimalControl.jl/OptimalControl.jl"
 uuid = "5f98b655-cc9a-415a-b60e-744165666948"
 version = "3.0.2"
 
