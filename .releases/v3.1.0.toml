@@ -1,0 +1,56 @@
+# The request of the release of OptimalControl v3.1.0, for the release workflow of CTActions.
+# Written by `release.jl facts`, completed by the agent after the human's validation, checked
+# by `release.jl request` and again by the workflow. The proposal is in .releases/v3.1.0.md.
+
+[release]
+package = "OptimalControl"
+version = "3.1.0"
+kind = "stable"
+mode = "autonomous"            # supervised or autonomous: the human's choice
+requested_by = "jbcaillau"    # the GitHub login of the person who validated the proposal
+reference = "3.0.2"
+base = "fc2f62d9b6a13b806be2fc69af050e24d3373099"
+
+[versions]
+ct_agents = "v0.5.0"
+ct_conventions = "v0.15.0"
+ctactions = "7f5a914"
+
+[facts]
+expected_version = "3.1.0"
+breaking = false
+feature = true
+rel4 = true
+rel7 = 16
+jump = "none"
+labels = ["run breakage", "run breakage applications", "run ci github-runner", "run ci kkt-runner", "run documentation", "documentation push preview"]
+
+[[review]]
+id = "pr-1163"
+what = "#1163 Docs: run only the pages whose code has changed, in parallel — touches docs; not cited in the changelog since `v3.0.2`"
+verdict = "not-user-facing"   # covered, added, not-user-facing
+note = "how the site is built; the pages do not change"
+
+[[review]]
+id = "pr-1167"
+what = "#1167 Docs: publish the results of the pages over HTTPS — touches docs; not cited in the changelog since `v3.0.2`"
+verdict = "not-user-facing"   # covered, added, not-user-facing
+note = "how the site is built; the pages do not change"
+
+[[review]]
+id = "pr-1159"
+what = "#1159 Quantum optimal control: the submodule quOC — touches Project.toml, docs, src; not cited in the changelog since `v3.0.2`"
+verdict = "covered"   # covered, added, not-user-facing
+note = "in `[Unreleased]`, under New Features and Dependencies; its link is added by the request"
+
+[[review]]
+id = "dep-CTQuantum"
+what = "`CTQuantum`: absent → deps"
+verdict = "covered"   # covered, added, not-user-facing
+note = "in `[Unreleased]`, under Dependencies"
+
+[[review]]
+id = "compat-CTQuantum"
+what = "`[compat]` of `CTQuantum`: `none` → `0.1`"
+verdict = "covered"   # covered, added, not-user-facing
+note = "a new dependency, in `[Unreleased]`, under Dependencies"
