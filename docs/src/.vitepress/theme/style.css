@@ -408,6 +408,11 @@ mjx-container svg path {
   object-fit: contain;
   margin: 0;
 }
+/* Quantum gallery (components/QuantumGallery.vue, from CTQuantum): its illustrations have their
+   own dark background, in both themes, so they are not inverted, on the cards and the pages. */
+.oc-card-thumb:has(img[src*="/quantum/gallery/"]) { background: #0b1130; }
+.dark .oc-card-thumb:has(img[src*="/quantum/gallery/"]) { filter: none; }
+.vp-doc img.oc-illustration { display: block; width: 100%; max-width: 640px; margin: 1rem auto 1.5rem; border-radius: 12px; }
 .oc-card-body { padding: 12px 16px 16px; }
 .oc-card-title { font-weight: 600; line-height: 1.4; }
 .vp-doc .oc-card-story,

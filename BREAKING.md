@@ -5,7 +5,9 @@ record; this file never duplicates a release's own compat table, only what a cal
 change or be aware of.
 
 - [From v2.0 to v3.0](#from-v20-to-v30)
-- [Non-breaking note (3.0.1)](#non-breaking-note-unreleased)
+- [Non-breaking note (Unreleased)](#non-breaking-note-unreleased)
+- [Non-breaking note (3.0.2)](#non-breaking-note-302)
+- [Non-breaking note (3.0.1)](#non-breaking-note-301)
 - [3.0.0-beta](#300-beta---2026-12-03)
 - [Non-breaking notes (2.2.1-beta)](#non-breaking-notes-221-beta)
 - [Non-breaking notes (2.2.0-beta)](#non-breaking-notes-220-beta)
@@ -13,6 +15,13 @@ change or be aware of.
 - [Breaking changes: v1.x → v2.0](#breaking-changes-v1x--v20)
 
 ---
+
+## Non-breaking note (Unreleased)
+
+No breaking changes. `using OptimalControl` exports one more name, `quOC`, the submodule for quantum
+optimal control. Its dependency CTQuantum needs KernelAbstractions 0.10, hence ExaModels 0.15, and
+MadNLP 0.11: an environment that holds ExaModels 0.12 or MadNLP 0.10 keeps the previous version of
+OptimalControl.
 
 ## Non-breaking note (3.0.2)
 

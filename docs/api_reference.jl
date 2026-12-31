@@ -439,7 +439,7 @@ const _COVERED_BARE_NAMES = let
 end
 
 let
-    exported = Set(setdiff(names(OptimalControl), (:OptimalControl,)))
+    exported = Set(setdiff(names(OptimalControl), (:OptimalControl, :quOC)))   # quOC has its own pages
     covered = _COVERED_BARE_NAMES
     missing_syms = setdiff(exported, covered)
     # `qualified` intentionally lists names not in `names(OptimalControl)`
@@ -492,11 +492,12 @@ const MODULE_ROLES = [
     :Reexport => "builds the exported names",
 ]
 
-# The package modules bound in OptimalControl: top-level modules other than Julia's own.
+# The package modules bound in OptimalControl: top-level modules other than Julia's own, and
+# than the submodule quOC, which is exported.
 function _bound_package_modules()
     ns = names(OptimalControl; all=true, imported=true, usings=true)
     return sort!([
-        n for n in ns if n !== :OptimalControl &&
+        n for n in ns if n ∉ (:OptimalControl, :quOC) &&
             isdefined(OptimalControl, n) &&
             (m = getglobal(OptimalControl, n)) isa Module &&
             Base.moduleroot(m) === m &&
@@ -593,7 +594,8 @@ its documentation.
   the user's session. The exceptions are rarely written, only to check what a call
   raised, and the types mostly appear in signatures. Writing `OptimalControl.Ipopt()`
   says where the name comes from.
-- *Internal*: no module name is exported. `@def`, `@init` and `@Lie` work after
+- *Internal*: no module name is exported, except that of the submodule `quOC`, for
+  [quantum control](@ref quoc-tutorial). `@def`, `@init` and `@Lie` work after
   `import OptimalControl` alone, so a user never needs `CTModels` or `CTBase` in scope.""",
         )
         println(io)
@@ -661,8 +663,8 @@ function _generate_theme_page(docs_src, theme)
             println(io)
             println(
                 io,
-                "No module name is exported: `using OptimalControl` brings none of the " *
-                "packages it builds on into scope, and `@def`, `@init` and `@Lie` work " *
+                "No module name is exported, except that of the submodule `quOC`: " *
+                "`using OptimalControl` brings none of the packages it builds on into scope, and `@def`, `@init` and `@Lie` work " *
                 "after `import OptimalControl` alone. See [Ecosystem](@ref api-ecosystem) " *
                 "for what each package is for.",
             )

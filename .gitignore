@@ -27,6 +27,10 @@ docs/build/
 docs/site/
 # docs/src/public/ is populated by docs/make.jl (TOML snapshots + logo) for VitePress
 docs/src/public/
+# the pages of the submodule quOC are written by docs/make.jl, from the package CTQuantum
+docs/src/quantum/
+docs/src/components/QuantumGallery.vue
+docs/src/components/quantum-examples.ts
 # the dark logos are generated from the light ones by docs/make.jl
 docs/src/assets/logo-dark.svg
 docs/src/assets/logo-small-dark.svg

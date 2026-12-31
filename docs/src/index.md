@@ -40,6 +40,9 @@ features:
   - title: Geometry
     details: Lifts, Lie and Poisson brackets and the <code>@Lie</code> macro, to compute singular controls.
     link: /geometry/overview
+  - title: Quantum control
+    details: The submodule quOC computes the controls of a quantum system, for a gate or a transfer of state, on CPU and GPU.
+    link: /quantum/getting-started/tutorial
   - title: An ecosystem
     details: Part of control-toolbox, with a modeller and a collection of problems, next to tutorials, benchmarks and applications.
     link: /#home-beyond
@@ -98,6 +101,7 @@ The sections below follow the sidebar.
 | [Results](@ref results-solution) | Read a [`Solution`](@ref results-solution) — trajectories, costate, duals, status — plot it with [Plots](@ref results-plot) or [Makie](@ref results-plot-makie), [save and reload it](@ref results-save-load). |
 | [Flows (indirect)](@ref flows-overview) | Hamiltonian flows [from a problem](@ref flows-from-ocp) or [from Hamiltonians](@ref flows-from-hamiltonians), [shooting](@ref flows-shooting), [multi-phase flows](@ref flows-multi-phase) and [constrained arcs](@ref flows-constrained-arcs), plain [simulation](@ref flows-simulation) of a controlled system, and the [accessors](@ref flows-accessors) of a flow. |
 | [Geometry](@ref geometry-overview) | The [lift](@ref geometry-lift), [Lie derivatives and brackets](@ref geometry-ad), [Poisson brackets](@ref geometry-poisson) and the [`@Lie` macro](@ref geometry-lie-macro), used to compute singular controls; their [AD backend](@ref geometry-ad-backend). |
+| [Quantum control](@ref quoc-tutorial) | The submodule quOC, loaded with `using OptimalControl.quOC`: a [first gate](@ref quoc-tutorial), an [example gallery](@ref quoc-examples-gallery), how to [define a problem](@ref quoc-problem) (sites, operators, Hamiltonian, constraints), [solve](@ref quoc-solve-overview) it on CPU or [GPU](@ref quoc-solve-gpu), and [what to do when a solve fails](@ref quoc-solve-failures). |
 | [Reference](@ref api-levels) | The [API reference](@ref api-levels), from its three levels of access to each re-exported symbol by theme; the [errors](@ref errors) OptimalControl raises; [migrating from v2.0](@ref migration); [about](@ref about) the package — motivation, contributing, testing, and the environment of this site. |
 
 ## [Beyond this site](@id home-beyond)

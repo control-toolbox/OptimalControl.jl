@@ -4,6 +4,7 @@
 # Regression guard for the ct-conventions rules "using, never import" (`MOD3`) and
 # "qualified external imports" (`MOD4`): flags any tracked `.jl` or `.md` file that
 # uses the `import` keyword, or the dotted form `using Pkg.Sub` (write `using Pkg: Sub`).
+# `using OptimalControl.quOC` is allowed: it is how a user loads the submodule quOC.
 # Each violation is reported with its file, line and text (#831).
 
 module TestNoImport
@@ -15,6 +16,7 @@ const SHOWTIMING = isdefined(Main, :TestOptions) ? Main.TestOptions.SHOWTIMING :
 
 const IMPORT_RE = r"^\s*import\b"
 const DOTTED_USING_RE = r"^\s*using\s+[A-Za-z_]\w*\.[A-Za-z_]"
+const QUOC_RE = r"^\s*using\s+OptimalControl\.quOC\b"
 
 # `src/imports/` builds the API of OptimalControl: `@reexport import Pkg: sym` for the
 # exported names and `import Pkg.Sub: sym` for the names reached as `OptimalControl.X`.
@@ -28,7 +30,7 @@ function _violations(text::AbstractString; check_import::Bool=true)
         if check_import && occursin(IMPORT_RE, line)
             push!(found, (n, "`import`", strip(line)))
         end
-        if occursin(DOTTED_USING_RE, line)
+        if occursin(DOTTED_USING_RE, line) && !occursin(QUOC_RE, line)
             push!(found, (n, "dotted `using`", strip(line)))
         end
     end
@@ -52,6 +54,8 @@ function test_no_import()
             Test.@test length(_violations("using Pkg.Sub")) == 1
             Test.@test length(_violations("using Pkg.Sub: f")) == 1
             Test.@test isempty(_violations("using Pkg: Pkg"))
+            Test.@test isempty(_violations("using OptimalControl.quOC, MadNLP"))
+            Test.@test length(_violations("using OptimalControl.quOCs")) == 1
             Test.@test isempty(_violations("using Pkg: Sub"))
             Test.@test isempty(_violations("using .TestProblems: TestProblems"))
             Test.@test isempty(_violations("using ..Sibling: f"))

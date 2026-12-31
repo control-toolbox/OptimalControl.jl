@@ -63,14 +63,16 @@ trigger labels are described in
 - **English everywhere** — code, docs, commits, issues, PRs (`GEN1`).
 - **Exports a curated public API** — unlike sibling packages (`MOD8`: no top-level
   exports), OptimalControl is the ecosystem's DSL entry point: it re-exports selected
-  symbols from CTBase, CTModels, CTLie, CTDirect, CTSolvers, CTFlows.
+  symbols from CTBase, CTModels, CTLie, CTDirect, CTSolvers, CTFlows. The only module name
+  exported is `quOC`, the submodule for quantum control (package CTQuantum).
 - **`src/imports/*.jl` uses `import`** — the one place it is intentional in this
   ecosystem (an exemption from `MOD3`). That folder builds the two public levels of the
   API (see the API levels page of the docs): `@reexport import Pkg: sym` for the exported
   names, and `import Pkg.Sub: sym` for the names reached as `OptimalControl.X` (strategies,
   types, exceptions), which no `using` form can bind without the dotted path forbidden by
   `MOD4`. Everywhere else, qualified `using` only (`using Pkg: Pkg`, `MOD4`); the guard
-  `test/suite/meta/test_no_import.jl` checks it.
+  `test/suite/meta/test_no_import.jl` checks it. One exception to `MOD4`:
+  `using OptimalControl.quOC`, the way a user loads the submodule for quantum control.
 - **Fake types at module top-level** — never inside test functions (`TST3`).
 - **Structured errors** — seven typed exceptions; pick by the choice rule (`EXC1`).
 - **Type stability enforced** — hot paths `@inferred`-clean, verified with JET (`TYP8`, `PERF1`–`PERF5`).

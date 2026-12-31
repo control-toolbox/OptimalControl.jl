@@ -14,6 +14,7 @@ import AuthorBadge from '@/AuthorBadge.vue'
 import Authors from '@/Authors.vue'
 import SidebarDrawerToggle from '@/SidebarDrawerToggle.vue'
 import ExamplesGallery from '@/ExamplesGallery.vue'
+import QuantumGallery from '@/QuantumGallery.vue'
 import ExampleFacts from '@/ExampleFacts.vue'
 import ExampleNav from '@/ExampleNav.vue'
 // __DV_PLUGIN_COMPONENT_IMPORTS__
@@ -65,6 +66,7 @@ export const Theme: ThemeConfig = {
     app.component('AuthorBadge', AuthorBadge)
     app.component('Authors', Authors)
     app.component('ExamplesGallery', ExamplesGallery)
+    app.component('QuantumGallery', QuantumGallery)
     app.component('ExampleFacts', ExampleFacts)
     app.component('ExampleNav', ExampleNav)
 

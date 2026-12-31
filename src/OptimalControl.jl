@@ -15,6 +15,7 @@ the complete workflow from problem definition to solution.
 - **Multiple solvers**: Ipopt, MadNLP, Uno, MadNCL, Knitro with CPU/GPU support
 - **Automatic component completion**: Partial specifications are completed intelligently
 - **Option routing**: Strategy-specific options are routed to the appropriate components
+- **Quantum optimal control**: the submodule `quOC`, loaded with `using OptimalControl.quOC`
 
 # Usage
 
@@ -65,7 +66,7 @@ using CTFlows: CTFlows
 # Imports
 #
 # Order follows the dependency graph: CTBase, then CTModels / CTLie, then
-# CTSolvers, then CTFlows, then CTDirect / CTParser.
+# CTSolvers, then CTFlows, then CTDirect / CTParser. CTQuantum needs CTBase only.
 include(joinpath(@__DIR__, "imports", "ctbase.jl"))
 include(joinpath(@__DIR__, "imports", "ctmodels.jl"))
 include(joinpath(@__DIR__, "imports", "ctlie.jl"))
@@ -73,6 +74,7 @@ include(joinpath(@__DIR__, "imports", "ctsolvers.jl"))
 include(joinpath(@__DIR__, "imports", "ctflows.jl"))
 include(joinpath(@__DIR__, "imports", "ctdirect.jl"))
 include(joinpath(@__DIR__, "imports", "ctparser.jl"))
+include(joinpath(@__DIR__, "imports", "ctquantum.jl"))
 
 # Extension triggers — a `[deps]` entry arms nothing, the load is what counts.
 include(joinpath(@__DIR__, "imports", "adnlpmodels.jl"))
