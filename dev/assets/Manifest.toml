@@ -2,7 +2,7 @@
 
 julia_version = "1.12.7"
 manifest_format = "2.0"
-project_hash = "024bb7aee8cca10f0e0ee12e73d541bbc2d4224f"
+project_hash = "b8397b5bf15c3c50ec67c4b2dfdf10d641acd161"
 
 [[deps.ADNLPModels]]
 deps = ["ADTypes", "DifferentiationInterface", "ForwardDiff", "LinearAlgebra", "NLPModels", "ReverseDiff", "SparseArrays", "SparseConnectivityTracer", "SparseMatrixColorings"]
@@ -370,6 +370,18 @@ weakdeps = ["LinearAlgebra", "SparseArrays", "StaticArrays"]
     CTParserExaModels = "LinearAlgebra"
     CTParserExaModelsSparseArrays = ["LinearAlgebra", "SparseArrays"]
     CTParserExaModelsStaticArrays = ["LinearAlgebra", "StaticArrays"]
+
+[[deps.CTQuantum]]
+deps = ["ADTypes", "Atomix", "DifferentiationInterface", "FastLapackInterface", "ForwardDiff", "KernelAbstractions", "LinearAlgebra", "NLPModels", "OptimalControlModels", "Random"]
+git-tree-sha1 = "5cca47c2a4e4f030fc37ed995f1739c5eadab503"
+uuid = "c102b6d6-c28e-4a60-9c08-64ea04b25675"
+version = "0.1.0"
+weakdeps = ["CUDA", "MadNLP", "Mooncake", "NLPModelsIpopt"]
+
+    [deps.CTQuantum.extensions]
+    CTQuantumCUDAExt = "CUDA"
+    CTQuantumIpoptExt = "NLPModelsIpopt"
+    CTQuantumMadNLPExt = "MadNLP"
 
 [[deps.CTSolvers]]
 deps = ["CTBase", "CTModels", "CommonSolve", "DocStringExtensions", "KernelAbstractions", "SolverCore"]
@@ -1022,6 +1034,12 @@ version = "0.4.20"
     RecipesBase = "3cdcf5f2-1ef4-517c-9805-6587b60abb01"
     SymbolicUtils = "d1185830-fcd6-423d-90d6-eec64667417b"
     Symbolics = "0c5d862f-8b57-4792-8d23-62f2024744c7"
+
+[[deps.FastLapackInterface]]
+deps = ["LinearAlgebra"]
+git-tree-sha1 = "438747a277cff4b11f93358d8376eeec8db0fed2"
+uuid = "29a986be-02c6-4525-aec4-84b980013641"
+version = "2.1.1"
 
 [[deps.FastPower]]
 deps = ["PrecompileTools"]
@@ -1941,9 +1959,9 @@ version = "2.14.4"
 
 [[deps.LinearSolve]]
 deps = ["AMD", "Accessors", "ArrayInterface", "ConcreteStructs", "DocStringExtensions", "EnumX", "GPUArraysCore", "InteractiveUtils", "Krylov", "LHLFactorization", "Libdl", "LinearAlgebra", "MKL_jll", "Markdown", "OpenBLAS_jll", "PrecompileTools", "Preferences", "PureKLU", "RecursiveArrayTools", "Reexport", "SciMLBase", "SciMLLogging", "SciMLOperators", "SciMLStructures", "SparseArrays", "SparseColumnPivotedQR", "SpecializedDeepcopy", "StaticArrays", "StaticArraysCore"]
-git-tree-sha1 = "09a66e819d1cd7e5290d39dd693512363895a975"
+git-tree-sha1 = "f7d82428e6c2260aaceff9d7397e0bdd1b999e5a"
 uuid = "7ed4a6bd-45f5-4d41-b270-4a48e9bafcae"
-version = "5.26.14"
+version = "5.26.15"
 
     [deps.LinearSolve.extensions]
     LinearSolveAMDGPUExt = "AMDGPU"
@@ -2551,10 +2569,16 @@ uuid = "efe28fd5-8261-553b-a9e1-b2916fc3738e"
 version = "0.5.6+0"
 
 [[deps.OptimalControl]]
-deps = ["ADNLPModels", "CTBase", "CTDirect", "CTFlows", "CTLie", "CTModels", "CTParser", "CTSolvers", "CommonSolve", "DifferentiationInterface", "DocStringExtensions", "ExaModels", "ForwardDiff", "LinearAlgebra", "RecipesBase", "Reexport"]
-path = "/projects/ctb/gha-runner/_work/OptimalControl.jl/OptimalControl.jl"
+deps = ["ADNLPModels", "CTBase", "CTDirect", "CTFlows", "CTLie", "CTModels", "CTParser", "CTQuantum", "CTSolvers", "CommonSolve", "DifferentiationInterface", "DocStringExtensions", "ExaModels", "ForwardDiff", "LinearAlgebra", "RecipesBase", "Reexport"]
+path = "/home/runner/work/OptimalControl.jl/OptimalControl.jl"
 uuid = "5f98b655-cc9a-415a-b60e-744165666948"
 version = "3.0.2"
+
+[[deps.OptimalControlModels]]
+deps = ["CTBase", "Compat", "DocStringExtensions", "LinearAlgebra", "Logging", "OrderedCollections", "PrecompileTools", "Unicode"]
+git-tree-sha1 = "9d8a025db5704174253cf64be705fb54986fc20e"
+uuid = "52a8b12f-c57c-45e4-b824-48f740bed6d1"
+version = "0.4.0"
 
 [[deps.Opus_jll]]
 deps = ["Artifacts", "JLLWrappers", "Libdl"]
@@ -3192,9 +3216,9 @@ weakdeps = ["Tracy"]
 
 [[deps.SciMLOperators]]
 deps = ["Accessors", "Adapt", "ArrayInterface", "DocStringExtensions", "LinearAlgebra", "PrecompileTools", "SciMLPublic"]
-git-tree-sha1 = "dea717be0eb06681f75eada4217fbaaed9f276b8"
+git-tree-sha1 = "6c4ed4c4d1e6740186a6c75b949d90d8bb25a287"
 uuid = "c0aeaf25-5076-4817-a8d5-81caf7dfa961"
-version = "1.32.1"
+version = "1.32.2"
 
     [deps.SciMLOperators.extensions]
     SciMLOperatorsDifferentiationInterfaceExt = ["ADTypes", "DifferentiationInterface"]
