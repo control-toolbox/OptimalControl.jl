@@ -66,7 +66,7 @@ using CTFlows: CTFlows
 # Imports
 #
 # Order follows the dependency graph: CTBase, then CTModels / CTLie, then
-# CTSolvers, then CTFlows, then CTDirect / CTParser. CTQuantum depends on none of them.
+# CTSolvers, then CTFlows, then CTDirect / CTParser. CTQuantum needs CTBase only.
 include(joinpath(@__DIR__, "imports", "ctbase.jl"))
 include(joinpath(@__DIR__, "imports", "ctmodels.jl"))
 include(joinpath(@__DIR__, "imports", "ctlie.jl"))
