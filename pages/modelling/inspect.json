@@ -1,0 +1,782 @@
+{
+ "block_seconds": [
+  0.0,
+  0.49,
+  0.73,
+  0.63,
+  0.02,
+  0.03,
+  0.01,
+  0.03,
+  0.02,
+  0.0,
+  0.0,
+  0.13,
+  0.25,
+  0.01,
+  0.03,
+  0.03,
+  0.0,
+  0.03,
+  0.03,
+  0.0,
+  0.0,
+  0.05,
+  0.01,
+  0.0,
+  0.01,
+  0.01,
+  0.0,
+  0.35,
+  0.27,
+  0.13,
+  0.19,
+  0.15,
+  0.24,
+  0.05,
+  0.03,
+  0.0,
+  0.18,
+  0.18,
+  0.31,
+  0.0
+ ],
+ "commit": "66f1ddaa9",
+ "date": "2027-01-01T07:12:36.747",
+ "files": {},
+ "gpu": false,
+ "julia": "1.12.7",
+ "key": "e5d374bb762142424dc6263d34476bee18446744922e98844a582b3132059318",
+ "manifest": "40b75d2c55c5",
+ "outputs": [
+  {
+   "children": [
+    {
+     "code": "using OptimalControl",
+     "info": "julia"
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "ocp = @def begin\n    t ∈ [0, 1], time\n    x = (q, v) ∈ R², state\n    u ∈ R, control\n    x(0) == [-1, 0]\n    x(1) == [0, 0]\n    ẋ(t)  == [v(t), u(t)]\n    0.5∫( u(t)^2 ) → min\nend\nocp",
+     "info": "julia"
+    },
+    {
+     "output": {
+      "text/plain": "\u001b[1mAbstract definition:\n\n\u001b[0m    t ∈ [0, 1], time\n    x = ((q, v) ∈ R², state)\n    u ∈ R, control\n    x(0) == [-1, 0]\n    x(1) == [0, 0]\n    ẋ(t) == [v(t), u(t)]\n    0.5 * ∫(u(t) ^ 2) → min\n\n\u001b[1mThe (autonomous) optimal control problem is of the form:\n\u001b[0m\n\u001b[33m    minimize  \u001b[0mJ(x, u) = ∫ f⁰(x(t), u(t)) dt, over [0, 1]\n\n\u001b[33m    subject to\n\u001b[0m\n        ẋ(t) = f(x(t), u(t)), t in [0, 1] a.e.,\n\n        ϕ₋ ≤ ϕ(x(0), x(1)) ≤ ϕ₊, \n\n    where x(t) = (q(t), v(t)) ∈ R² and u(t) ∈ R.\n"
+     }
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "ocp = @def begin\n    v = (w, tf) ∈ R²,   variable\n    s ∈ [0, tf],        time\n    q = (x, y) ∈ R²,    state\n    u ∈ R,              control\n    0 ≤ tf ≤ 2,         (1)\n    u(s) ≥ 0,           (cons_u)\n    x(s) + u(s) ≤ 10,   (cons_mixed)\n    0 ≤ y(s) ≤ 4,       (cons_state)\n    w == 0\n    x(0) == -1\n    y(0) - tf == 0,     (cons_bound)\n    q(tf) == [0, 0]\n    q̇(s) == [y(s)+w, u(s)]\n    0.5∫( u(s)^2 ) → min\nend",
+     "info": "julia"
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "tm = times(ocp)",
+     "info": "julia"
+    },
+    {
+     "output": {
+      "text/plain": "\u001b[1;34mTimesModel\u001b[0m\n\u001b[2m├─ \u001b[0m\u001b[90minitial\u001b[0m: \u001b[1;34mFixedTimeModel\u001b[0m(\u001b[90mname\u001b[0m=\u001b[32m0\u001b[0m, \u001b[90mtime\u001b[0m=\u001b[32m0\u001b[0m)\n\u001b[2m├─ \u001b[0m\u001b[90mfinal\u001b[0m: \u001b[1;34mFreeTimeModel\u001b[0m(\u001b[90mname\u001b[0m=\u001b[32mtf\u001b[0m, \u001b[90mindex\u001b[0m=\u001b[32m2\u001b[0m)\n\u001b[2m└─ \u001b[0m\u001b[90mtime_name\u001b[0m: \u001b[32ms\u001b[0m"
+     }
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> initial_time(tm)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "0",
+     "info": "documenter-ansi"
+    },
+    {
+     "code": "julia> final_time(tm, [1, 2])   # w = 1, tf = 2",
+     "info": "julia-repl"
+    },
+    {
+     "code": "2",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> initial_time(ocp)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "0",
+     "info": "documenter-ansi"
+    },
+    {
+     "code": "julia> final_time(ocp, [1, 2])   # w = 1, tf = 2",
+     "info": "julia-repl"
+    },
+    {
+     "code": "2",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> final_time(ocp)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "ERROR: \u001b[31mPreconditionError\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mCannot get final time with this function\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mReason \u001b[0m  The final time is free (part of the variable)\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mContext\u001b[0m  final_time accessor\n\u001b[2m│\u001b[0m  \u001b[1mHint   \u001b[0m  \u001b[32mThe final time is free; use final_time(ocp, v) with a value v of the variable\u001b[0m\n\u001b[2m└─\u001b[0m",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> time_name(ocp)           # \"s\"",
+     "info": "julia-repl"
+    },
+    {
+     "code": "\"s\"",
+     "info": "documenter-ansi"
+    },
+    {
+     "code": "julia> initial_time_name(ocp)   # \"0\" — fixed",
+     "info": "julia-repl"
+    },
+    {
+     "code": "\"0\"",
+     "info": "documenter-ansi"
+    },
+    {
+     "code": "julia> final_time_name(ocp)     # \"tf\" — a variable",
+     "info": "julia-repl"
+    },
+    {
+     "code": "\"tf\"",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> index(tm.final)   # tf is the 2nd component of v = (w, tf)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "2",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> has_fixed_initial_time(ocp)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "true",
+     "info": "documenter-ansi"
+    },
+    {
+     "code": "julia> has_free_initial_time(ocp)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "false",
+     "info": "documenter-ansi"
+    },
+    {
+     "code": "julia> has_fixed_final_time(ocp)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "false",
+     "info": "documenter-ansi"
+    },
+    {
+     "code": "julia> has_free_final_time(ocp)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "true",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> is_autonomous(ocp)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "true",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> state_name(ocp)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "\"q\"",
+     "info": "documenter-ansi"
+    },
+    {
+     "code": "julia> state_dimension(ocp)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "2",
+     "info": "documenter-ansi"
+    },
+    {
+     "code": "julia> state_components(ocp)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "2-element Vector{String}:\n \"x\"\n \"y\"",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> state_constraints_box(ocp)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "([0.0], [2], [4.0], [:cons_state], [[:cons_state]])",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> dim_state_constraints_box(ocp)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "1",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> control_name(ocp)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "\"u\"",
+     "info": "documenter-ansi"
+    },
+    {
+     "code": "julia> control_dimension(ocp)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "1",
+     "info": "documenter-ansi"
+    },
+    {
+     "code": "julia> control_components(ocp)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "1-element Vector{String}:\n \"u\"",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> control_constraints_box(ocp)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "([0.0], [1], [Inf], [:cons_u], [[:cons_u]])",
+     "info": "documenter-ansi"
+    },
+    {
+     "code": "julia> dim_control_constraints_box(ocp)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "1",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> has_control(ocp)  # true if the problem has a control input",
+     "info": "julia-repl"
+    },
+    {
+     "code": "true",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> variable_name(ocp)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "\"v\"",
+     "info": "documenter-ansi"
+    },
+    {
+     "code": "julia> variable_dimension(ocp)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "2",
+     "info": "documenter-ansi"
+    },
+    {
+     "code": "julia> variable_components(ocp)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "2-element Vector{String}:\n \"w\"\n \"tf\"",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> variable_constraints_box(ocp)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "([0.0, 0.0], [1, 2], [0.0, 2.0], [Symbol(\"label##7644\"), :eq1], [[Symbol(\"label##7644\")], [:eq1]])",
+     "info": "documenter-ansi"
+    },
+    {
+     "code": "julia> dim_variable_constraints_box(ocp)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "2",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> has_variable(ocp)  # true if the problem has optimisation variables",
+     "info": "julia-repl"
+    },
+    {
+     "code": "true",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "s1 = 0.5; q1 = [0.0, 1.0]; u1 = 2.0; v1 = [1.0, 2.0]   # values at which to evaluate\ndq = similar(q1)",
+     "info": "julia"
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> f! = dynamics(ocp)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "#dynamics!##7676 (generic function with 1 method)",
+     "info": "documenter-ansi"
+    },
+    {
+     "code": "julia> f!(dq, s1, q1, u1, v1)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> dq  # the state derivative q̇",
+     "info": "julia-repl"
+    },
+    {
+     "code": "2-element Vector{Float64}:\n 2.0\n 2.0",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> criterion(ocp)  # :min or :max",
+     "info": "julia-repl"
+    },
+    {
+     "code": ":min",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> has_mayer_cost(ocp)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "false",
+     "info": "documenter-ansi"
+    },
+    {
+     "code": "julia> has_lagrange_cost(ocp)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "true",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> mayer(ocp)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "ERROR: \u001b[31mPreconditionError\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mCannot access Mayer cost\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mReason \u001b[0m  This OCP has no Mayer objective defined\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mContext\u001b[0m  mayer accessor\n\u001b[2m│\u001b[0m  \u001b[1mHint   \u001b[0m  \u001b[32mThis problem has no Mayer cost (check with has_mayer_cost(ocp))\u001b[0m\n\u001b[2m└─\u001b[0m",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> f⁰ = lagrange(ocp)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "#lagrange##7685 (generic function with 1 method)",
+     "info": "documenter-ansi"
+    },
+    {
+     "code": "julia> f⁰(s1, q1, u1, v1)  # the integrand value",
+     "info": "julia-repl"
+    },
+    {
+     "code": "2.0",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "x0 = [0, 1]; xf = [2, 3]; v1 = [1, 4]        # boundary values and variable\ns1 = 0.5; q1 = [1.0, 2.0]; u1 = 3.0          # time, state and control values",
+     "info": "julia"
+    },
+    {
+     "output": {
+      "text/plain": "3.0"
+     }
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> (type, f, lb, ub) = constraint(ocp, :eq1)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "(:variable, \u001b[1;34mBoxProjection\u001b[0m{\u001b[33m:variable\u001b[0m}(\u001b[32m2\u001b[0m), 0.0, 2.0)",
+     "info": "documenter-ansi"
+    },
+    {
+     "code": "julia> f(x0, xf, v1)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "4",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> (type, f, lb, ub) = constraint(ocp, :cons_bound)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "(:boundary, \u001b[1;34mSubBoundaryConstraint\u001b[0m(n=\u001b[35m4\u001b[0m, indices=\u001b[32m2\u001b[0m), 0.0, 0.0)",
+     "info": "documenter-ansi"
+    },
+    {
+     "code": "julia> f(x0, xf, v1)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "-3.0",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> (type, f, lb, ub) = constraint(ocp, :cons_u)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "(:control, \u001b[1;34mBoxProjection\u001b[0m{\u001b[33m:control\u001b[0m}(\u001b[32m1\u001b[0m), 0.0, Inf)",
+     "info": "documenter-ansi"
+    },
+    {
+     "code": "julia> f(s1, q1, u1, v1)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "3.0",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> (type, f, lb, ub) = constraint(ocp, :cons_mixed)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "(:path, \u001b[1;34mSubPathConstraint\u001b[0m(n=\u001b[35m1\u001b[0m, indices=\u001b[32m1\u001b[0m), -Inf, 10.0)",
+     "info": "documenter-ansi"
+    },
+    {
+     "code": "julia> f(s1, q1, u1, v1)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "4.0",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> constraints(ocp)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "\u001b[1;34mConstraintsModel\u001b[0m\n\u001b[2m├─ \u001b[0m\u001b[90mpath nonlinear\u001b[0m: \u001b[35m4\u001b[0m\n\u001b[2m├─ \u001b[0m\u001b[90mboundary nonlinear\u001b[0m: \u001b[35m4\u001b[0m\n\u001b[2m├─ \u001b[0m\u001b[90mstate box\u001b[0m: \u001b[35m5\u001b[0m\n\u001b[2m├─ \u001b[0m\u001b[90mcontrol box\u001b[0m: \u001b[35m5\u001b[0m\n\u001b[2m└─ \u001b[0m\u001b[90mvariable box\u001b[0m: \u001b[35m5\u001b[0m",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> path_constraints_nl(ocp)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "([-Inf], \u001b[1;34mCompositeConstraint\u001b[0m{\u001b[33m:path\u001b[0m}(n=\u001b[35m1\u001b[0m, dims=\u001b[32m[1]\u001b[0m), [10.0], [:cons_mixed])",
+     "info": "documenter-ansi"
+    },
+    {
+     "code": "julia> boundary_constraints_nl(ocp)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "([-1.0, 0.0, 0.0, 0.0], \u001b[1;34mCompositeConstraint\u001b[0m{\u001b[33m:boundary\u001b[0m}(n=\u001b[35m3\u001b[0m, dims=\u001b[32m[1, 1, 2]\u001b[0m), [-1.0, 0.0, 0.0, 0.0], [Symbol(\"label##7648\"), :cons_bound, Symbol(\"label##7663\"), Symbol(\"label##7663\")])",
+     "info": "documenter-ansi"
+    },
+    {
+     "code": "julia> dim_path_constraints_nl(ocp)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "1",
+     "info": "documenter-ansi"
+    },
+    {
+     "code": "julia> dim_boundary_constraints_nl(ocp)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "4",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> definition(ocp)  # the definition recorded by @def",
+     "info": "julia-repl"
+    },
+    {
+     "code": "\u001b[1mAbstract definition:\n\n\u001b[0m    v = ((w, tf) ∈ R², variable)\n    s ∈ [0, tf], time\n    q = ((x, y) ∈ R², state)\n    u ∈ R, control\n    0 ≤ tf ≤ 2, 1\n    u(s) ≥ 0, cons_u\n    x(s) + u(s) ≤ 10, cons_mixed\n    0 ≤ y(s) ≤ 4, cons_state\n    w == 0\n    x(0) == -1\n    y(0) - tf == 0, cons_bound\n    q(tf) == [0, 0]\n    q̇(s) == [y(s) + w, u(s)]\n    0.5 * ∫(u(s) ^ 2) → min",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> expr = expression(ocp)  # the Expr from the definition",
+     "info": "julia-repl"
+    },
+    {
+     "code": "quote\n    \u001b[90m#= inspect.md:46 =#\u001b[39m\n    v = ((w, tf) ∈ R², variable)\n    \u001b[90m#= inspect.md:47 =#\u001b[39m\n    (s ∈ [0, tf], time)\n    \u001b[90m#= inspect.md:48 =#\u001b[39m\n    q = ((x, y) ∈ R², state)\n    \u001b[90m#= inspect.md:49 =#\u001b[39m\n    (u ∈ R, control)\n    \u001b[90m#= inspect.md:50 =#\u001b[39m\n    (0 ≤ tf ≤ 2, 1)\n    \u001b[90m#= inspect.md:51 =#\u001b[39m\n    (u(s) ≥ 0, cons_u)\n    \u001b[90m#= inspect.md:52 =#\u001b[39m\n    (x(s) + u(s) ≤ 10, cons_mixed)\n    \u001b[90m#= inspect.md:53 =#\u001b[39m\n    (0 ≤ y(s) ≤ 4, cons_state)\n    \u001b[90m#= inspect.md:54 =#\u001b[39m\n    w == 0\n    \u001b[90m#= inspect.md:55 =#\u001b[39m\n    x(0) == -1\n    \u001b[90m#= inspect.md:56 =#\u001b[39m\n    (y(0) - tf == 0, cons_bound)\n    \u001b[90m#= inspect.md:57 =#\u001b[39m\n    q(tf) == [0, 0]\n    \u001b[90m#= inspect.md:58 =#\u001b[39m\n    q̇(s) == [y(s) + w, u(s)]\n    \u001b[90m#= inspect.md:59 =#\u001b[39m\n    0.5 * ∫(u(s) ^ 2) → min\nend",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> has_abstract_definition(ocp)  # false for a functional-API model",
+     "info": "julia-repl"
+    },
+    {
+     "code": "true",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> ocp_auto = @def begin\n           t ∈ [ 0, 1 ], time\n           x ∈ R, state\n           u ∈ R, control\n           ẋ(t)  == u(t)\n           x(1) + 0.5∫( u(t)^2 ) → min\n       end;",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> is_autonomous(ocp_auto)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "true",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> ocp_dyn = @def begin\n           t ∈ [ 0, 1 ], time\n           x ∈ R, state\n           u ∈ R, control\n           ẋ(t)  == u(t) + t                  # explicit dependence on t\n           x(1) + 0.5∫( u(t)^2 ) → min\n       end;",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> is_autonomous(ocp_dyn)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "false",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> ocp_path = @def begin\n           t ∈ [ 0, 1 ], time\n           x ∈ R, state\n           u ∈ R, control\n           x(t) - t ≤ 1                       # explicit dependence on t\n           ẋ(t)  == u(t)\n           x(1) + 0.5∫( u(t)^2 ) → min\n       end;",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> is_autonomous(ocp_path)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "false",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> is_nonautonomous(ocp_path)  # the negation of is_autonomous",
+     "info": "julia-repl"
+    },
+    {
+     "code": "true",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  }
+ ],
+ "run": "53100763951",
+ "seconds": 4.7
+}

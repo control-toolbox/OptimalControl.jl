@@ -1,0 +1,273 @@
+{
+ "block_seconds": [
+  0.0,
+  0.24,
+  0.9,
+  0.0,
+  1.92,
+  0.0,
+  0.22,
+  0.23,
+  0.0,
+  0.08,
+  0.04,
+  0.1,
+  0.0,
+  0.03,
+  0.05
+ ],
+ "commit": "66f1ddaa9",
+ "date": "2027-01-01T07:12:36.851",
+ "files": {},
+ "gpu": false,
+ "julia": "1.12.7",
+ "key": "b67f26ab5fd631616662e16f8700cfc609c39961abbb386ff967c22ec72a7b3d",
+ "manifest": "40b75d2c55c5",
+ "outputs": [
+  {
+   "children": [
+    {
+     "code": "using OptimalControl",
+     "info": "julia"
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> X(x) = [x[2], -x[1]];",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> f(x) = x[1]^2 + x[2]^2;",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> Xf = ad(X, f)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "Ad: autonomous, fixed (no variable)\n  backend: DifferentiationInterface",
+     "info": "documenter-ansi"
+    },
+    {
+     "code": "julia> Xf([1.0, 2.0])",
+     "info": "julia-repl"
+    },
+    {
+     "code": "0.0",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> Y(x) = [x[1]^2, x[2]^2];",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> Z = ad(X, Y)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "Ad: autonomous, fixed (no variable)\n  backend: DifferentiationInterface",
+     "info": "documenter-ansi"
+    },
+    {
+     "code": "julia> Z([1.0, 2.0])",
+     "info": "julia-repl"
+    },
+    {
+     "code": "2-element Vector{Float64}:\n  0.0\n -3.0",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> XV = VectorField(x -> [x[2], -x[1]]);",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> YV = VectorField(x -> [x[1]^2, x[2]^2]);",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> ZV = ad(XV, YV)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "VectorField: autonomous, fixed (no variable), out-of-place\n  natural call: f(x)\n  uniform call: f(t, x, v)",
+     "info": "documenter-ansi"
+    },
+    {
+     "code": "julia> ad(ZV, YV)([1.0, 2.0])",
+     "info": "julia-repl"
+    },
+    {
+     "code": "2-element Vector{Float64}:\n  4.0\n -2.0",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> Xt(t, x) = [t + x[2], -x[1]];",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> ft(t, x) = t + x[1]^2 + x[2]^2;",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> ad(Xt, ft; is_autonomous=false)(1.0, [1.0, 2.0])",
+     "info": "julia-repl"
+    },
+    {
+     "code": "2.0",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> Xv(x, v) = [x[2] + v, -x[1]];",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> fv(x, v) = x[1]^2 + x[2]^2 + v;",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> ad(Xv, fv; is_variable=true)([1.0, 2.0], 1.0)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "2.0",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> Xa = VectorField(x -> [x[2], -x[1]]);",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> Xb = VectorField((t, x) -> [t + x[2], -x[1]]; is_autonomous=false);",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> ad(Xa, Xb)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "ERROR: \u001b[31mPreconditionError\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mad: TD/VD mismatch between X and Y\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mReason \u001b[0m  X: CTBase.Traits.Autonomous/CTBase.Traits.Fixed ≠ Y: CTBase.Traits.NonAutonomous/CTBase.Traits.Fixed — both arguments must share the same TimeDependence and VariableDependence\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mContext\u001b[0m  ad on AbstractVectorField\n\u001b[2m│\u001b[0m  \u001b[1mHint   \u001b[0m  \u001b[32mEnsure both vector fields have the same time and variable dependence traits\u001b[0m\n\u001b[2m└─\u001b[0m",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> g(t, x) = t^2 + x[1] * x[2];",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> dg = ∂ₜ(g);",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> dg(3.0, [1.0, 2.0])",
+     "info": "julia-repl"
+    },
+    {
+     "code": "6.0",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> dXV = ∂ₜ(XV);",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> dXV(1.0, [1.0, 2.0])",
+     "info": "julia-repl"
+    },
+    {
+     "code": "2-element Vector{Float64}:\n 0.0\n 0.0",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> H = Hamiltonian((x, p) -> x[1] + p[1]);",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> ad(H, x -> x)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "ERROR: \u001b[31mIncorrectArgument\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mad is not defined for AbstractHamiltonian operands\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mContext\u001b[0m  ad on AbstractHamiltonian\n\u001b[2m│\u001b[0m  \u001b[1mHint   \u001b[0m  \u001b[32mUse Poisson(H, G) for the Poisson bracket of Hamiltonians\u001b[0m\n\u001b[2m└─\u001b[0m",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> Xip = VectorField((dx, x) -> (dx .= [x[2], -x[1]]); is_inplace=true);",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> ad(Xip, x -> x[1]^2)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "ERROR: \u001b[31mIncorrectArgument\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mad does not support InPlace vector fields\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mGot     \u001b[0m  \u001b[33mInPlace vector field\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mExpected\u001b[0m  \u001b[32mOutOfPlace vector field\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mContext \u001b[0m  ad on AbstractVectorField\n\u001b[2m│\u001b[0m  \u001b[1mHint    \u001b[0m  \u001b[32mReconstruct the VectorField without the in-place flag\u001b[0m\n\u001b[2m└─\u001b[0m",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  }
+ ],
+ "run": "53100763951",
+ "seconds": 3.8
+}

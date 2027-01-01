@@ -1,0 +1,113 @@
+{
+ "block_seconds": [
+  0.25,
+  3.82,
+  0.07,
+  0.24,
+  5.11,
+  0.68,
+  0.69,
+  0.02
+ ],
+ "commit": "66f1ddaa9",
+ "date": "2027-01-01T07:12:30.174",
+ "files": {},
+ "gpu": false,
+ "julia": "1.12.7",
+ "key": "0a64d0ee329a661fd360e01bb22ee77b35feb86b10fee066ac5d3dfc232775ba",
+ "manifest": "40b75d2c55c5",
+ "outputs": [
+  {
+   "kind": "setup"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> solve(ocp; tolerance=1e-8)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "┌ Warning: CUDA is loaded but not functional. GPU backend may not work properly.\n└ @ CTSolversCUDA ~/.julia/packages/CTSolvers/ocm0p/ext/CTSolversCUDA.jl:31\nERROR: \u001b[31mIncorrectArgument\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mUnknown option provided\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mGot     \u001b[0m  \u001b[33moption :tolerance in method (:collocation, :adnlp, :ipopt, :cpu)\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mExpected\u001b[0m  \u001b[32mvalid option name for one of the strategies\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mContext \u001b[0m  route_options - unknown option validation\n\u001b[2m│\u001b[0m  \u001b[1mHint    \u001b[0m  \u001b[32mDid you mean?\u001b[0m\n\u001b[2m│\u001b[0m            \u001b[32m  - :tol [distance: 6]\u001b[0m\n\u001b[2m│\u001b[0m            \u001b[32m  - :name [distance: 7]\u001b[0m\n\u001b[2m│\u001b[0m            \u001b[32m  - :scheme (alias: disc_method) [distance: 7]\u001b[0m\n\u001b[2m│\u001b[0m            \u001b[32mIf you're confident this option exists for a specific strategy, use bypass() to skip validation:\u001b[0m\n\u001b[2m│\u001b[0m            \u001b[32m  custom_opt = route_to(<strategy_id>=bypass(<value>))\u001b[0m\n\u001b[2m└─\u001b[0m",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> solve(ocp, :ipopt_solver)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "ERROR: \u001b[31mAmbiguousDescription\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mcannot find matching description\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mDiagnostic\u001b[0m  \u001b[33mUnknown symbols — none of the requested symbols appear in any available description\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mRequested \u001b[0m  (:ipopt_solver,)\n\u001b[2m│\u001b[0m  \u001b[1mAvailable \u001b[0m  (:collocation, :adnlp, :ipopt, :cpu)\n\u001b[2m│\u001b[0m              (:collocation, :adnlp, :madnlp, :cpu)\n\u001b[2m│\u001b[0m              (:collocation, :adnlp, :uno, :cpu)\n\u001b[2m│\u001b[0m              (:collocation, :adnlp, :madncl, :cpu)\n\u001b[2m│\u001b[0m              (:collocation, :adnlp, :knitro, :cpu)\n\u001b[2m│\u001b[0m              (:collocation, :exa, :ipopt, :cpu)\n\u001b[2m│\u001b[0m              (:collocation, :exa, :madnlp, :cpu)\n\u001b[2m│\u001b[0m              (:collocation, :exa, :uno, :cpu)\n\u001b[2m│\u001b[0m              (:collocation, :exa, :madncl, :cpu)\n\u001b[2m│\u001b[0m              (:collocation, :exa, :knitro, :cpu)\n\u001b[2m│\u001b[0m              (:collocation, :exa, :madnlp, :gpu)\n\u001b[2m│\u001b[0m              (:collocation, :exa, :madncl, :gpu)\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mContext   \u001b[0m  description completion\n\u001b[2m│\u001b[0m  \u001b[1mHint      \u001b[0m  \u001b[32mChoose from the available descriptions listed above\u001b[0m\n\u001b[2m└─\u001b[0m",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> @def begin\n           t ∈ [0, 1], time\n           x ∈ R, state\n           u ∈ R, control\n           x(0) == 0\n           ẋ(t) == u(t)\n           ∫(u(t)^2) → minimise\n       end",
+     "info": "julia-repl"
+    },
+    {
+     "code": "ERROR: \u001b[31mParsingError\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mLine 6: ∫(u(t) ^ 2) → minimise\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1munknown syntax\u001b[0m\n\u001b[2m└─\u001b[0m",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> sol = Flow(ocp, (x, p) -> p[2])((0, 1), [-1, 0], [12, 6]);",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> dual(sol, ocp, :start)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "ERROR: \u001b[31mPreconditionError\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mthe solution carries no dual variables\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mReason \u001b[0m  the solution's dual model is empty (EmptyDualModel)\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mContext\u001b[0m  dual - looking up a constraint dual on a dual-free solution\n\u001b[2m│\u001b[0m  \u001b[1mHint   \u001b[0m  \u001b[32mThis solution comes from a CTFlows flow, which rebuilds the duals of the constraints given by their label in multipliers=:label => y (path constraints, state and control boxes) and the zero duals of the other path constraints. The duals of the boundary constraints, of the variable boxes and of the boxes not given to the flow are not computed (see control-toolbox/CTFlows.jl#495).\u001b[0m\n\u001b[2m└─\u001b[0m",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> Flow(VectorField(x -> x^2))(0, 1.0, 2)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "ERROR: \u001b[31mSolverFailure\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mODE integration failed\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mRetcode\u001b[0m  \u001b[33mUnstable\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mContext\u001b[0m  point call of the flow (SciML solve)\n\u001b[2m│\u001b[0m  \u001b[1mHint   \u001b[0m  \u001b[32mTry tightening tolerances (reltol, abstol) or changing the solver algorithm. To get the state reached at the failure, call the flow with `unsafe=true`.\u001b[0m\n\u001b[2m└─\u001b[0m",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "function final_state_or_nothing(x0)\n    try\n        return Flow(VectorField(x -> x^2))(0, x0, 2)\n    catch e\n        e isa OptimalControl.SolverFailure || rethrow()\n        return nothing\n    end\nend\n@show final_state_or_nothing(-1.0) final_state_or_nothing(1.0)",
+     "info": "julia"
+    },
+    {
+     "output": {
+      "text/plain": "final_state_or_nothing(-1.0) = -0.3333333353095414\nfinal_state_or_nothing(1.0) = nothing"
+     }
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [],
+   "kind": "example"
+  }
+ ],
+ "run": "53100763951",
+ "seconds": 10.9
+}

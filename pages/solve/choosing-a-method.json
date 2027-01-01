@@ -1,0 +1,299 @@
+{
+ "block_seconds": [
+  0.05,
+  0.02,
+  0.25,
+  12.56,
+  0.07,
+  1.07,
+  0.01,
+  3.95,
+  0.24,
+  0.83,
+  0.52,
+  1.12,
+  2.34,
+  1.82,
+  0.63,
+  108.23,
+  0.04,
+  17.93,
+  0.07,
+  1.27,
+  2.83
+ ],
+ "commit": "66f1ddaa9",
+ "date": "2027-01-01T07:02:56.356",
+ "files": {},
+ "gpu": false,
+ "julia": "1.12.7",
+ "key": "682ea86dabdb7f313e5acceaf85581d5a9a2643385b4a2e41f59331ced1b8da5",
+ "manifest": "40b75d2c55c5",
+ "outputs": [
+  {
+   "children": [
+    {
+     "code": "julia> using OptimalControl",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> methods()",
+     "info": "julia-repl"
+    },
+    {
+     "code": "(:collocation, :adnlp, :ipopt, :cpu)\n(:collocation, :adnlp, :madnlp, :cpu)\n(:collocation, :adnlp, :uno, :cpu)\n(:collocation, :adnlp, :madncl, :cpu)\n(:collocation, :adnlp, :knitro, :cpu)\n(:collocation, :exa, :ipopt, :cpu)\n(:collocation, :exa, :madnlp, :cpu)\n(:collocation, :exa, :uno, :cpu)\n(:collocation, :exa, :madncl, :cpu)\n(:collocation, :exa, :knitro, :cpu)\n(:collocation, :exa, :madnlp, :gpu)\n(:collocation, :exa, :madncl, :gpu)",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "ocp = @def begin\n    t ∈ [0, 1], time\n    x = (q, v) ∈ R², state\n    u ∈ R, control\n    x(0) == [-1, 0]\n    x(1) == [0, 0]\n    ẋ(t) == [v(t), u(t)]\n    0.5∫(u(t)^2) → min\nend",
+     "info": "julia"
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> using NLPModelsIpopt",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> sol = solve(ocp, :exa; print_level=0)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "▫ This is OptimalControl 3.1.0, solving with: \u001b[1;36mcollocation\u001b[0m → \u001b[1;36mexa\u001b[0m → \u001b[1;36mipopt\u001b[0m (\u001b[1;35mcpu\u001b[0m)\n\n  📦 Configuration:\n   ├─ \u001b[1;39mDiscretizer\u001b[0m: \u001b[1;36mcollocation\u001b[0m\n   ├─ \u001b[1;39mModeler\u001b[0m: \u001b[1;36mexa\u001b[0m (backend = nothing [cpu-dependent])\n   └─ \u001b[1;39mSolver\u001b[0m: \u001b[1;36mipopt\u001b[0m (print_level = 0)\n\n\u001b[1;34mSolution\u001b[0m  \u001b[32m✓ successful\u001b[0m\n\u001b[2m  │  \u001b[0m\u001b[90mObjective : \u001b[0m\u001b[32m6.000096001536025\u001b[0m\n\u001b[2m  │  \u001b[0m\u001b[90mIterations : \u001b[0m\u001b[32m3\u001b[0m\n\u001b[2m  │  \u001b[0m\u001b[90mStatus : \u001b[0m\u001b[32mfirst_order\u001b[0m\n\u001b[2m  │  \u001b[0m\u001b[90mMessage : \u001b[0m\u001b[32mIpopt/generic\u001b[0m\n\u001b[2m  └─ \u001b[0m\u001b[90mConstraints violation : \u001b[0m\u001b[32m1.7314708694593506e-16\u001b[0m",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> first(methods())",
+     "info": "julia-repl"
+    },
+    {
+     "code": "(:collocation, :adnlp, :ipopt, :cpu)",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> solve(ocp, :adnlp, :exa; display=false)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "ERROR: \u001b[31mAmbiguousDescription\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mcannot find matching description\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mDiagnostic\u001b[0m  \u001b[33mNo complete match — no description contains all symbols\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mRequested \u001b[0m  (:adnlp, :exa)\n\u001b[2m│\u001b[0m  \u001b[1mAvailable \u001b[0m  (:collocation, :adnlp, :ipopt, :cpu)\n\u001b[2m│\u001b[0m              (:collocation, :adnlp, :madnlp, :cpu)\n\u001b[2m│\u001b[0m              (:collocation, :adnlp, :uno, :cpu)\n\u001b[2m│\u001b[0m              (:collocation, :adnlp, :madncl, :cpu)\n\u001b[2m│\u001b[0m              (:collocation, :adnlp, :knitro, :cpu)\n\u001b[2m│\u001b[0m              (:collocation, :exa, :ipopt, :cpu)\n\u001b[2m│\u001b[0m              (:collocation, :exa, :madnlp, :cpu)\n\u001b[2m│\u001b[0m              (:collocation, :exa, :uno, :cpu)\n\u001b[2m│\u001b[0m              (:collocation, :exa, :madncl, :cpu)\n\u001b[2m│\u001b[0m              (:collocation, :exa, :knitro, :cpu)\n\u001b[2m│\u001b[0m              (:collocation, :exa, :madnlp, :gpu)\n\u001b[2m│\u001b[0m              (:collocation, :exa, :madncl, :gpu)\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mContext   \u001b[0m  description completion\n\u001b[2m│\u001b[0m  \u001b[1mHint      \u001b[0m  \u001b[32mTry one of the closest matches:\u001b[0m\n\u001b[2m│\u001b[0m              \u001b[32m(:collocation, :exa, :uno, :cpu)\u001b[0m\n\u001b[2m│\u001b[0m              \u001b[32m(:collocation, :exa, :madnlp, :gpu)\u001b[0m\n\u001b[2m│\u001b[0m              \u001b[32m(:collocation, :exa, :madnlp, :cpu)\u001b[0m\n\u001b[2m│\u001b[0m              \u001b[32m(:collocation, :exa, :madncl, :gpu)\u001b[0m\n\u001b[2m│\u001b[0m              \u001b[32m(:collocation, :exa, :madncl, :cpu)\u001b[0m\n\u001b[2m└─\u001b[0m",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> solve(ocp, :adnlp, :gpu; display=false)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "ERROR: \u001b[31mAmbiguousDescription\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mcannot find matching description\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mDiagnostic\u001b[0m  \u001b[33mNo complete match — no description contains all symbols\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mRequested \u001b[0m  (:adnlp, :gpu)\n\u001b[2m│\u001b[0m  \u001b[1mAvailable \u001b[0m  (:collocation, :adnlp, :ipopt, :cpu)\n\u001b[2m│\u001b[0m              (:collocation, :adnlp, :madnlp, :cpu)\n\u001b[2m│\u001b[0m              (:collocation, :adnlp, :uno, :cpu)\n\u001b[2m│\u001b[0m              (:collocation, :adnlp, :madncl, :cpu)\n\u001b[2m│\u001b[0m              (:collocation, :adnlp, :knitro, :cpu)\n\u001b[2m│\u001b[0m              (:collocation, :exa, :ipopt, :cpu)\n\u001b[2m│\u001b[0m              (:collocation, :exa, :madnlp, :cpu)\n\u001b[2m│\u001b[0m              (:collocation, :exa, :uno, :cpu)\n\u001b[2m│\u001b[0m              (:collocation, :exa, :madncl, :cpu)\n\u001b[2m│\u001b[0m              (:collocation, :exa, :knitro, :cpu)\n\u001b[2m│\u001b[0m              (:collocation, :exa, :madnlp, :gpu)\n\u001b[2m│\u001b[0m              (:collocation, :exa, :madncl, :gpu)\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mContext   \u001b[0m  description completion\n\u001b[2m│\u001b[0m  \u001b[1mHint      \u001b[0m  \u001b[32mTry one of the closest matches:\u001b[0m\n\u001b[2m│\u001b[0m              \u001b[32m(:collocation, :exa, :madnlp, :gpu)\u001b[0m\n\u001b[2m│\u001b[0m              \u001b[32m(:collocation, :exa, :madncl, :gpu)\u001b[0m\n\u001b[2m│\u001b[0m              \u001b[32m(:collocation, :adnlp, :uno, :cpu)\u001b[0m\n\u001b[2m│\u001b[0m              \u001b[32m(:collocation, :adnlp, :madnlp, :cpu)\u001b[0m\n\u001b[2m│\u001b[0m              \u001b[32m(:collocation, :adnlp, :madncl, :cpu)\u001b[0m\n\u001b[2m└─\u001b[0m",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> describe(:collocation)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "Collocation (strategy)\n├─ id: :collocation\n├─ hierarchy: Collocation → AbstractDiscretizer → AbstractStrategy\n├─ family: AbstractDiscretizer\n│\n└─ options (3 options):\n   │  \n   ├─ grid_size::Int64 (default: 250)\n   │  description: Number of time steps for the collocation grid\n   │  \n   ├─ scheme (disc_method)::Symbol (default: midpoint)\n   │  description: Time integration scheme (:trapeze, :midpoint, :euler (or :euler_explicit, :euler_forward), :euler_implicit (or :euler_backward), :gauss_legendre_2, :gauss_legendre_3)\n   │  \n   └─ time_grid::Any (default: nothing)\n      description: Explicit time grid (possibly non uniform) for the collocation",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> describe(:adnlp)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "ADNLP (strategy)\n├─ id: :adnlp\n├─ hierarchy: ADNLP → AbstractNLPModeler → AbstractStrategy\n├─ description: NLP modeler using ADNLPModels with automatic differentiation.\n│               See: https://jso.dev/ADNLPModels.jl\n├─ family: AbstractNLPModeler\n├─ default parameter: CPU\n├─ parameters: CPU\n│\n└─ options (11 options):\n   │  \n   ├─ show_time::Bool (default: NotProvided)\n   │  description: Whether to show timing information while building the ADNLP model\n   │  \n   ├─ backend (adnlp_backend)::Symbol (default: optimized)\n   │  description: Automatic differentiation backend used by ADNLPModels.\n   │               Available: default, generic, enzyme, optimized and manual.\n   │  \n   ├─ matrix_free::Bool (default: NotProvided)\n   │  description: Enable matrix-free mode (avoids explicit Hessian/Jacobian matrices)\n   │  \n   ├─ name::String (default: NotProvided)\n   │  description: Name of the optimization model for identification\n   │  \n   ├─ gradient_backend::Union{Nothing, ADNLPModels.ADBackend, Type{<:ADNLPModels.ADBackend}} (default: NotProvided)\n   │  description: Override backend for gradient computation (advanced users only)\n   │  \n   ├─ hprod_backend::Union{Nothing, ADNLPModels.ADBackend, Type{<:ADNLPModels.ADBackend}} (default: NotProvided)\n   │  description: Override backend for Hessian-vector product (advanced users only)\n   │  \n   ├─ jprod_backend::Union{Nothing, ADNLPModels.ADBackend, Type{<:ADNLPModels.ADBackend}} (default: NotProvided)\n   │  description: Override backend for Jacobian-vector product (advanced users only)\n   │  \n   ├─ jtprod_backend::Union{Nothing, ADNLPModels.ADBackend, Type{<:ADNLPModels.ADBackend}} (default: NotProvided)\n   │  description: Override backend for transpose Jacobian-vector product (advanced users only)\n   │  \n   ├─ jacobian_backend::Union{Nothing, ADNLPModels.ADBackend, Type{<:ADNLPModels.ADBackend}} (default: NotProvided)\n   │  description: Override backend for Jacobian matrix computation (advanced users only)\n   │  \n   ├─ hessian_backend::Union{Nothing, ADNLPModels.ADBackend, Type{<:ADNLPModels.ADBackend}} (default: NotProvided)\n   │  description: Override backend for Hessian matrix computation (advanced users only)\n   │  \n   └─ ghjvprod_backend::Union{Nothing, ADNLPModels.ADBackend, Type{<:ADNLPModels.ADBackend}} (default: NotProvided)\n      description: Override backend for g^T ∇²c(x)v computation (advanced users only)",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> describe(:exa)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "Exa (strategy)\n├─ id: :exa\n├─ hierarchy: Exa → AbstractNLPModeler → AbstractStrategy\n├─ description: NLP modeler using ExaModels, supporting CPU and GPU execution.\n│               See: https://exanauts.github.io/ExaModels.jl\n├─ family: AbstractNLPModeler\n├─ default parameter: CPU\n├─ parameters: CPU, GPU\n│\n┌ Warning: CUDA is loaded but not functional. GPU backend may not work properly.\n└ @ CTSolversCUDA ~/.julia/packages/CTSolvers/ocm0p/ext/CTSolversCUDA.jl:31\n├─ computed options for CPU:\n│  └─ backend (exa_backend)::Any (default: nothing [computed])\n│     description: Execution backend for ExaModels (CPU, GPU, etc.)\n│\n├─ computed options for GPU:\n│  └─ backend (exa_backend)::Union{Nothing, KernelInterface.Backend} (default: CUDACore.CUDAKernels.CUDABackend(false, false, false, false) [computed])\n│     description: Execution backend for ExaModels (CPU, GPU, etc.)\n│\n└─ common options (1 option):\n   └─ base_type::DataType (default: Float64)\n      description: Base floating-point type used by ExaModels",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> describe(:ipopt)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "Ipopt (strategy)\n├─ id: :ipopt\n├─ hierarchy: Ipopt → AbstractNLPSolver → AbstractStrategy\n├─ description: Interior-point NLP solver (COIN-OR Ipopt).\n│               See: https://coin-or.github.io/Ipopt/OPTIONS.html\n├─ family: AbstractNLPSolver\n├─ default parameter: CPU\n├─ parameters: CPU\n│\n└─ options (30 options):\n   │  \n   ├─ multipliers::Symbol (default: normalized)\n   │  description: Convention of the returned multipliers: :normalized (the convention of CTSolvers, the same for every solver: ct-conventions SGN1–SGN3) or :native (the raw multipliers of the solver).\n   │  \n   ├─ tol::Real (default: 1.0e-8)\n   │  description: Desired convergence tolerance (relative). Determines the convergence tolerance for the algorithm. The algorithm terminates successfully, if the (scaled) NLP error becomes smaller than this value, and if the (absolute) criteria according to dual_inf_tol, constr_viol_tol, and compl_inf_tol are met.\n   │  \n   ├─ max_iter (maxiter, max_iterations, maxit)::Integer (default: 1000)\n   │  description: Maximum number of iterations. The algorithm terminates with a message if the number of iterations exceeded this number.\n   │  \n   ├─ max_wall_time (maxtime, max_time, time_limit)::Real (default: NotProvided)\n   │  description: Maximum number of walltime clock seconds. A limit on walltime clock seconds that Ipopt can use to solve one problem.\n   │  \n   ├─ max_cpu_time::Real (default: NotProvided)\n   │  description: Maximum number of CPU seconds. A limit on CPU seconds that Ipopt can use to solve one problem.\n   │  \n   ├─ dual_inf_tol::Real (default: NotProvided)\n   │  description: Desired threshold for the dual infeasibility. Absolute tolerance on the dual infeasibility. Successful termination requires that the max-norm of the (unscaled) dual infeasibility is less than this threshold.\n   │  \n   ├─ constr_viol_tol::Real (default: NotProvided)\n   │  description: Desired threshold for the constraint and variable bound violation. Absolute tolerance on the constraint and variable bound violation.\n   │  \n   ├─ acceptable_tol (acc_tol)::Real (default: NotProvided)\n   │  description: Acceptable convergence tolerance (relative). Determines which (scaled) optimality error is considered close enough.\n   │  \n   ├─ acceptable_iter::Integer (default: NotProvided)\n   │  description: Number of \"acceptable\" iterations required to trigger termination. If the algorithm encounters this many consecutive iterations that are acceptable, it terminates.\n   │  \n   ├─ diverging_iterates_tol::Real (default: NotProvided)\n   │  description: Threshold for maximal value of primal iterates. If any component of the primal iterates exceeds this value (in absolute terms), the optimization is aborted.\n   │  \n   ├─ derivative_test::String (default: NotProvided)\n   │  description: Enable derivative check. If enabled, performs a finite difference check of the derivatives.\n   │  \n   ├─ derivative_test_tol::Real (default: NotProvided)\n   │  description: Threshold for identifying incorrect derivatives. If the relative error of the finite difference approximation exceeds this value, an error is reported.\n   │  \n   ├─ derivative_test_print_all::String (default: NotProvided)\n   │  description: Indicates whether information for all estimated derivatives should be printed.\n   │  \n   ├─ hessian_approximation::String (default: NotProvided)\n   │  description: Indicates what Hessian information regarding the Lagrangian function is to be used.\n   │  \n   ├─ limited_memory_update_type::String (default: NotProvided)\n   │  description: Quasi-Newton update method for the limited memory approximation.\n   │  \n   ├─ warm_start_init_point::String (default: NotProvided)\n   │  description: Indicates whether specific warm start values should be used for the primal and dual variables.\n   │  \n   ├─ warm_start_bound_push::Real (default: NotProvided)\n   │  description: Indicates how much the primal variables should be pushed inside the bounds for the warm start.\n   │  \n   ├─ warm_start_mult_bound_push::Real (default: NotProvided)\n   │  description: Indicates how much the dual variables should be pushed inside the bounds for the warm start.\n   │  \n   ├─ mu_strategy::String (default: adaptive)\n   │  description: Barrier parameter update strategy\n   │  \n   ├─ mu_init::Real (default: NotProvided)\n   │  description: Initial value for the barrier parameter.\n   │  \n   ├─ mu_max_fact::Real (default: NotProvided)\n   │  description: Factor for maximal barrier parameter. This factor determines the upper bound on the barrier parameter.\n   │  \n   ├─ mu_max::Real (default: NotProvided)\n   │  description: Maximal value for barrier parameter. This option overrides the factor setting.\n   │  \n   ├─ mu_min::Real (default: NotProvided)\n   │  description: Minimal value for barrier parameter.\n   │  \n   ├─ timing_statistics::String (default: NotProvided)\n   │  description: Indicates whether to measure time spent in components of Ipopt and NLP evaluation. The overall algorithm time is unaffected by this option.\n   │  \n   ├─ linear_solver::String (default: mumps)\n   │  description: Linear solver used for step computations. Determines which linear algebra package is to be used for the solution of the augmented linear system (for obtaining the search directions).\n   │  \n   ├─ print_level::Integer (default: 5)\n   │  description: Ipopt output verbosity (0-12)\n   │  \n   ├─ print_timing_statistics::String (default: NotProvided)\n   │  description: Switch to print timing statistics. If selected, the program will print the time spent for selected tasks. This implies timing_statistics=yes.\n   │  \n   ├─ print_frequency_iter::Integer (default: NotProvided)\n   │  description: Determines at which iteration frequency the summarizing iteration output line should be printed. Summarizing iteration output is printed every print_frequency_iter iterations, if at least print_frequency_time seconds have passed since last output.\n   │  \n   ├─ print_frequency_time::Real (default: NotProvided)\n   │  description: Determines at which time frequency the summarizing iteration output line should be printed. Summarizing iteration output is printed if at least print_frequency_time seconds have passed since last output and the iteration number is a multiple of print_frequency_iter.\n   │  \n   └─ sb::String (default: yes)\n      description: Suppress Ipopt banner (yes/no)",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> using MadNLP",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> describe(:madnlp)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "MadNLP (strategy)\n├─ id: :madnlp\n├─ hierarchy: MadNLP → AbstractNLPSolver → AbstractStrategy\n├─ description: Interior-point NLP solver with sparse linear algebra and GPU support.\n│               See: https://madsuite.org/MadNLP.jl/stable/options/\n├─ family: AbstractNLPSolver\n├─ default parameter: CPU\n├─ parameters: CPU, GPU\n│\n├─ computed options for CPU:\n│  └─ linear_solver::Type{<:MadNLP.AbstractLinearSolver} (default: MumpsSolver [computed])\n│     description: Sparse linear solver for the KKT system. Default is MadNLP.MumpsSolver for CPU, MadNLPGPU.CUDSSSolver for GPU. Other options include MadNLP.UmfpackSolver, MadNLP.LDLSolver, MadNLP.CHOLMODSolver.\n│\n├─ computed options for GPU:\n│  └─ linear_solver::Type{<:MadNLP.AbstractLinearSolver} (default: MadNLPGPUCUDAExt.CUDSSSolver [computed])\n│     description: Sparse linear solver for the KKT system. Default is MadNLP.MumpsSolver for CPU, MadNLPGPU.CUDSSSolver for GPU. Other options include MadNLP.UmfpackSolver, MadNLP.LDLSolver, MadNLP.CHOLMODSolver.\n│\n└─ common options (24 options):\n   ├─ bound_push::Real (default: NotProvided)\n   │  description: Amount by which the initial point is pushed inside the bounds to ensure strictly interior starting point.\n   │  \n   ├─ acceptable_tol (acc_tol)::Real (default: NotProvided)\n   │  description: Relaxed tolerance for acceptable solution. If optimality error stays below this for 'acceptable_iter' iterations, algorithm terminates with SOLVED_TO_ACCEPTABLE_LEVEL.\n   │  \n   ├─ bound_fac::Real (default: NotProvided)\n   │  description: Factor to determine how much the initial point is pushed inside the bounds.\n   │  \n   ├─ barrier::MadNLP.AbstractBarrierUpdate (default: NotProvided)\n   │  description: Update rule of the barrier parameter, with its `mu_init` and `mu_min` (e.g., MadNLP.MonotoneUpdate(; mu_init=1e-3), MadNLP.LOQOUpdate(), MadNLP.QualityFunctionUpdate()). Default: MadNLP.MonotoneUpdate, with `mu_min` from `tol`.\n   │  \n   ├─ mu_init::Real (default: NotProvided)\n   │  description: Initial value for the barrier parameter mu. Sets `barrier=MadNLP.MonotoneUpdate(; mu_init, mu_min)`, the other fields keeping MadNLP's defaults; not with `barrier`.\n   │  \n   ├─ equality_treatment::Type{<:MadNLP.AbstractEqualityTreatment} (default: NotProvided)\n   │  description: Method to handle equality constraints. Options: MadNLP.EnforceEquality, MadNLP.RelaxEquality.\n   │  \n   ├─ nlp_scaling_max_gradient::Real (default: NotProvided)\n   │  description: Maximum allowed gradient value when scaling the NLP problem. Used to prevent excessive scaling.\n   │  \n   ├─ hessian_approximation::Union{UnionAll, Type{<:MadNLP.AbstractHessian}} (default: NotProvided)\n   │  description: Hessian approximation method (e.g., MadNLP.ExactHessian, MadNLP.CompactLBFGS, MadNLP.BFGS).\n   │  \n   ├─ max_iter (maxiter, max_iterations, maxit)::Integer (default: 1000)\n   │  description: Maximum number of interior-point iterations before termination. Set to 0 to evaluate initial point only.\n   │  \n   ├─ tol::Real (default: 1.0e-8)\n   │  description: Convergence tolerance for optimality conditions. The algorithm terminates when optimality error falls below this threshold.\n   │  \n   ├─ multipliers::Symbol (default: normalized)\n   │  description: Convention of the returned multipliers: :normalized (the convention of CTSolvers, the same for every solver: ct-conventions SGN1–SGN3) or :native (the raw multipliers of the solver).\n   │  \n   ├─ fixed_variable_treatment::Type{<:MadNLP.AbstractFixedVariableTreatment} (default: NotProvided)\n   │  description: Method to handle fixed variables. Options: MadNLP.MakeParameter, MadNLP.RelaxBound, MadNLP.NoFixedVariables.\n   │  \n   ├─ max_wall_time (max_time, maxtime, time_limit)::Real (default: NotProvided)\n   │  description: Maximum wall-clock time limit in seconds. Algorithm terminates with MAXIMUM_WALLTIME_EXCEEDED if exceeded.\n   │  \n   ├─ mu_min::Real (default: NotProvided)\n   │  description: Minimum value for the barrier parameter mu. Sets `barrier=MadNLP.MonotoneUpdate(; mu_init, mu_min)`, the other fields keeping MadNLP's defaults; not with `barrier`.\n   │  \n   ├─ diverging_iterates_tol::Real (default: NotProvided)\n   │  description: NLP error threshold above which algorithm is declared diverging. Terminates with DIVERGING_ITERATES status.\n   │  \n   ├─ print_level::MadNLP.LogLevels (default: INFO)\n   │  description: Logging verbosity level. Valid values: MadNLP.TRACE, DEBUG, INFO (default), NOTICE, WARN, ERROR.\n   │  \n   ├─ nlp_scaling::Bool (default: NotProvided)\n   │  description: Whether to scale the NLP problem. If true, MadNLP automatically scales the objective and constraints.\n   │  \n   ├─ constr_mult_init_max::Real (default: NotProvided)\n   │  description: Maximum allowed value for the initial constraint multipliers.\n   │  \n   ├─ kkt_system::Union{UnionAll, Type{<:MadNLP.AbstractKKTSystem}} (default: NotProvided)\n   │  description: KKT system solver type (e.g., MadNLP.SparseKKTSystem, MadNLP.DenseKKTSystem).\n   │  \n   ├─ tau_min::Real (default: NotProvided)\n   │  description: Lower bound for the fraction-to-the-boundary parameter tau.\n   │  \n   ├─ acceptable_iter::Integer (default: NotProvided)\n   │  description: Number of consecutive iterations with acceptable (but not optimal) error required before accepting the solution.\n   │  \n   ├─ inertia_correction_method::Type{<:MadNLP.AbstractInertiaCorrector} (default: NotProvided)\n   │  description: Method for assumption of inertia correction (e.g., MadNLP.InertiaAuto, MadNLP.InertiaBased).\n   │  \n   ├─ hessian_constant (hessian_cst)::Bool (default: NotProvided)\n   │  description: Whether the Hessian of the Lagrangian is constant (i.e., quadratic objective with linear constraints). Can improve performance.\n   │  \n   └─ jacobian_constant (jacobian_cst)::Bool (default: NotProvided)\n      description: Whether the Jacobian of the constraints is constant (i.e., linear constraints). Can improve performance.",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> using MadNCL",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> describe(:madncl)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "MadNCL (strategy)\n├─ id: :madncl\n├─ hierarchy: MadNCL → AbstractNLPSolver → AbstractStrategy\n├─ description: Augmented Lagrangian NLP solver built on MadNLP.\n│               See: https://github.com/MadNLP/MadNCL.jl\n├─ family: AbstractNLPSolver\n├─ default parameter: CPU\n├─ parameters: CPU, GPU\n│\n├─ computed options for CPU:\n│  └─ linear_solver::Type{<:MadNLP.AbstractLinearSolver} (default: MumpsSolver [computed])\n│     description: Linear solver implementation used inside MadNCL. Default is MadNLP.MumpsSolver for CPU, MadNLPGPU.CUDSSSolver for GPU.\n│\n├─ computed options for GPU:\n│  └─ linear_solver::Type{<:MadNLP.AbstractLinearSolver} (default: MadNLPGPUCUDAExt.CUDSSSolver [computed])\n│     description: Linear solver implementation used inside MadNCL. Default is MadNLP.MumpsSolver for CPU, MadNLPGPU.CUDSSSolver for GPU.\n│\n└─ common options (24 options):\n   ├─ bound_push::Real (default: NotProvided)\n   │  description: Amount by which the initial point is pushed inside the bounds to ensure strictly interior starting point.\n   │  \n   ├─ acceptable_tol (acc_tol)::Real (default: NotProvided)\n   │  description: Relaxed tolerance for acceptable solution. If optimality error stays below this for 'acceptable_iter' iterations, algorithm terminates with SOLVED_TO_ACCEPTABLE_LEVEL.\n   │  \n   ├─ bound_fac::Real (default: NotProvided)\n   │  description: Factor to determine how much the initial point is pushed inside the bounds.\n   │  \n   ├─ ncl_options::MadNCL.NCLOptions (default: MadNCL.NCLOptions{Float64}(true, true, 0.3, true, 1.0, 1.0e-8, 1.0e-8, 0.0001, 100.0, 1.0e12, 20, 0.1, 1.99, 0.2, 1.0e-9))\n   │  description: Low-level NCLOptions structure controlling the augmented Lagrangian algorithm. \n   │               Available fields: \n   │               - `verbose` (Bool): Print convergence logs (default: true)\n   │               - `scaling` (Bool): Enable scaling (default: false)\n   │               - `opt_tol` (Float): Optimality tolerance (default: 1e-8)\n   │               - `feas_tol` (Float): Feasibility tolerance (default: 1e-8)\n   │               - `rho_init` (Float): Initial Augmented Lagrangian penalty (default: 10.0)\n   │               - `max_auglag_iter` (Int): Maximum number of outer iterations (default: 30)\n   │  \n   ├─ mu_init::Real (default: NotProvided)\n   │  description: Initial value for the barrier parameter mu: the field `mu_init` of `ncl_options`, which it replaces.\n   │  \n   ├─ equality_treatment::Type{<:MadNLP.AbstractEqualityTreatment} (default: NotProvided)\n   │  description: Method to handle equality constraints. Options: MadNLP.EnforceEquality, MadNLP.RelaxEquality.\n   │  \n   ├─ nlp_scaling_max_gradient::Real (default: NotProvided)\n   │  description: Maximum allowed gradient value when scaling the NLP problem. Used to prevent excessive scaling.\n   │  \n   ├─ hessian_approximation::Union{UnionAll, Type{<:MadNLP.AbstractHessian}} (default: NotProvided)\n   │  description: Hessian approximation method (e.g., MadNLP.ExactHessian, MadNLP.CompactLBFGS, MadNLP.BFGS).\n   │  \n   ├─ max_iter (maxiter, max_iterations, maxit)::Integer (default: 1000)\n   │  description: Maximum number of augmented Lagrangian iterations\n   │  \n   ├─ tol::Real (default: 1.0e-8)\n   │  description: Optimality tolerance\n   │  \n   ├─ multipliers::Symbol (default: normalized)\n   │  description: Convention of the returned multipliers: :normalized (the convention of CTSolvers, the same for every solver: ct-conventions SGN1–SGN3) or :native (the raw multipliers of the solver).\n   │  \n   ├─ fixed_variable_treatment::Type{<:MadNLP.AbstractFixedVariableTreatment} (default: NotProvided)\n   │  description: Method to handle fixed variables. Options: MadNLP.MakeParameter, MadNLP.RelaxBound, MadNLP.NoFixedVariables.\n   │  \n   ├─ max_wall_time (max_time, maxtime, time_limit)::Real (default: NotProvided)\n   │  description: Maximum wall-clock time limit in seconds. Algorithm terminates with MAXIMUM_WALLTIME_EXCEEDED if exceeded.\n   │  \n   ├─ mu_min::Real (default: NotProvided)\n   │  description: Minimum value for the barrier parameter mu: the field `mu_min` of `ncl_options`, which it replaces.\n   │  \n   ├─ diverging_iterates_tol::Real (default: NotProvided)\n   │  description: NLP error threshold above which algorithm is declared diverging. Terminates with DIVERGING_ITERATES status.\n   │  \n   ├─ print_level::MadNLP.LogLevels (default: INFO)\n   │  description: MadNCL/MadNLP logging level\n   │  \n   ├─ nlp_scaling::Bool (default: NotProvided)\n   │  description: Whether to scale the NLP problem. If true, MadNLP automatically scales the objective and constraints.\n   │  \n   ├─ constr_mult_init_max::Real (default: NotProvided)\n   │  description: Maximum allowed value for the initial constraint multipliers.\n   │  \n   ├─ kkt_system::Union{UnionAll, Type{<:MadNLP.AbstractKKTSystem}} (default: NotProvided)\n   │  description: KKT system solver type (e.g., MadNLP.SparseKKTSystem, MadNLP.DenseKKTSystem).\n   │  \n   ├─ tau_min::Real (default: NotProvided)\n   │  description: Lower bound for the fraction-to-the-boundary parameter tau.\n   │  \n   ├─ acceptable_iter::Integer (default: NotProvided)\n   │  description: Number of consecutive iterations with acceptable (but not optimal) error required before accepting the solution.\n   │  \n   ├─ inertia_correction_method::Type{<:MadNLP.AbstractInertiaCorrector} (default: NotProvided)\n   │  description: Method for assumption of inertia correction (e.g., MadNLP.InertiaAuto, MadNLP.InertiaBased).\n   │  \n   ├─ hessian_constant (hessian_cst)::Bool (default: NotProvided)\n   │  description: Whether the Hessian of the Lagrangian is constant (i.e., quadratic objective with linear constraints). Can improve performance.\n   │  \n   └─ jacobian_constant (jacobian_cst)::Bool (default: NotProvided)\n      description: Whether the Jacobian of the constraints is constant (i.e., linear constraints). Can improve performance.",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> using UnoSolver",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> describe(:uno)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "Uno (strategy)\n├─ id: :uno\n├─ hierarchy: Uno → AbstractNLPSolver → AbstractStrategy\n├─ description: Unified modular NLP solver combining interior-point, SQP, trust-region and filter strategies.\n│               See: https://unosolver.readthedocs.io/en/latest/\n├─ family: AbstractNLPSolver\n├─ default parameter: CPU\n├─ parameters: CPU\n│\n└─ options (18 options):\n   │  \n   ├─ multipliers::Symbol (default: normalized)\n   │  description: Convention of the returned multipliers: :normalized (the convention of CTSolvers, the same for every solver: ct-conventions SGN1–SGN3) or :native (the raw multipliers of the solver).\n   │  \n   ├─ preset::String (default: ipopt)\n   │  description: Uno implements presets, that is combinations of ingredients that correspond to existing solvers. At the moment, the available presets are filtersqp (after the trust-region restoration filter SQP solver filterSQP) and ipopt (after the line-search filter restoration infeasible interior-point solver IPOPT).\n   │  \n   ├─ primal_tolerance::Real (default: 1.0e-8)\n   │  description: Tolerance on constraint violation. Determines the convergence tolerance for primal feasibility.\n   │  \n   ├─ dual_tolerance::Real (default: 1.0e-8)\n   │  description: Tolerance on stationarity and complementarity. Determines the convergence tolerance for dual feasibility.\n   │  \n   ├─ loose_primal_tolerance::Real (default: NotProvided)\n   │  description: Loose tolerance on constraint violation. Used for acceptable termination criteria.\n   │  \n   ├─ loose_dual_tolerance::Real (default: NotProvided)\n   │  description: Loose tolerance on stationarity and complementarity. Used for acceptable termination criteria.\n   │  \n   ├─ loose_tolerance_iteration_threshold::Integer (default: NotProvided)\n   │  description: Number of iterations for the loose tolerance to apply. If the algorithm encounters this many consecutive iterations that satisfy loose tolerances, it terminates.\n   │  \n   ├─ max_iterations (maxiter, max_iter, maxit)::Integer (default: 1000)\n   │  description: Maximum number of outer iterations. The algorithm terminates with a message if the number of iterations exceeded this number.\n   │  \n   ├─ time_limit (max_wall_time, maxtime, max_time)::Real (default: NotProvided)\n   │  description: Time limit in seconds. A limit on walltime clock seconds that Uno can use to solve one problem.\n   │  \n   ├─ print_solution::Bool (default: false)\n   │  description: Whether the primal-dual solution is printed at termination.\n   │  \n   ├─ unbounded_objective_threshold::Real (default: NotProvided)\n   │  description: Objective threshold under which the problem is declared unbounded. If the objective value falls below this threshold, the solver terminates with unbounded status.\n   │  \n   ├─ logger::String (default: INFO)\n   │  description: Verbosity level of the logger. Controls the amount of output during the solve.\n   │  \n   ├─ progress_norm::String (default: NotProvided)\n   │  description: Norm used for the progress measures. Determines how progress is measured during the solve.\n   │  \n   ├─ residual_norm::String (default: NotProvided)\n   │  description: Norm used for the residuals. Determines how residuals are measured for convergence.\n   │  \n   ├─ residual_scaling_threshold::Real (default: NotProvided)\n   │  description: Scaling factor in stationarity and complementarity residuals. Controls how residuals are scaled for convergence checks.\n   │  \n   ├─ protect_actual_reduction_against_roundoff::Bool (default: NotProvided)\n   │  description: Whether the actual reduction is slightly modified to account for roundoff errors. Can improve numerical stability.\n   │  \n   ├─ protected_actual_reduction_macheps_coefficient::Real (default: NotProvided)\n   │  description: Coefficient of the machine epsilon in the protected actual reduction. Only used if protect_actual_reduction_against_roundoff is true.\n   │  \n   └─ print_subproblem::Bool (default: false)\n      description: Whether the subproblem is printed in DEBUG mode. Useful for debugging subproblem formulations.",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> describe(:cpu)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "CPU (parameter)\n├─ id: :cpu\n├─ hierarchy: CPU → AbstractStrategyParameter\n├─ description: CPU-based computation\n│\n└─ used by strategies (9):\n   ├─ :adnlp (AbstractNLPModeler) → ADNLP{CPU}\n   ├─ :di (AbstractADBackend) → DifferentiationInterface{O}\n   ├─ :exa (AbstractNLPModeler) → Exa{CPU}\n   ├─ :ipopt (AbstractNLPSolver) → Ipopt{CPU}\n   ├─ :knitro (AbstractNLPSolver) → Knitro{CPU}\n   ├─ :madncl (AbstractNLPSolver) → MadNCL{CPU}\n   ├─ :madnlp (AbstractNLPSolver) → MadNLP{CPU}\n   ├─ :sciml (AbstractIntegrator) → SciML{O, OP, OT}\n   └─ :uno (AbstractNLPSolver) → Uno{CPU}",
+     "info": "documenter-ansi"
+    },
+    {
+     "code": "julia> describe(:gpu)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "GPU (parameter)\n├─ id: :gpu\n├─ hierarchy: GPU → AbstractStrategyParameter\n├─ description: GPU-based computation\n│\n└─ used by strategies (5):\n   ├─ :di (AbstractADBackend) → DifferentiationInterface{O}\n   ├─ :exa (AbstractNLPModeler) → Exa{GPU}\n   ├─ :madncl (AbstractNLPSolver) → MadNCL{GPU}\n   ├─ :madnlp (AbstractNLPSolver) → MadNLP{GPU}\n   └─ :sciml (AbstractIntegrator) → SciML{O, OP, OT}",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "lq = @def begin\n    t ∈ [0, 1], time\n    x ∈ R, state\n    u ∈ R, control\n    x(0) == 1\n    ẋ(t) == u(t)\n    ∫(x(t)^2 + u(t)^2) → min\nend\n\nerror_of(scheme, N) = abs(objective(solve(lq; scheme=scheme, grid_size=N, display=false)) - tanh(1))\n\nfor scheme in (:euler, :euler_implicit, :trapeze, :midpoint, :gauss_legendre_2, :gauss_legendre_3)\n    e10, e20 = error_of(scheme, 10), error_of(scheme, 20)\n    println(\n        rpad(scheme, 18),\n        \"error N=10 \",\n        rpad(round(e10; sigdigits=2), 9),\n        \"N=20 \",\n        rpad(round(e20; sigdigits=2), 9),\n        \"observed order \",\n        round(log2(e10 / e20); digits=1)\n    )\nend",
+     "info": "julia"
+    },
+    {
+     "output": {
+      "text/plain": "euler             error N=10 0.029    N=20 0.014    observed order 1.0\neuler_implicit    error N=10 0.029    N=20 0.015    observed order 1.0\ntrapeze           error N=10 0.0021   N=20 0.00054  observed order 1.9\nmidpoint          error N=10 0.00035  N=20 8.8e-5   observed order 2.0\ngauss_legendre_2  error N=10 5.8e-8   N=20 3.6e-9   observed order 4.0\ngauss_legendre_3  error N=10 4.2e-12  N=20 6.5e-14  observed order 6.0"
+     }
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "grid = [range(0, 0.5, 21);          # 20 steps on the first half\n        range(0.5, 1, 41)[2:end]]   # 40 steps on the second half — drop the duplicate t=0.5\nsol_grid = solve(ocp; time_grid=grid, display=false)\nlength(time_grid(sol_grid)), objective(sol_grid)   # 61 points, objective ≈ 6",
+     "info": "julia"
+    },
+    {
+     "output": {
+      "text/plain": "(61, 6.002344665885109)"
+     }
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> solve(ocp, :exa; scheme=:gauss_legendre_2, display=false)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "ERROR: \u001b[31mIncorrectArgument\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1munknown numerical scheme\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mGot     \u001b[0m  \u001b[33mgauss_legendre_2\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mExpected\u001b[0m  \u001b[32m:euler, :euler_implicit, :midpoint or :trapeze\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mContext \u001b[0m  scheme keyword of the :exa model builder\n\u001b[2m│\u001b[0m  \u001b[1mHint    \u001b[0m  \u001b[32mpass one of the supported schemes to the :exa backend\u001b[0m\n\u001b[2m└─\u001b[0m",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [],
+   "kind": "example"
+  }
+ ],
+ "run": "53100763951",
+ "seconds": 156.0
+}

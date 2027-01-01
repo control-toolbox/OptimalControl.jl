@@ -1,0 +1,60 @@
+{
+ "block_seconds": [
+  37.42,
+  46.35,
+  0.75
+ ],
+ "commit": "66f1ddaa9",
+ "date": "2027-01-01T07:06:34.287",
+ "files": {},
+ "gpu": false,
+ "julia": "1.12.7",
+ "key": "430213a983436125b1cdecea95016c5c42f21407ffeed10a4b9c350e1581459b",
+ "manifest": "40b75d2c55c5",
+ "outputs": [
+  {
+   "children": [
+    {
+     "code": "using OptimalControl.quOC, MadNLP, LinearAlgebra\n\nfunction chain(p; tf)\n    bit(k, a) = (k >> (p - a)) & 1\n    V = Diagonal([(-1)^sum(bit(k, a) * bit(k, a + 1) for a in 1:p-1) for k in 0:2^p-1])\n    return @def begin\n        t ∈ [0, tf], time\n        q ∈ L(C^fill(2, p)), state\n        u ∈ R^(2p), control\n        (X, Y, Z) = spin_matrices, operators\n        q̇(t) == -im * (∑(Z[a]*Z[a+1] for a in 1:p-1) + ∑(u[2a-1](t)*X[a] + u[2a](t)*Y[a] for a in 1:p)) * q(t)\n        -ones(2p) ≤ u(t) ≤ ones(2p)\n        gate_infidelity(q(tf), V) → min\n    end\nend\n\ntrapped = solve(chain(3; tf = 10); N = 50, retry = :none, display = false)\n(status(trapped), objective(trapped))",
+     "info": "julia"
+    },
+    {
+     "output": {
+      "text/plain": "(:converged, 0.3278333552689624)"
+     }
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "rescued = solve(chain(3; tf = 10); N = 50, g_target = 1e-8, display = false)\n(status(rescued), objective(rescued))",
+     "info": "julia"
+    },
+    {
+     "output": {
+      "text/plain": "(:target, 8.228696390943924e-9)"
+     }
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "infos(rescued)[:history]",
+     "info": "julia"
+    },
+    {
+     "output": {
+      "text/plain": "5-element Vector{NamedTuple}:\n (retry = :multistart, kept = 2, g = (0.3278342988383921, 8.228696390943924e-9), status = (:stalled, :target))\n (substeps = 1, status = :stalled, iterations = 566, Δ = 3.927180093343807e-7, retried = false, lbfgs_resets = 0)\n (probe = 1, status = :max_iter, iterations = 200, g = 0.3538331677864641)\n (probe = 2, status = :target, iterations = 85, g = 8.228696390943924e-9)\n (substeps = 1, status = :target, iterations = 0, Δ = 2.3669954885008337e-13, retried = false, lbfgs_resets = nothing)"
+     }
+    }
+   ],
+   "kind": "example"
+  }
+ ],
+ "run": "53100763951",
+ "seconds": 84.5
+}

@@ -1,0 +1,20 @@
+{
+ "block_seconds": [
+  27.54
+ ],
+ "commit": "66f1ddaa9",
+ "date": "2027-01-01T07:10:52.548",
+ "files": {},
+ "gpu": false,
+ "julia": "1.12.7",
+ "key": "80b3e1e3b53f45863638840902aaf8ef3ccce3a61ce0e9897d0e5fe54fdf1165",
+ "manifest": "40b75d2c55c5",
+ "outputs": [
+  {
+   "kind": "eval",
+   "markdown": "```ansi julia-repl-runs=julia:12,ansi:9\njulia> using OptimalControl\n\njulia> ocp = @def begin\n    t ∈ [0, 1], time\n    x ∈ R, state\n    u ∈ R, control\n    x(0) == 1\n    ẋ(t) == u(t)\n    ∫(u(t)^2) → min\nend\n\njulia> solve(ocp)\nERROR: \u001b[31mExtensionError\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mmissing dependencies to access Ipopt{CPU} options metadata\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mMissing\u001b[0m  \u001b[33mNLPModelsIpopt\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mContext\u001b[0m  Load NLPModelsIpopt extension first: using NLPModelsIpopt\n\u001b[2m│\u001b[0m  \u001b[1mHint   \u001b[0m  \u001b[32mRun: using NLPModelsIpopt\u001b[0m\n\u001b[2m└─\u001b[0m\n```\n"
+  }
+ ],
+ "run": "53100763951",
+ "seconds": 27.6
+}

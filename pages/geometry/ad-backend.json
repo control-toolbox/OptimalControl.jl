@@ -1,0 +1,160 @@
+{
+ "block_seconds": [
+  0.0,
+  0.07,
+  3.05,
+  0.35,
+  0.19,
+  0.01,
+  0.01,
+  0.03,
+  0.21
+ ],
+ "commit": "66f1ddaa9",
+ "date": "2027-01-01T07:12:40.675",
+ "files": {},
+ "gpu": false,
+ "julia": "1.12.7",
+ "key": "a2299bd02b9240e1de156ee4475f66efefd7dc27b20810efbecbf426bbf2a8ab",
+ "manifest": "40b75d2c55c5",
+ "outputs": [
+  {
+   "children": [
+    {
+     "code": "using OptimalControl",
+     "info": "julia"
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> dg_ad_backend()",
+     "info": "julia-repl"
+    },
+    {
+     "code": "\u001b[1;34mDifferentiationInterface{CPU}\u001b[0m (instance, id=\u001b[33m:di\u001b[0m)\n\u001b[2m└─ \u001b[0m\u001b[1;34mad_backend\u001b[0m = \u001b[32mAutoForwardDiff\u001b[0m  [\u001b[90mcomputed\u001b[0m]\n\u001b[90mTip: use describe(DifferentiationInterface{CPU}) to see all available options.\u001b[0m",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> describe(:di)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "DifferentiationInterface (strategy)\n├─ id: :di\n├─ hierarchy: DifferentiationInterface → AbstractADBackend → AbstractStrategy\n├─ description: AD backend wrapping DifferentiationInterface.jl backends (e.g., AutoForwardDiff).\n├─ family: AbstractADBackend\n├─ default parameter: CPU\n├─ parameters: CPU, GPU\n│\n├─ computed options for CPU:\n│  └─ ad_backend (backend, ad)::ADTypes.AbstractADType (default: AutoForwardDiff() [computed])\n│     description: DifferentiationInterface.jl backend (e.g. AutoForwardDiff() on CPU).\n│\n└─ computed options for GPU:\n   └─ ad_backend (backend, ad)::ADTypes.AbstractADType (default: ADTypes.AutoMooncake() [computed])\n      description: DifferentiationInterface.jl backend for GPU execution. Default: AutoMooncake(), validated end-to-end on CuArray including through a mutating in-place RHS. AutoForwardDiff() does not work on GPU (scalar-indexes a CuArray). AutoZygote() can be selected explicitly; it was found unreliable in some device call contexts (an unexpected KernelException was observed on a non-mutating call).",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> using DifferentiationInterface: AutoForwardDiff",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> backend = OptimalControl.DifferentiationInterface(; ad_backend=AutoForwardDiff(chunksize=1))",
+     "info": "julia-repl"
+    },
+    {
+     "code": "\u001b[1;34mDifferentiationInterface{CPU}\u001b[0m (instance, id=\u001b[33m:di\u001b[0m)\n\u001b[2m└─ \u001b[0m\u001b[1;34mad_backend\u001b[0m = \u001b[32mAutoForwardDiff\u001b[0m  [\u001b[90muser\u001b[0m]\n\u001b[90mTip: use describe(DifferentiationInterface{CPU}) to see all available options.\u001b[0m",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> X(x) = [x[2], -x[1]];",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> f(x) = x[1]^2 + x[2]^2 + x[1];",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> ad(X, f; ad_backend=backend)([1.0, 2.0])   # 2x₁x₂ - 2x₂x₁ + x₂",
+     "info": "julia-repl"
+    },
+    {
+     "code": "2.0",
+     "info": "documenter-ansi"
+    },
+    {
+     "code": "julia> ad(X, f; ad_backend=AutoForwardDiff(chunksize=1))([1.0, 2.0])",
+     "info": "julia-repl"
+    },
+    {
+     "code": "2.0",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> previous = dg_ad_backend();",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> dg_ad_backend!(backend);",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> ad(X, f)([1.0, 2.0])",
+     "info": "julia-repl"
+    },
+    {
+     "code": "2.0",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> dg_ad_backend!(previous);",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> dg_ad_backend()",
+     "info": "julia-repl"
+    },
+    {
+     "code": "\u001b[1;34mDifferentiationInterface{CPU}\u001b[0m (instance, id=\u001b[33m:di\u001b[0m)\n\u001b[2m└─ \u001b[0m\u001b[1;34mad_backend\u001b[0m = \u001b[32mAutoForwardDiff\u001b[0m  [\u001b[90mcomputed\u001b[0m]\n\u001b[90mTip: use describe(DifferentiationInterface{CPU}) to see all available options.\u001b[0m",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> OptimalControl.DifferentiationInterface{GPU}()",
+     "info": "julia-repl"
+    },
+    {
+     "code": "\u001b[1;34mDifferentiationInterface{GPU}\u001b[0m (instance, id=\u001b[33m:di\u001b[0m)\n\u001b[2m└─ \u001b[0m\u001b[1;34mad_backend\u001b[0m = \u001b[32mAutoMooncake\u001b[0m  [\u001b[90mcomputed\u001b[0m]\n\u001b[90mTip: use describe(DifferentiationInterface{GPU}) to see all available options.\u001b[0m",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  }
+ ],
+ "run": "53100763951",
+ "seconds": 3.9
+}

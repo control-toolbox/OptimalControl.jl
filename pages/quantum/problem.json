@@ -1,0 +1,105 @@
+{
+ "block_seconds": [
+  3.06,
+  50.58,
+  32.48,
+  33.38,
+  0.42,
+  0.69
+ ],
+ "commit": "66f1ddaa9",
+ "date": "2027-01-01T06:56:39.264",
+ "files": {},
+ "gpu": false,
+ "julia": "1.12.7",
+ "key": "c70aac407b4c4f9f2130e80423e002da86b3603cd0929cf6aa206472fd7bf504",
+ "manifest": "40b75d2c55c5",
+ "outputs": [
+  {
+   "children": [
+    {
+     "code": "using OptimalControl.quOC, MadNLP, Mooncake\n\nCNOT = [1 0 0 0; 0 1 0 0; 0 0 0 1; 0 0 1 0]\nJ, Ω = 1.0, 1.0\n\nqu = @def begin\n    δ ∈ R, variable\n    t ∈ [0, 10], time\n    q ∈ L(C² ⊗ C²), state\n    u ∈ R⁴, control\n    (X, Y, Z) = spin_matrices, operators\n    H₀ = J*Z₁*Z₂ + δ*Z₂\n    H = H₀ + u₁(t)*X₁ + u₂(t)*Y₁ + u₃(t)*X₂ + u₄(t)*Y₂\n    q̇(t) == -im * H * q(t)\n    -Ω*ones(4) ≤ u(t) ≤ Ω*ones(4)\n    -0.5 ≤ δ ≤ 0.5\n    [u₁(t)^2 + u₂(t)^2, u₃(t)^2 + u₄(t)^2] ≤ Ω^2*ones(2), amplitudes\n    gate_infidelity(q(10), CNOT) → min\nend",
+     "info": "julia"
+    },
+    {
+     "output": {
+      "text/plain": "Quantum optimal control problem (autonomous)\n  time       t ∈ [t0, tf], t0 = 0.0, tf = 10.0\n  state      q(t) ∈ L(C² ⊗ C²)\n  control    u(t) ∈ R⁴, components u₁, u₂, u₃, u₄\n  variable   δ ∈ R\n  initial    q(t0) = identity\n  operators  X, Y, Z\n  objective  minimise gate infidelity of q(tf)\n  dynamics   dq/dt = -i H q, with 6 terms in H (2 drift)\n      :term_1  1.0 on sites (1, 2)\n      :term_2  δ on site 2\n      :term_3  u₁(t) on site 1\n      :term_4  u₂(t) on site 1\n      :term_5  u₃(t) on site 2\n      :term_6  u₄(t) on site 2\n  constraints\n    control (4 rows)\n      :control_1  -1.0 ≤ u₁(t) ≤ 1.0\n      :control_1  -1.0 ≤ u₂(t) ≤ 1.0\n      :control_1  -1.0 ≤ u₃(t) ≤ 1.0\n      :control_1  -1.0 ≤ u₄(t) ≤ 1.0\n    variable (1 row)\n      :variable_1  -0.5 ≤ δ ≤ 0.5\n    input (2 rows)\n      :amplitudes  [u₁(t)^2 + u₂(t)^2, u₃(t)^2 + u₄(t)^2] ≤ [1.0, 1.0]"
+     }
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "sol = solve(qu; N = 50, g_target = 1e-8, display = false)\n(status(sol), objective(sol), variable(sol), maximum(infos(sol)[:constraints][:amplitudes]))",
+     "info": "julia"
+    },
+    {
+     "output": {
+      "text/plain": "(:target, 6.520290973810461e-10, 0.1760139007566032, 0.6452318201135328)"
+     }
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "split = @def begin\n    t ∈ [0, 6], time\n    ψ ∈ C² ⊗ C², state\n    u ∈ R⁴, control\n    (X, Y, Z) = spin_matrices, operators\n    ψ(0) == [1, 0, 0, 0]\n    ψ̇(t) == -im * (Z₁*Z₂ + u₁(t)*X₁ + u₂(t)*Y₁ + u₃(t)*X₂ + u₄(t)*Y₂) * ψ(t)\n    -ones(4) ≤ u(t) ≤ ones(4)\n    (abs2(ψ₂(6)) - 0.5)^2 + (abs2(ψ₃(6)) - 0.5)^2 → min\nend\nsol = solve(split; N = 60, display = false)\n(successful(sol), objective(sol), abs2.(propagate_exact(sol).q[end]))",
+     "info": "julia"
+    },
+    {
+     "output": {
+      "text/plain": "(true, 1.618726768187854e-11, [1.5540306641215877e-6, 0.49999709938976367, 0.49999721185661045, 4.13472296522881e-6])"
+     }
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "weaker = @update qu begin\n    [u₁(t)^2 + u₂(t)^2, u₃(t)^2 + u₄(t)^2] ≤ 0.25*ones(2), amplitudes, replace\nend\nobjective(solve(weaker; N = 50, display = false))",
+     "info": "julia"
+    },
+    {
+     "output": {
+      "text/plain": "0.010121936179850577"
+     }
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "drift = [term.sites for term in hamiltonian_terms(qu) if is_drift(term)]\ndriven = [term.sites for term in hamiltonian_terms(qu) if !is_drift(term)]\n(; sites = site_dimensions(qu), drift, driven)",
+     "info": "julia"
+    },
+    {
+     "output": {
+      "text/plain": "(sites = [2, 2], drift = [[1, 2], [2]], driven = [[1], [1], [2], [2]])"
+     }
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "using LinearAlgebra\neigvals(Hermitian(Matrix(hamiltonian_matrix(qu, 0.0, zeros(4), 0.0))))      # without control, δ = 0",
+     "info": "julia"
+    },
+    {
+     "output": {
+      "text/plain": "4-element Vector{Float64}:\n -0.25\n -0.25\n  0.25\n  0.25"
+     }
+    }
+   ],
+   "kind": "example"
+  }
+ ],
+ "run": "53100763951",
+ "seconds": 121.3
+}

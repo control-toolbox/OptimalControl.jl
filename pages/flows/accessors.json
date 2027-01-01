@@ -1,0 +1,258 @@
+{
+ "block_seconds": [
+  0.0,
+  0.9,
+  0.11,
+  0.82,
+  0.06,
+  0.04,
+  0.7,
+  1.0,
+  0.8,
+  0.44,
+  0.07,
+  0.19,
+  0.09,
+  0.24,
+  0.0
+ ],
+ "commit": "66f1ddaa9",
+ "date": "2027-01-01T07:12:35.648",
+ "files": {},
+ "gpu": false,
+ "julia": "1.12.7",
+ "key": "8d68dc908baab016912cf0d73ff85d27f57b7eb65b190614837485717e8b5b90",
+ "manifest": "40b75d2c55c5",
+ "outputs": [
+  {
+   "children": [
+    {
+     "code": "using OptimalControl\nusing OrdinaryDiffEqTsit5",
+     "info": "julia"
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "ocp = @def begin\n    t ∈ [0, 1], time\n    x = (q, v) ∈ R², state\n    u ∈ R, control\n    x(0) == [-1, 0]\n    x(1) == [0, 0]\n    ẋ(t) == [v(t), u(t)]\n    0.5∫(u(t)^2) → min\nend\n\nf = Flow(ocp, (x, p) -> p[2])\nx, p = [-1, 0], [12, 6]",
+     "info": "julia"
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> h = hamiltonian(f)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "ComposedHamiltonian: autonomous, fixed (no variable)\n  natural call: h(x, p)\n  uniform call: h(t, x, p, v)",
+     "info": "documenter-ansi"
+    },
+    {
+     "code": "julia> h(x, p)   # 12 × 0 + 6²/2",
+     "info": "julia-repl"
+    },
+    {
+     "code": "18.0",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> Hv = hamiltonian_vector_field(f)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "HamiltonianVectorField: autonomous, fixed (no variable), out-of-place\n  natural call: f(x, p)\n  uniform call: f(t, x, p, v)",
+     "info": "documenter-ansi"
+    },
+    {
+     "code": "julia> Hv(x, p)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "([0.0, 6.0], [-0.0, -12.0])",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> H = pseudo_hamiltonian(f)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "PseudoHamiltonian: autonomous, fixed (no variable)\n  natural call: h̃(x, p, u)\n  uniform call: h̃(t, x, p, u, v)",
+     "info": "documenter-ansi"
+    },
+    {
+     "code": "julia> u = control_law(f)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "ControlLaw: dyn-closed-loop, autonomous, fixed (no variable)\n  natural call: u(x, p)\n  uniform call: u(t, x, p, v)",
+     "info": "documenter-ansi"
+    },
+    {
+     "code": "julia> u(x, p)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "6",
+     "info": "documenter-ansi"
+    },
+    {
+     "code": "julia> H(x, p, u(x, p))",
+     "info": "julia-repl"
+    },
+    {
+     "code": "18.0",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> ∇h = hamiltonian_gradient(f);",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> ∇h(x, p)   # (∇ₓh, ∇ₚh) = ((0, 12), (0, 6))",
+     "info": "julia-repl"
+    },
+    {
+     "code": "([0.0, 12.0], [0.0, 6.0])",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> ∇H = pseudo_hamiltonian_gradient(f);",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> ∇H(x, p, u(x, p))   # the same, at u = p₂",
+     "info": "julia-repl"
+    },
+    {
+     "code": "([0.0, 12.0], [0.0, 6.0])",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> Hv2 = hamiltonian_vector_field(Hamiltonian((x, p) -> p[1] * x[2] + p[2]^2 / 2));",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> Hv2(x, p)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "([0.0, 6.0], [-0.0, -12.0])",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> Fx = vector_field(Flow(VectorField(x -> -x)))",
+     "info": "julia-repl"
+    },
+    {
+     "code": "VectorField: autonomous, fixed (no variable), out-of-place\n  natural call: f(x)\n  uniform call: f(t, x, v)",
+     "info": "documenter-ansi"
+    },
+    {
+     "code": "julia> Fx(2.0)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "-2.0",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> hamiltonian(Flow(HamiltonianVectorField((x, p) -> ([x[2], p[2]], [0, -p[1]]))))",
+     "info": "julia-repl"
+    },
+    {
+     "code": "ERROR: \u001b[31mIncorrectArgument\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mno Hamiltonian available for this flow\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mGot     \u001b[0m  \u001b[33ma flow built from a Hamiltonian vector field: it stores X_H, with no scalar Hamiltonian and no control law\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mExpected\u001b[0m  \u001b[32ma flow that carries a Hamiltonian\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mContext \u001b[0m  hamiltonian(flow)\n\u001b[2m│\u001b[0m  \u001b[1mHint    \u001b[0m  \u001b[32mUse hamiltonian_vector_field(flow) to get X_H, or build the flow from a scalar Hamiltonian\u001b[0m\n\u001b[2m└─\u001b[0m",
+     "info": "documenter-ansi"
+    },
+    {
+     "code": "julia> hamiltonian(Flow(VectorField(x -> -x)))",
+     "info": "julia-repl"
+    },
+    {
+     "code": "ERROR: \u001b[31mIncorrectArgument\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mno Hamiltonian available for this flow\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mGot     \u001b[0m  \u001b[33ma state flow: it integrates ẋ = f(t, x, v), with no costate and no Hamiltonian\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mExpected\u001b[0m  \u001b[32ma flow that carries a Hamiltonian\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mContext \u001b[0m  hamiltonian(flow)\n\u001b[2m│\u001b[0m  \u001b[1mHint    \u001b[0m  \u001b[32mUse vector_field(flow) to get its vector field\u001b[0m\n\u001b[2m└─\u001b[0m",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> integrator(f)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "\u001b[1;34mSciML{CPU}\u001b[0m (instance, id=\u001b[33m:sciml\u001b[0m)\n\u001b[2m├─ \u001b[0m\u001b[1;34minternalnorm\u001b[0m = \u001b[32mreal_norm\u001b[0m  [\u001b[90mdefault\u001b[0m]\n\u001b[2m├─ \u001b[0m\u001b[1;34malg\u001b[0m = \u001b[32mTsit5\u001b[0m  [\u001b[90mdefault\u001b[0m]\n\u001b[2m├─ \u001b[0m\u001b[1;34mreltol\u001b[0m = \u001b[32m1.0e-8\u001b[0m  [\u001b[90mdefault\u001b[0m]\n\u001b[2m├─ \u001b[0m\u001b[1;34msave_everystep\u001b[0m = \u001b[32mauto\u001b[0m  [\u001b[90mdefault\u001b[0m]\n\u001b[2m├─ \u001b[0m\u001b[1;34mabstol\u001b[0m = \u001b[32m1.0e-8\u001b[0m  [\u001b[90mdefault\u001b[0m]\n\u001b[2m├─ \u001b[0m\u001b[1;34msave_start\u001b[0m = \u001b[32mauto\u001b[0m  [\u001b[90mdefault\u001b[0m]\n\u001b[2m└─ \u001b[0m\u001b[1;34mdense\u001b[0m = \u001b[32mauto\u001b[0m  [\u001b[90mdefault\u001b[0m]\n\u001b[90mTip: use describe(SciML{CPU}) to see all available options.\u001b[0m",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> system(f)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "\u001b[1;34mHamiltonianSystem\u001b[0m\n\u001b[2m├─ \u001b[0m\u001b[90mtime_dependence\u001b[0m: \u001b[36mAutonomous\u001b[0m\n\u001b[2m├─ \u001b[0m\u001b[90mvariable_dependence\u001b[0m: \u001b[36mFixed\u001b[0m\n\u001b[2m├─ \u001b[0mComposedHamiltonian: autonomous, fixed (no variable)\n\u001b[2m│\u001b[0m    natural call: h(x, p)\n\u001b[2m│\u001b[0m    uniform call: h(t, x, p, v)\n\u001b[2m└─ \u001b[0m\u001b[90mbackend\u001b[0m: \u001b[1;34mDifferentiationInterface{CPU}\u001b[0m(\u001b[1;34mad_backend\u001b[0m=\u001b[32mAutoForwardDiff\u001b[0m)",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [],
+   "kind": "example"
+  }
+ ],
+ "run": "53100763951",
+ "seconds": 5.5
+}

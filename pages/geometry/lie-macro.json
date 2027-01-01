@@ -1,0 +1,201 @@
+{
+ "block_seconds": [
+  0.0,
+  0.7,
+  1.6,
+  0.09,
+  5.29,
+  0.0,
+  0.88,
+  0.0,
+  0.03,
+  0.11,
+  0.1,
+  0.84
+ ],
+ "commit": "66f1ddaa9",
+ "date": "2027-01-01T07:12:32.090",
+ "files": {},
+ "gpu": false,
+ "julia": "1.12.7",
+ "key": "dc07524d3d58f6affa5f5491cd6d45d5b90da19a9002f1e58d5f8037d730cda7",
+ "manifest": "40b75d2c55c5",
+ "outputs": [
+  {
+   "children": [
+    {
+     "code": "using OptimalControl",
+     "info": "julia"
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> F1 = VectorField(x -> [0, -x[3], x[2]]);",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> F2 = VectorField(x -> [x[3], 0, -x[1]]);",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> F12 = @Lie [F1, F2]",
+     "info": "julia-repl"
+    },
+    {
+     "code": "VectorField: autonomous, fixed (no variable), out-of-place\n  natural call: f(x)\n  uniform call: f(t, x, v)",
+     "info": "documenter-ansi"
+    },
+    {
+     "code": "julia> F12([1.0, 2.0, 3.0])",
+     "info": "julia-repl"
+    },
+    {
+     "code": "3-element Vector{Float64}:\n  2.0\n -1.0\n -0.0",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> F3 = VectorField(x -> x);",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> F123 = @Lie [[F1, F2], F3];",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> F123([1.0, 2.0, 3.0])",
+     "info": "julia-repl"
+    },
+    {
+     "code": "3-element Vector{Float64}:\n 0.0\n 0.0\n 0.0",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> H0(x, p) = p[1] * x[2] - p[2] * x[1];",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> H1(x, p) = p[2];",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> H01 = @Lie {H0, H1}",
+     "info": "julia-repl"
+    },
+    {
+     "code": "Hamiltonian: autonomous, fixed (no variable)\n  natural call: h(x, p)\n  uniform call: h(t, x, p, v)",
+     "info": "documenter-ansi"
+    },
+    {
+     "code": "julia> H001 = @Lie {H0, {H0, H1}};",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> x, p = [1.0, 2.0], [3.0, 4.0];",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> H01(x, p)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "-3.0",
+     "info": "documenter-ansi"
+    },
+    {
+     "code": "julia> H001(x, p)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "-4.0",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> X(t, x) = [t + x[2], -x[1]];",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> Y(t, x) = [x[1], t * x[2]];",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> Z = @Lie [X, Y] is_autonomous=false",
+     "info": "julia-repl"
+    },
+    {
+     "code": "VectorField: non-autonomous, fixed (no variable), out-of-place\n  natural call: f(t, x)\n  uniform call: f(t, x, v)",
+     "info": "documenter-ansi"
+    },
+    {
+     "code": "julia> Z(1.0, [1.0, 2.0])",
+     "info": "julia-repl"
+    },
+    {
+     "code": "2-element Vector{Float64}:\n 1.0\n 0.0",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [],
+   "kind": "example"
+  },
+  {
+   "children": [],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> y = [1.0, 2.0, 3.0];",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> @Lie [F1, F2](y) + 4 * [F1, F2](y)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "3-element Vector{Float64}:\n 10.0\n -5.0\n -0.0",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [],
+   "kind": "example"
+  },
+  {
+   "children": [],
+   "kind": "example"
+  }
+ ],
+ "run": "53100763951",
+ "seconds": 9.7
+}

@@ -1,0 +1,173 @@
+{
+ "block_seconds": [
+  20.81,
+  0.01,
+  0.01,
+  0.01,
+  0.01,
+  0.01,
+  0.01,
+  0.01,
+  0.02,
+  0.01,
+  0.01,
+  0.04
+ ],
+ "commit": "66f1ddaa9",
+ "date": "2027-01-01T07:12:00.880",
+ "files": {},
+ "gpu": false,
+ "julia": "1.12.7",
+ "key": "8ba1e05d143eb51b6451f159adc5835e4e39faffae404ad10f4fd212388c12d8",
+ "manifest": "40b75d2c55c5",
+ "outputs": [
+  {
+   "kind": "setup"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> Lie(X, f)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "ERROR: \u001b[31mPreconditionError\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1m`Lie(X, f) / Lie(X, Y)` is deprecated\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mReason\u001b[0m  this spelling was removed in v2.1.0-beta\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mHint  \u001b[0m  \u001b[32muse ad(X, f) or ad(X, Y)\u001b[0m\n\u001b[2m└─\u001b[0m",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> X ⋅ f",
+     "info": "julia-repl"
+    },
+    {
+     "code": "ERROR: \u001b[31mPreconditionError\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1m`X \\cdot f` is deprecated\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mReason\u001b[0m  this spelling was removed in v2.1.0-beta\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mHint  \u001b[0m  \u001b[32muse ad(X, f)\u001b[0m\n\u001b[2m└─\u001b[0m",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> HamiltonianLift(f)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "ERROR: \u001b[31mPreconditionError\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1m`HamiltonianLift` is deprecated\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mReason\u001b[0m  this spelling was removed in v2.1.0-beta\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mHint  \u001b[0m  \u001b[32muse Lift(f) for a plain function, or CTLie.LiftedHamiltonianFunction\u001b[0m\n\u001b[2m└─\u001b[0m",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> time(ocp)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "ERROR: \u001b[31mPreconditionError\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1m`time(ocp)` is deprecated\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mReason\u001b[0m  this spelling was removed in v2.1.0-beta\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mHint  \u001b[0m  \u001b[32muse times(ocp)\u001b[0m\n\u001b[2m└─\u001b[0m",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> time(sol)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "ERROR: \u001b[31mPreconditionError\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1m`time(sol)` is deprecated\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mReason\u001b[0m  this spelling was removed in v2.1.0-beta\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mHint  \u001b[0m  \u001b[32muse time_grid(sol)\u001b[0m\n\u001b[2m└─\u001b[0m",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> success(sol)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "ERROR: \u001b[31mPreconditionError\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1m`success(sol)` is deprecated\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mReason\u001b[0m  this spelling was removed in v2.1.0-beta\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mHint  \u001b[0m  \u001b[32muse successful(sol)\u001b[0m\n\u001b[2m└─\u001b[0m",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> Flow(f)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "ERROR: \u001b[31mPreconditionError\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1m`Flow(f::Function)` is deprecated\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mReason\u001b[0m  this spelling was removed in v2.1.0-beta\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mHint  \u001b[0m  \u001b[32muse Flow(VectorField(f)), Flow(Hamiltonian(f)), or Flow(HamiltonianVectorField(f))\u001b[0m\n\u001b[2m└─\u001b[0m",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> Flow(ocp, (x, p, v) -> 0, g, μ)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "ERROR: \u001b[31mPreconditionError\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mFlow(ocp, …) with extra positional arguments is not supported\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mReason \u001b[0m  passing a control law, state constraint or multiplier as a positional argument is not handled by the OCP flow constructor\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mContext\u001b[0m  Flow(ocp::CTModels.Models.Model) — positional-argument guard\n\u001b[2m│\u001b[0m  \u001b[1mHint   \u001b[0m  \u001b[32mFlow(ocp, u) takes the control law positionally; pass the constraints and their multipliers as a keyword: Flow(ocp, u; multipliers=g => μ)\u001b[0m\n\u001b[2m└─\u001b[0m",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> fh(t0, x0, p0, tf, λ)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "ERROR: \u001b[31mPreconditionError\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1m`f(t0, x0, p0, tf, lambda)` is deprecated\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mReason\u001b[0m  this spelling was removed in v2.1.0-beta\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mHint  \u001b[0m  \u001b[32muse f(t0, x0, p0, tf; variable=lambda)\u001b[0m\n\u001b[2m└─\u001b[0m",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> fs(t0, 1.0, tf, λ)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "ERROR: \u001b[31mPreconditionError\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1m`f(t0, x0, tf, lambda)` is deprecated\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mReason\u001b[0m  this spelling was removed in v2.1.0-beta\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mHint  \u001b[0m  \u001b[32muse f(t0, x0, tf; variable=lambda)\u001b[0m\n\u001b[2m└─\u001b[0m",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> fh(t0, x0, p0, tf; variable=λ, augment=true)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "ERROR: \u001b[31mPreconditionError\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1maugment=true is not supported (removed in v2.1.0-beta)\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mReason \u001b[0m  the `augment` keyword was renamed to `variable_costate`, with the same behaviour\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mContext\u001b[0m  OptimalControlFlow point evaluation — deprecated `augment` keyword guard\n\u001b[2m│\u001b[0m  \u001b[1mHint   \u001b[0m  \u001b[32muse variable_costate=true instead of augment=true\u001b[0m\n\u001b[2m└─\u001b[0m",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  }
+ ],
+ "run": "53100763951",
+ "seconds": 21.0
+}

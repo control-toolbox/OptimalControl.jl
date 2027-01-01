@@ -1,0 +1,186 @@
+{
+ "block_seconds": [
+  0.0,
+  1.13,
+  4.59,
+  1.19,
+  0.0,
+  12.27,
+  0.0,
+  3.19,
+  0.0,
+  5.31,
+  0.01,
+  0.04
+ ],
+ "commit": "66f1ddaa9",
+ "date": "2027-01-01T07:12:11.881",
+ "files": {},
+ "gpu": false,
+ "julia": "1.12.7",
+ "key": "7c70fe54adaadb18d4797ac6d4871131a6f87ff4b9b955e0d6cc9fece965fc9d",
+ "manifest": "40b75d2c55c5",
+ "outputs": [
+  {
+   "children": [
+    {
+     "code": "using OptimalControl\nusing OrdinaryDiffEqTsit5",
+     "info": "julia"
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> H(x, p) = p[1] * x[2] + p[2] * x[1];",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> G(x, p) = x[1]^2 + p[2]^2;",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> x, p = [1.0, 2.0], [3.0, 4.0];",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> Poisson(H, G)(x, p)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "-20.0",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> HT = Hamiltonian(H);",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> GT = Hamiltonian(G);",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> B = Poisson(HT, GT)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "Hamiltonian: autonomous, fixed (no variable)\n  natural call: h(x, p)\n  uniform call: h(t, x, p, v)",
+     "info": "documenter-ansi"
+    },
+    {
+     "code": "julia> Poisson(B, GT)(x, p)   # {{H, G}, G}",
+     "info": "julia-repl"
+    },
+    {
+     "code": "-32.0",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> Ht(t, x, p) = t + H(x, p);",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> Gt(t, x, p) = t^2 + G(x, p);",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> Poisson(Ht, Gt; is_autonomous=false)(1.0, x, p)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "-20.0",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "K(x, p) = x[1] * p[1] * p[2] + x[2]^3\n\nantisymmetry = Poisson(H, G)(x, p) + Poisson(G, H)(x, p)\nleibniz = Poisson((x, p) -> H(x, p) * G(x, p), K)(x, p) -\n          (H(x, p) * Poisson(G, K)(x, p) + G(x, p) * Poisson(H, K)(x, p))\njacobi = Poisson(Poisson(H, G), K)(x, p) + Poisson(Poisson(K, H), G)(x, p) +\n         Poisson(Poisson(G, K), H)(x, p)\n@show antisymmetry leibniz jacobi",
+     "info": "julia"
+    },
+    {
+     "output": {
+      "text/plain": "antisymmetry = 0.0\nleibniz = 0.0\njacobi = 0.0"
+     }
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "Hn(t, x, p) = p[1] * x[2] + p[2]^2 / 2 + t * x[1]\nGn(t, x, p) = t * p[1] + x[1] * x[2]\n\nflow = Flow(Hamiltonian(Hn; is_autonomous=false); reltol=1e-12, abstol=1e-12)\nG_along(t) = Gn(t, flow(0.0, x, p, t)...)\n\nt, h = 0.5, 1e-4\nxt, pt = flow(0.0, x, p, t)\nlhs = (G_along(t + h) - G_along(t - h)) / 2h\nrhs = ∂ₜ(Gn)(t, xt, pt) + Poisson(Hn, Gn; is_autonomous=false)(t, xt, pt)\n@show lhs rhs",
+     "info": "julia"
+    },
+    {
+     "output": {
+      "text/plain": "lhs = 21.929699666296543\nrhs = 21.92969970703124"
+     }
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "H0(q, p) = p[1] * cos(q[3]) + p[2] * (sin(q[3]) + q[1])\nH1(q, p) = p[3]\n\nH01 = Poisson(H0, H1)\nH001 = Poisson(H0, H01)\nH101 = Poisson(H1, H01)\n\nq = [0.3, -0.1, 0.5]\np_s = [1.7, 1.7 * tan(q[3]), 0]   # a point where H₁ = H₀₁ = 0\nu_s = -H001(q, p_s) / H101(q, p_s)\n@show H1(q, p_s) H01(q, p_s) u_s sin(q[3])^2",
+     "info": "julia"
+    },
+    {
+     "output": {
+      "text/plain": "H1(q, p_s) = 0.0\nH01(q, p_s) = 0.0\nu_s = 0.22984884706593012\nsin(q[3]) ^ 2 = 0.22984884706593015"
+     }
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> XV = VectorField(x -> [x[2], -x[1]]);",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> Poisson(XV, x -> x[1])",
+     "info": "julia-repl"
+    },
+    {
+     "code": "ERROR: \u001b[31mIncorrectArgument\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mPoisson is not defined for AbstractVectorField operands\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mContext\u001b[0m  Poisson on AbstractVectorField\n\u001b[2m│\u001b[0m  \u001b[1mHint   \u001b[0m  \u001b[32mUse ad(X, Y) for the Lie bracket of VectorFields\u001b[0m\n\u001b[2m└─\u001b[0m",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  }
+ ],
+ "run": "53100763951",
+ "seconds": 27.8
+}

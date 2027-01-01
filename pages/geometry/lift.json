@@ -1,0 +1,197 @@
+{
+ "block_seconds": [
+  0.0,
+  0.04,
+  0.0,
+  0.05,
+  0.05,
+  0.04,
+  0.0,
+  1.21,
+  1.2,
+  0.02
+ ],
+ "commit": "66f1ddaa9",
+ "date": "2027-01-01T07:12:38.255",
+ "files": {},
+ "gpu": false,
+ "julia": "1.12.7",
+ "key": "7e6ad02e24f24f9a0ad5f1d1a8d57d783507d8e8f15f14cd00287a670603c12c",
+ "manifest": "40b75d2c55c5",
+ "outputs": [
+  {
+   "children": [
+    {
+     "code": "using OptimalControl\nusing OrdinaryDiffEqTsit5",
+     "info": "julia"
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> X(x) = [x[2], -x[1]];",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> H = Lift(X)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "LiftedHamiltonianFunction: autonomous, fixed (no variable)\n  call: h(x, p) = p' * f(x)",
+     "info": "documenter-ansi"
+    },
+    {
+     "code": "julia> x, p = [1.0, 2.0], [3.0, 4.0];",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> H(x, p)   # 3 × 2 + 4 × (-1)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "2.0",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> H isa Function",
+     "info": "julia-repl"
+    },
+    {
+     "code": "true",
+     "info": "documenter-ansi"
+    },
+    {
+     "code": "julia> H isa AbstractHamiltonian",
+     "info": "julia-repl"
+    },
+    {
+     "code": "false",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> XV = VectorField(x -> [x[2], -x[1]]);",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> HV = Lift(XV)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "Hamiltonian: autonomous, fixed (no variable)\n  natural call: h(x, p)\n  uniform call: h(t, x, p, v)",
+     "info": "documenter-ansi"
+    },
+    {
+     "code": "julia> HV isa AbstractHamiltonian",
+     "info": "julia-repl"
+    },
+    {
+     "code": "true",
+     "info": "documenter-ansi"
+    },
+    {
+     "code": "julia> HV(x, p)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "2.0",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> Ht = Lift((t, x) -> [t * x[2], -x[1]]; is_autonomous=false)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "LiftedHamiltonianFunction: non-autonomous, fixed (no variable)\n  call: h(t, x, p) = p' * f(t, x)",
+     "info": "documenter-ansi"
+    },
+    {
+     "code": "julia> Ht(2.0, x, p)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "8.0",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> Hv = Lift((x, v) -> [x[2] + v, -x[1]]; is_variable=true)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "LiftedHamiltonianFunction: autonomous, variable\n  call: h(x, p, v) = p' * f(x, v)",
+     "info": "documenter-ansi"
+    },
+    {
+     "code": "julia> Hv(x, p, 1.0)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "5.0",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> f = Flow(Lift(VectorField(x -> -x)));",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> xf, pf = f(0, x, p, 1)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "([0.3678794412274374, 0.7357588824548748], [8.154845485865408, 10.873127314487212])",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> Lift(HamiltonianVectorField((x, p) -> (p, -x)))",
+     "info": "julia-repl"
+    },
+    {
+     "code": "ERROR: \u001b[31mIncorrectArgument\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mLift does not support HamiltonianVectorField (signature is (x, p), not (x))\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mGot     \u001b[0m  \u001b[33mHamiltonianVectorField\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mExpected\u001b[0m  \u001b[32mplain VectorField\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mContext \u001b[0m  Lift on AbstractVectorField\n\u001b[2m│\u001b[0m  \u001b[1mHint    \u001b[0m  \u001b[32mA HamiltonianVectorField already lives on the cotangent space: there is nothing to lift\u001b[0m\n\u001b[2m└─\u001b[0m",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  }
+ ],
+ "run": "53100763951",
+ "seconds": 2.6
+}

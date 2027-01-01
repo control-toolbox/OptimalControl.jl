@@ -1,0 +1,124 @@
+{
+ "block_seconds": [
+  21.31,
+  13.69,
+  11.14,
+  0.07,
+  0.11,
+  0.41,
+  0.0,
+  0.6,
+  0.02
+ ],
+ "commit": "66f1ddaa9",
+ "date": "2027-01-01T07:11:39.913",
+ "files": {},
+ "gpu": false,
+ "julia": "1.12.7",
+ "key": "ea6aab3b200565efce26f9c7e5e2cf83878c6934b13357f52e84334e3d39cd3d",
+ "manifest": "40b75d2c55c5",
+ "outputs": [
+  {
+   "children": [
+    {
+     "code": "using OptimalControl\nusing NLPModelsIpopt\n\nt0 = 0\ntf = 1\nx0 = [-1, 0]\n\nocp = @def begin\n    t ∈ [t0, tf], time\n    x = (q, v) ∈ R², state\n    u ∈ R, control\n    x(t0) == x0\n    x(tf) == [0, 0]\n    ẋ(t) == [v(t), u(t)]\n    0.5∫(u(t)^2) → min\nend\n\nsol = solve(ocp)",
+     "info": "julia"
+    },
+    {
+     "output": {
+      "text/plain": "▫ This is OptimalControl 3.1.0, solving with: \u001b[1;36mcollocation\u001b[0m → \u001b[1;36madnlp\u001b[0m → \u001b[1;36mipopt\u001b[0m (\u001b[1;35mcpu\u001b[0m)\n\n  📦 Configuration:\n   ├─ \u001b[1;39mDiscretizer\u001b[0m: \u001b[1;36mcollocation\u001b[0m\n   ├─ \u001b[1;39mModeler\u001b[0m: \u001b[1;36madnlp\u001b[0m\n   └─ \u001b[1;39mSolver\u001b[0m: \u001b[1;36mipopt\u001b[0m\n\n▫ This is Ipopt version 3.14.20, running with linear solver MUMPS 5.9.2.\n\nNumber of nonzeros in equality constraint Jacobian...:     1754\nNumber of nonzeros in inequality constraint Jacobian.:        0\nNumber of nonzeros in Lagrangian Hessian.............:      250\n\nTotal number of variables............................:      752\n                     variables with only lower bounds:        0\n                variables with lower and upper bounds:        0\n                     variables with only upper bounds:        0\nTotal number of equality constraints.................:      504\nTotal number of inequality constraints...............:        0\n        inequality constraints with only lower bounds:        0\n   inequality constraints with lower and upper bounds:        0\n        inequality constraints with only upper bounds:        0\n\niter    objective    inf_pr   inf_du lg(mu)  ||d||  lg(rg) alpha_du alpha_pr  ls\n   0  5.0000000e-03 1.10e+00 2.03e-14   0.0 0.00e+00    -  0.00e+00 0.00e+00   0\n   1  6.0000960e+00 2.22e-16 1.78e-15 -11.0 6.08e+00    -  1.00e+00 1.00e+00h  1\n\nNumber of Iterations....: 1\n\n                                   (scaled)                 (unscaled)\nObjective...............:   6.0000960015360247e+00    6.0000960015360247e+00\nDual infeasibility......:   1.7763568394002505e-15    1.7763568394002505e-15\nConstraint violation....:   2.2204460492503131e-16    2.2204460492503131e-16\nVariable bound violation:   0.0000000000000000e+00    0.0000000000000000e+00\nComplementarity.........:   0.0000000000000000e+00    0.0000000000000000e+00\nOverall NLP error.......:   1.7763568394002505e-15    1.7763568394002505e-15\n\n\nNumber of objective function evaluations             = 2\nNumber of objective gradient evaluations             = 2\nNumber of equality constraint evaluations            = 2\nNumber of inequality constraint evaluations          = 0\nNumber of equality constraint Jacobian evaluations   = 2\nNumber of inequality constraint Jacobian evaluations = 0\nNumber of Lagrangian Hessian evaluations             = 1\nTotal seconds in IPOPT                               = 4.313\n\nEXIT: Optimal Solution Found."
+     }
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "sol = solve(ocp; grid_size=50, scheme=:trapeze, max_iter=100, print_level=0)",
+     "info": "julia"
+    },
+    {
+     "output": {
+      "text/plain": "▫ This is OptimalControl 3.1.0, solving with: \u001b[1;36mcollocation\u001b[0m → \u001b[1;36madnlp\u001b[0m → \u001b[1;36mipopt\u001b[0m (\u001b[1;35mcpu\u001b[0m)\n\n  📦 Configuration:\n   ├─ \u001b[1;39mDiscretizer\u001b[0m: \u001b[1;36mcollocation\u001b[0m (grid_size = 50, scheme = trapeze)\n   ├─ \u001b[1;39mModeler\u001b[0m: \u001b[1;36madnlp\u001b[0m\n   └─ \u001b[1;39mSolver\u001b[0m: \u001b[1;36mipopt\u001b[0m (max_iter = 100, print_level = 0)"
+     }
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "using MadNLP\nsol = solve(ocp, :madnlp; print_level=MadNLP.ERROR)",
+     "info": "julia"
+    },
+    {
+     "output": {
+      "text/plain": "▫ This is OptimalControl 3.1.0, solving with: \u001b[1;36mcollocation\u001b[0m → \u001b[1;36madnlp\u001b[0m → \u001b[1;36mmadnlp\u001b[0m (\u001b[1;35mcpu\u001b[0m)\n\n  📦 Configuration:\n   ├─ \u001b[1;39mDiscretizer\u001b[0m: \u001b[1;36mcollocation\u001b[0m\n   ├─ \u001b[1;39mModeler\u001b[0m: \u001b[1;36madnlp\u001b[0m\n   └─ \u001b[1;39mSolver\u001b[0m: \u001b[1;36mmadnlp\u001b[0m (linear_solver = MumpsSolver [cpu-dependent], print_level = ERROR)"
+     }
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "sol = solve(ocp; display=false)",
+     "info": "julia"
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> solve(ocp, :collocation; solver=OptimalControl.MadNLP())",
+     "info": "julia-repl"
+    },
+    {
+     "code": "ERROR: \u001b[31mIncorrectArgument\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mCannot mix explicit components with symbolic description\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mGot     \u001b[0m  \u001b[33mexplicit components + symbolic description (:collocation,)\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mExpected\u001b[0m  \u001b[32meither explicit components OR symbolic description\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mContext \u001b[0m  solve function call\n\u001b[2m│\u001b[0m  \u001b[1mHint    \u001b[0m  \u001b[32mUse either solve(ocp; discretizer=..., modeler=..., solver=...) OR solve(ocp, :collocation, :adnlp, :ipopt)\u001b[0m\n\u001b[2m└─\u001b[0m",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "sol = solve(ocp; max_iter=0, display=false, print_level=0)\n@show successful(sol)              # did the solver report success?\n@show status(sol)                  # a Symbol, e.g. :first_order, :max_iter\n@show constraints_violation(sol)",
+     "info": "julia"
+    },
+    {
+     "output": {
+      "text/plain": "successful(sol) = false\nstatus(sol) = :max_iter\nconstraints_violation(sol) = 1.1"
+     }
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "sol = solve(ocp; display=false, print_level=0)\n@show successful(sol)\n@show status(sol)\n@show constraints_violation(sol)",
+     "info": "julia"
+    },
+    {
+     "output": {
+      "text/plain": "successful(sol) = true\nstatus(sol) = :first_order\nconstraints_violation(sol) = 2.220446049250313e-16"
+     }
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [],
+   "kind": "example"
+  }
+ ],
+ "run": "53100763951",
+ "seconds": 47.4
+}

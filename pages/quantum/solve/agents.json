@@ -1,0 +1,45 @@
+{
+ "block_seconds": [
+  0.61,
+  35.13
+ ],
+ "commit": "66f1ddaa9",
+ "date": "2027-01-01T07:09:14.301",
+ "files": {},
+ "gpu": false,
+ "julia": "1.12.7",
+ "key": "c649f8d581e993b961c3bf27ca5a6e2ecf971d39bf30a0103b8a3c7221788b8c",
+ "manifest": "40b75d2c55c5",
+ "outputs": [
+  {
+   "children": [
+    {
+     "code": "using OptimalControl.quOC, MadNLP\nfirst(option_table(), 2)",
+     "info": "julia"
+    },
+    {
+     "output": {
+      "text/plain": "2-element Vector{NamedTuple{(:name, :default, :allowed, :group, :doc)}}:\n (name = :solver, default = :madnlp, allowed = (:madnlp, :ipopt), group = \"NLP solver\", doc = \"The NLP solver: MadNLP (`CompactLBFGS`, `SparseKKTSystem`) or Ipopt (limited memory). When to change: Ipopt as a second opinion where MadNLP stalls (both are run in robustness studies); with quOC's default settings neither is uniformly better (same order of iterations and time per iteration); MadNLP converges on the B4 gates where Ipopt stalls (`p = 3` to 5), and on the B5(a) chains Ipopt was 1.4 to 15 times faster, with MUMPS in MadNLP (not measured again with `LDLSolver`). `barrier`, `linear_solver`, `lbfgs_init_value`, `lbfgs_reset` and `stall_window` are MadNLP only.\")\n (name = :substeps, default = :auto, allowed = (:auto, \"an integer ≥ 1\"), group = \"discretisation\", doc = \"The substeps `s` per interval. `:auto`: solve with `s = 1`, verify, and while `Δ > refine_tol` and fewer than `max_doublings` doublings, double `s` and solve again warm-started. When to change: a fixed integer for short probes and timings (no verification loop, one stage); keep `:auto` for a final solve. Resolved: the final `s`.\")"
+     }
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "CNOT = [1 0 0 0; 0 1 0 0; 0 0 0 1; 0 0 1 0]\nqu = @def begin\n    t ∈ [0, 10], time\n    q ∈ L(C² ⊗ C²), state\n    u ∈ R⁴, control\n    (X, Y, Z) = spin_matrices, operators\n    q̇(t) == -im * (Z₁*Z₂ + u₁(t)*X₁ + u₂(t)*Y₁ + u₃(t)*X₂ + u₄(t)*Y₂) * q(t)\n    -ones(4) ≤ u(t) ≤ ones(4)\n    gate_infidelity(q(10), CNOT) → min\nend\n\nsol = solve(qu; N = 50, g_target = 1e-8, max_time = 300, display = false)\n(; success = successful(sol), status = status(sol), cost = infos(sol)[:verification].g_exact, iterations = iterations(sol))",
+     "info": "julia"
+    },
+    {
+     "output": {
+      "text/plain": "(success = true, status = :target, cost = 4.038708811826552e-9, iterations = 31)"
+     }
+    }
+   ],
+   "kind": "example"
+  }
+ ],
+ "run": "53100763951",
+ "seconds": 35.8
+}

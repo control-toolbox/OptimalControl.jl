@@ -1,0 +1,237 @@
+{
+ "block_seconds": [
+  0.36,
+  31.17,
+  12.87,
+  1.3,
+  0.11,
+  0.38,
+  0.01,
+  1.9,
+  0.0,
+  0.0,
+  0.05,
+  76.88,
+  0.06
+ ],
+ "commit": "66f1ddaa9",
+ "date": "2027-01-01T07:03:23.678",
+ "files": {},
+ "gpu": false,
+ "julia": "1.12.7",
+ "key": "6ec858243cfb5424f2bb85cbf347a51b4e9d734cff951f1dbde57b8ab1a15a93",
+ "manifest": "40b75d2c55c5",
+ "outputs": [
+  {
+   "children": [
+    {
+     "code": "using OptimalControl\nusing NLPModelsIpopt\n\nt0 = 0\ntf = 1\nx0 = [-1, 0]\n\nocp = @def begin\n    t ∈ [t0, tf], time\n    x = (q, v) ∈ R², state\n    u ∈ R, control\n    x(t0) == x0\n    x(tf) == [0, 0]\n    ẋ(t) == [v(t), u(t)]\n    0.5∫(u(t)^2) → min\nend",
+     "info": "julia"
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "sol = solve(ocp; display=false)",
+     "info": "julia"
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> using JLD2",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> export_ocp_solution(sol; format=:JLD, filename=\"solution\")",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> sol_jld = import_ocp_solution(ocp; format=:JLD, filename=\"solution\");",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> objective(sol_jld) == objective(sol)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "true",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> using JSON",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> export_ocp_solution(sol; format=:JSON, filename=\"solution\")",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> sol_json = import_ocp_solution(ocp; format=:JSON, filename=\"solution\");",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> objective(sol_json) == objective(sol)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "true",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> tg = time_grid(sol);",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> time_grid(sol_json) == tg",
+     "info": "julia-repl"
+    },
+    {
+     "code": "true",
+     "info": "documenter-ansi"
+    },
+    {
+     "code": "julia> all(state(sol_json)(t) == state(sol)(t) for t in tg)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "true",
+     "info": "documenter-ansi"
+    },
+    {
+     "code": "julia> status(sol_json)",
+     "info": "julia-repl"
+    },
+    {
+     "code": ":first_order",
+     "info": "documenter-ansi"
+    },
+    {
+     "code": "julia> iterations(sol_json) == iterations(sol)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "true",
+     "info": "documenter-ansi"
+    },
+    {
+     "code": "julia> model(sol_json) === ocp",
+     "info": "julia-repl"
+    },
+    {
+     "code": "true",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> filesize(\"solution.jld2\")",
+     "info": "julia-repl"
+    },
+    {
+     "code": "40969",
+     "info": "documenter-ansi"
+    },
+    {
+     "code": "julia> filesize(\"solution.json\")",
+     "info": "julia-repl"
+    },
+    {
+     "code": "74886",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> sol_warm = solve(ocp; init=sol_jld, display=false);",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> iterations(sol)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "1",
+     "info": "documenter-ansi"
+    },
+    {
+     "code": "julia> iterations(sol_warm)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "0",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> export_ocp_solution(sol; format=:JLD, filename=\"sol.jld2\")",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> isfile(\"sol.jld2\")",
+     "info": "julia-repl"
+    },
+    {
+     "code": "true",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [],
+   "kind": "example"
+  },
+  {
+   "kind": "eval",
+   "markdown": "```ansi julia-repl-runs=julia:16,ansi:8\njulia> using OptimalControl\n\njulia> using NLPModelsIpopt\n\njulia> ocp = @def begin\n    t ∈ [0, 1], time\n    x ∈ R, state\n    u ∈ R, control\n    x(0) == 1\n    ẋ(t) == u(t)\n    ∫(u(t)^2) → min\nend\n\njulia> sol = solve(ocp; display=false)\n\njulia> export_ocp_solution(sol; format=:JLD)\nERROR: \u001b[31mExtensionError\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mmissing dependencies to export solutions to JLD2 format\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mMissing\u001b[0m  \u001b[33mJLD2\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mHint   \u001b[0m  \u001b[32mRun: using JLD2\u001b[0m\n\u001b[2m└─\u001b[0m\n```\n"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> export_ocp_solution(sol; format=:XML)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "ERROR: \u001b[31mIncorrectArgument\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mInvalid export format specified\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mGot     \u001b[0m  \u001b[33mformat=XML\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mExpected\u001b[0m  \u001b[32m:JLD or :JSON\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mContext \u001b[0m  export_ocp_solution - validating export format\n\u001b[2m│\u001b[0m  \u001b[1mHint    \u001b[0m  \u001b[32mUse format=:JLD for binary files or format=:JSON for text files\u001b[0m\n\u001b[2m└─\u001b[0m",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  }
+ ],
+ "run": "53100763951",
+ "seconds": 125.1
+}

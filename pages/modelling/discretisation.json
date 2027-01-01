@@ -1,0 +1,356 @@
+{
+ "block_seconds": [
+  0.36,
+  2.13,
+  0.07,
+  0.03,
+  44.78,
+  0.41,
+  0.0,
+  1.97,
+  0.1,
+  0.02,
+  0.13,
+  0.04,
+  0.47,
+  0.35,
+  1.75,
+  0.0
+ ],
+ "commit": "66f1ddaa9",
+ "date": "2027-01-01T07:12:22.430",
+ "files": {},
+ "gpu": false,
+ "julia": "1.12.7",
+ "key": "97e6079cc3f6ff2aeac7ec3ea687890a3cf20bc2c291029ce080c8850b540535",
+ "manifest": "40b75d2c55c5",
+ "outputs": [
+  {
+   "children": [
+    {
+     "code": "using OptimalControl\nusing NLPModelsIpopt   # the Ipopt solver\nusing MadNLP           # the MadNLP solver\n\nt0 = 0\ntf = 1\nx0 = [-1, 0]\n\nocp = @def begin\n    t ∈ [t0, tf], time\n    x = (q, v) ∈ R², state\n    u ∈ R, control\n    x(t0) == x0\n    x(tf) == [0, 0]\n    ẋ(t) == [v(t), u(t)]\n    0.5∫(u(t)^2) → min\nend",
+     "info": "julia"
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> discretizer = OptimalControl.Collocation(grid_size=100, scheme=:trapeze)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "\u001b[1;34mCollocation\u001b[0m (instance, id=\u001b[33m:collocation\u001b[0m)\n\u001b[2m├─ \u001b[0m\u001b[1;34mgrid_size\u001b[0m = \u001b[32m100\u001b[0m  [\u001b[90muser\u001b[0m]\n\u001b[2m├─ \u001b[0m\u001b[1;34mscheme\u001b[0m = \u001b[32mtrapeze\u001b[0m  [\u001b[90muser\u001b[0m]\n\u001b[2m└─ \u001b[0m\u001b[1;34mtime_grid\u001b[0m = \u001b[32mnothing\u001b[0m  [\u001b[90mdefault\u001b[0m]\n\u001b[90mTip: use describe(Collocation) to see all available options.\u001b[0m",
+     "info": "documenter-ansi"
+    },
+    {
+     "code": "julia> docp = discretize(ocp, discretizer)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "\u001b[1;34mDiscretizedModel\u001b[0m\n\u001b[2m├─ \u001b[0m\u001b[1;34mproblem\u001b[0m: state ∈ R², control ∈ R, times [0, 1]\n\u001b[2m├─ \u001b[0m\u001b[1;34mdiscretizer\u001b[0m: \u001b[1;34mCollocation\u001b[0m(\u001b[1;34mgrid_size\u001b[0m=\u001b[32m100\u001b[0m, \u001b[1;34mscheme\u001b[0m=\u001b[32mtrapeze\u001b[0m, \u001b[1;34mtime_grid\u001b[0m=\u001b[32mnothing\u001b[0m)\n\u001b[2m└─ \u001b[0m\u001b[1;34mcache\u001b[0m: CTDirect.DOCPCache",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> docp.cache",
+     "info": "julia-repl"
+    },
+    {
+     "code": "\u001b[1;34mDOCPCache\u001b[0m\n\u001b[2m├─ \u001b[0m\u001b[1;34mscheme\u001b[0m: Trapeze (Implicit Trapeze aka Crank-Nicolson, 2nd order, A-stable)\n\u001b[2m├─ \u001b[0m\u001b[1;34msteps\u001b[0m: 100\n\u001b[2m└─ \u001b[0m\u001b[1;34mNLP\u001b[0m: 303 variables, 204 constraints",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> ocp_model(docp) === ocp",
+     "info": "julia-repl"
+    },
+    {
+     "code": "true",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> init = build_initial_guess(ocp, nothing)   # the default initial guess",
+     "info": "julia-repl"
+    },
+    {
+     "code": "\u001b[1;34mInitialGuess\u001b[0m\n  \u001b[90mstate:   \u001b[0m\u001b[2m<callable>\u001b[0m\n  \u001b[90mcontrol: \u001b[0m\u001b[2m<callable>\u001b[0m\n  \u001b[90mvariable:\u001b[0m\u001b[2m (none)\u001b[0m",
+     "info": "documenter-ansi"
+    },
+    {
+     "code": "julia> sol_ipopt = solve(docp, init, OptimalControl.ADNLP(), OptimalControl.Ipopt(print_level=0);\n                         display=false)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "\u001b[1;34mSolution\u001b[0m  \u001b[32m✓ successful\u001b[0m\n\u001b[2m  │  \u001b[0m\u001b[90mObjective : \u001b[0m\u001b[32m6.002382946029572\u001b[0m\n\u001b[2m  │  \u001b[0m\u001b[90mBoundary duals : \u001b[0m\u001b[32m[12.004765892059144, 6.0023829460295755, -12.004765892059144, 6.002382946029573]\u001b[0m\n\u001b[2m  │\u001b[0m\n\u001b[2m  │  \u001b[0m\u001b[90mIterations : \u001b[0m\u001b[32m1\u001b[0m\n\u001b[2m  │  \u001b[0m\u001b[90mStatus : \u001b[0m\u001b[32mfirst_order\u001b[0m\n\u001b[2m  │  \u001b[0m\u001b[90mMessage : \u001b[0m\u001b[32mIpopt/generic\u001b[0m\n\u001b[2m  └─ \u001b[0m\u001b[90mConstraints violation : \u001b[0m\u001b[32m2.220446049250313e-16\u001b[0m",
+     "info": "documenter-ansi"
+    },
+    {
+     "code": "julia> sol_madnlp = solve(docp, init, OptimalControl.Exa(), OptimalControl.MadNLP(print_level=MadNLP.ERROR);\n                          display=false)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "\u001b[1;34mSolution\u001b[0m  \u001b[32m✓ successful\u001b[0m\n\u001b[2m  │  \u001b[0m\u001b[90mObjective : \u001b[0m\u001b[32m6.002382946029687\u001b[0m\n\u001b[2m  │  \u001b[0m\u001b[90mIterations : \u001b[0m\u001b[32m1\u001b[0m\n\u001b[2m  │  \u001b[0m\u001b[90mStatus : \u001b[0m\u001b[32mSOLVE_SUCCEEDED\u001b[0m\n\u001b[2m  │  \u001b[0m\u001b[90mMessage : \u001b[0m\u001b[32mMadNLP\u001b[0m\n\u001b[2m  └─ \u001b[0m\u001b[90mConstraints violation : \u001b[0m\u001b[32m1.1095291352347658e-14\u001b[0m",
+     "info": "documenter-ansi"
+    },
+    {
+     "code": "julia> objective(sol_ipopt), objective(sol_madnlp)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "(6.002382946029572, 6.002382946029687)",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> warm = build_initial_guess(ocp, sol_ipopt)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "\u001b[1;34mInitialGuess\u001b[0m\n  \u001b[90mstate:   \u001b[0m\u001b[2m<callable>\u001b[0m\n  \u001b[90mcontrol: \u001b[0m\u001b[2m<callable>\u001b[0m\n  \u001b[90mvariable:\u001b[0m\u001b[2m (none)\u001b[0m",
+     "info": "documenter-ansi"
+    },
+    {
+     "code": "julia> sol = solve(docp, warm, OptimalControl.ADNLP(), OptimalControl.Ipopt(print_level=0);\n                   display=false)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "\u001b[1;34mSolution\u001b[0m  \u001b[32m✓ successful\u001b[0m\n\u001b[2m  │  \u001b[0m\u001b[90mObjective : \u001b[0m\u001b[32m6.002382946029572\u001b[0m\n\u001b[2m  │  \u001b[0m\u001b[90mBoundary duals : \u001b[0m\u001b[32m[12.004765892056732, 6.002382946028787, -12.004765892057426, 6.0023829460281135]\u001b[0m\n\u001b[2m  │\u001b[0m\n\u001b[2m  │  \u001b[0m\u001b[90mIterations : \u001b[0m\u001b[32m0\u001b[0m\n\u001b[2m  │  \u001b[0m\u001b[90mStatus : \u001b[0m\u001b[32mfirst_order\u001b[0m\n\u001b[2m  │  \u001b[0m\u001b[90mMessage : \u001b[0m\u001b[32mIpopt/generic\u001b[0m\n\u001b[2m  └─ \u001b[0m\u001b[90mConstraints violation : \u001b[0m\u001b[32m2.220446049250313e-16\u001b[0m",
+     "info": "documenter-ansi"
+    },
+    {
+     "code": "julia> iterations(sol)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "0",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> nlp = nlp_model(docp, init, OptimalControl.ADNLP())",
+     "info": "julia-repl"
+    },
+    {
+     "code": "ADNLPModel - Model with automatic differentiation backend ADModelBackend{\n  ReverseDiffADGradient,\n  EmptyADbackend,\n  EmptyADbackend,\n  EmptyADbackend,\n  SparseADJacobian,\n  SparseReverseADHessian,\n  EmptyADbackend,\n}\n  Problem name: Generic\n   All variables: ████████████████████ 303    All constraints: ████████████████████ 204\n            free: ████████████████████ 303               free: ⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅ 0\n           lower: ⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅ 0                lower: ⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅ 0\n           upper: ⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅ 0                upper: ⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅ 0\n         low/upp: ⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅ 0              low/upp: ⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅ 0\n           fixed: ⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅ 0                fixed: ████████████████████ 204\n          infeas: ⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅ 0               infeas: ⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅ 0\n            nnzh: ( 99.78% sparsity)   101             linear: ⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅ 0\n                                                    nonlinear: ████████████████████ 204\n                                                         nnzj: ( 98.70% sparsity)   804\n                                                     lin_nnzj: (------% sparsity)\n                                                     nln_nnzj: ( 98.70% sparsity)   804\n\n  Counters:\n             obj: ⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅ 0                 grad: ⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅ 0                 cons: ⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅ 0\n        cons_lin: ⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅ 0             cons_nln: ⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅ 0                 jcon: ⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅ 0\n           jgrad: ⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅ 0                  jac: ⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅ 0              jac_lin: ⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅ 0\n         jac_nln: ⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅ 0                jprod: ⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅ 0            jprod_lin: ⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅ 0\n       jprod_nln: ⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅ 0               jtprod: ⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅ 0           jtprod_lin: ⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅ 0\n      jtprod_nln: ⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅ 0                 hess: ⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅ 0                hprod: ⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅ 0\n           jhess: ⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅ 0               jhprod: ⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅ 0",
+     "info": "documenter-ansi"
+    },
+    {
+     "code": "julia> nlp.meta.nvar, nlp.meta.ncon",
+     "info": "julia-repl"
+    },
+    {
+     "code": "(303, 204)",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> nlp_exa = nlp_model(docp, init, OptimalControl.Exa())",
+     "info": "julia-repl"
+    },
+    {
+     "code": "An ExaModel{Float64, Vector{Float64}, ...}\n\n  Problem name: Generic\n   All variables: ████████████████████ 303    All constraints: ████████████████████ 204\n            free: ████████████████████ 303               free: ⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅ 0\n           lower: ⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅ 0                lower: ⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅ 0\n           upper: ⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅ 0                upper: ⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅ 0\n         low/upp: ⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅ 0              low/upp: ⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅ 0\n           fixed: ⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅ 0                fixed: ████████████████████ 204\n          infeas: ⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅ 0               infeas: ⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅ 0\n            nnzh: ( 98.48% sparsity)   701             linear: ⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅⋅ 0\n                                                    nonlinear: ████████████████████ 204\n                                                         nnzj: ( 98.70% sparsity)   804\n                                                     lin_nnzj: (------% sparsity)\n                                                     nln_nnzj: ( 98.70% sparsity)   804",
+     "info": "documenter-ansi"
+    },
+    {
+     "code": "julia> nlp_exa.meta.nvar, nlp_exa.meta.ncon",
+     "info": "julia-repl"
+    },
+    {
+     "code": "(303, 204)",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> using NLPModels: obj, grad, cons, jac",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> X = nlp.meta.x0",
+     "info": "julia-repl"
+    },
+    {
+     "code": "303-element Vector{Float64}:\n 0.1\n 0.1\n 0.1\n 0.1\n 0.1\n 0.1\n 0.1\n 0.1\n 0.1\n 0.1\n ⋮\n 0.1\n 0.1\n 0.1\n 0.1\n 0.1\n 0.1\n 0.1\n 0.1\n 0.1",
+     "info": "documenter-ansi"
+    },
+    {
+     "code": "julia> obj(nlp, X), obj(nlp_exa, X)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "(0.004999999999999996, 0.005)",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> size(jac(nlp, X))   # 204 constraints, 303 unknowns",
+     "info": "julia-repl"
+    },
+    {
+     "code": "(204, 303)",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> stats = ipopt(nlp; print_level=0)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "\"Execution stats: first-order stationary\"",
+     "info": "documenter-ansi"
+    },
+    {
+     "code": "julia> stats.status, stats.objective",
+     "info": "julia-repl"
+    },
+    {
+     "code": "(:first_order, 6.002382946029572)",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> modeler = OptimalControl.ADNLP()",
+     "info": "julia-repl"
+    },
+    {
+     "code": "\u001b[1;34mADNLP{CPU}\u001b[0m (instance, id=\u001b[33m:adnlp\u001b[0m)\n\u001b[2m└─ \u001b[0m\u001b[1;34mbackend\u001b[0m = \u001b[32moptimized\u001b[0m  [\u001b[90mdefault\u001b[0m]\n\u001b[90mTip: use describe(ADNLP{CPU}) to see all available options.\u001b[0m",
+     "info": "documenter-ansi"
+    },
+    {
+     "code": "julia> built = build_model(docp, init, modeler)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "\u001b[1;34mBuiltModel\u001b[0m\n\u001b[2m├─ \u001b[0m\u001b[1;34mproblem\u001b[0m: \u001b[1;34mDiscretizedModel\u001b[0m(\u001b[1;34mCollocation\u001b[0m(\u001b[1;34mgrid_size\u001b[0m=\u001b[32m100\u001b[0m, \u001b[1;34mscheme\u001b[0m=\u001b[32mtrapeze\u001b[0m, \u001b[1;34mtime_grid\u001b[0m=\u001b[32mnothing\u001b[0m))\n\u001b[2m├─ \u001b[0m\u001b[1;34mnlp\u001b[0m: ADNLPModels.ADNLPModel (nvar=303, ncon=204)\n\u001b[2m└─ \u001b[0m\u001b[1;34mcache\u001b[0m: CTSolvers.Optimization.NoCache",
+     "info": "documenter-ansi"
+    },
+    {
+     "code": "julia> stats = ipopt(built.nlp; print_level=0)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "\"Execution stats: first-order stationary\"",
+     "info": "documenter-ansi"
+    },
+    {
+     "code": "julia> sol = ocp_solution(built, stats, modeler)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "\u001b[1;34mSolution\u001b[0m  \u001b[32m✓ successful\u001b[0m\n\u001b[2m  │  \u001b[0m\u001b[90mObjective : \u001b[0m\u001b[32m6.002382946029572\u001b[0m\n\u001b[2m  │  \u001b[0m\u001b[90mBoundary duals : \u001b[0m\u001b[32m[12.004765892059144, 6.0023829460295755, -12.004765892059144, 6.002382946029573]\u001b[0m\n\u001b[2m  │\u001b[0m\n\u001b[2m  │  \u001b[0m\u001b[90mIterations : \u001b[0m\u001b[32m1\u001b[0m\n\u001b[2m  │  \u001b[0m\u001b[90mStatus : \u001b[0m\u001b[32mfirst_order\u001b[0m\n\u001b[2m  │  \u001b[0m\u001b[90mMessage : \u001b[0m\u001b[32mIpopt/generic\u001b[0m\n\u001b[2m  └─ \u001b[0m\u001b[90mConstraints violation : \u001b[0m\u001b[32m2.220446049250313e-16\u001b[0m",
+     "info": "documenter-ansi"
+    },
+    {
+     "code": "julia> objective(sol), successful(sol)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "(6.002382946029572, true)",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> modeler = OptimalControl.Exa()",
+     "info": "julia-repl"
+    },
+    {
+     "code": "\u001b[1;34mExa{CPU}\u001b[0m (instance, id=\u001b[33m:exa\u001b[0m)\n\u001b[2m├─ \u001b[0m\u001b[1;34mbase_type\u001b[0m = \u001b[32mFloat64\u001b[0m  [\u001b[90mdefault\u001b[0m]\n\u001b[2m└─ \u001b[0m\u001b[1;34mbackend\u001b[0m = \u001b[32mnothing\u001b[0m  [\u001b[90mcomputed\u001b[0m]\n\u001b[90mTip: use describe(Exa{CPU}) to see all available options.\u001b[0m",
+     "info": "documenter-ansi"
+    },
+    {
+     "code": "julia> built = build_model(docp, init, modeler)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "\u001b[1;34mBuiltModel\u001b[0m\n\u001b[2m├─ \u001b[0m\u001b[1;34mproblem\u001b[0m: \u001b[1;34mDiscretizedModel\u001b[0m(\u001b[1;34mCollocation\u001b[0m(\u001b[1;34mgrid_size\u001b[0m=\u001b[32m100\u001b[0m, \u001b[1;34mscheme\u001b[0m=\u001b[32mtrapeze\u001b[0m, \u001b[1;34mtime_grid\u001b[0m=\u001b[32mnothing\u001b[0m))\n\u001b[2m├─ \u001b[0m\u001b[1;34mnlp\u001b[0m: ExaModels.ExaModel (nvar=303, ncon=204)\n\u001b[2m└─ \u001b[0m\u001b[1;34mcache\u001b[0m: CTDirect.ExaBuildCache",
+     "info": "documenter-ansi"
+    },
+    {
+     "code": "julia> stats = madnlp(built.nlp; print_level=MadNLP.ERROR)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "\"Execution stats: Optimal Solution Found (tol = 1.0e-08).\"",
+     "info": "documenter-ansi"
+    },
+    {
+     "code": "julia> sol_exa = ocp_solution(built, stats, modeler)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "\u001b[1;34mSolution\u001b[0m  \u001b[32m✓ successful\u001b[0m\n\u001b[2m  │  \u001b[0m\u001b[90mObjective : \u001b[0m\u001b[32m6.002382946029687\u001b[0m\n\u001b[2m  │  \u001b[0m\u001b[90mIterations : \u001b[0m\u001b[32m1\u001b[0m\n\u001b[2m  │  \u001b[0m\u001b[90mStatus : \u001b[0m\u001b[32mSOLVE_SUCCEEDED\u001b[0m\n\u001b[2m  │  \u001b[0m\u001b[90mMessage : \u001b[0m\u001b[32mMadNLP\u001b[0m\n\u001b[2m  └─ \u001b[0m\u001b[90mConstraints violation : \u001b[0m\u001b[32m1.1095291352347658e-14\u001b[0m",
+     "info": "documenter-ansi"
+    },
+    {
+     "code": "julia> objective(sol_exa), successful(sol_exa)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "(6.002382946029687, true)",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [],
+   "kind": "example"
+  }
+ ],
+ "run": "53100763951",
+ "seconds": 52.6
+}

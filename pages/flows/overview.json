@@ -1,0 +1,165 @@
+{
+ "block_seconds": [
+  1.27,
+  2.06,
+  4.39,
+  0.01,
+  27.31,
+  1.19,
+  8.61,
+  0.0,
+  0.7,
+  5.48,
+  0.01
+ ],
+ "commit": "66f1ddaa9",
+ "date": "2027-01-01T07:09:58.397",
+ "files": {},
+ "gpu": false,
+ "julia": "1.12.7",
+ "key": "2509d98df913335b0980cfd6c75227afd94b4c8644395b8bb12ec5b93bcae75c",
+ "manifest": "40b75d2c55c5",
+ "outputs": [
+  {
+   "children": [
+    {
+     "code": "using OptimalControl\nusing OrdinaryDiffEqTsit5\n\nt0 = 0\ntf = 1\nx0 = [-1, 0]\n\nocp = @def begin\n    t ∈ [t0, tf], time\n    x = (q, v) ∈ R², state\n    u ∈ R, control\n    x(t0) == x0\n    x(tf) == [0, 0]\n    ẋ(t) == [v(t), u(t)]\n    0.5∫(u(t)^2) → min\nend\n\nf = Flow(ocp, (x, p) -> p[2])",
+     "info": "julia"
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> xf, pf = f(t0, x0, [12, 6], tf)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "([-4.158277980903794e-16, 5.038973481527467e-15], [12.0, -5.999999999999998])",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> sol = f((t0, tf), x0, [12, 6]);",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> objective(sol)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "6.00000000000023",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [],
+   "kind": "example"
+  },
+  {
+   "kind": "eval",
+   "markdown": "```ansi julia-repl-runs=julia:12,ansi:9\njulia> using OptimalControl\n\njulia> ocp = @def begin\n    t ∈ [0, 1], time\n    x ∈ R, state\n    u ∈ R, control\n    x(0) == 1\n    ẋ(t) == u(t)\n    ∫(u(t)^2) → min\nend\n\njulia> Flow(ocp, (x, p) -> p / 2)\nERROR: \u001b[31mExtensionError\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mmissing dependencies to access SciML options metadata\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mMissing\u001b[0m  \u001b[33mOrdinaryDiffEqTsit5\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mContext\u001b[0m  Load OrdinaryDiffEqTsit5, OrdinaryDiffEq, or DifferentialEquations to activate the CTSolversSciMLIntegrator extension.\n\u001b[2m│\u001b[0m  \u001b[1mHint   \u001b[0m  \u001b[32mRun: using OrdinaryDiffEqTsit5\u001b[0m\n\u001b[2m└─\u001b[0m\n```\n"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> describe(:sciml)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "SciML (strategy)\n├─ id: :sciml\n├─ hierarchy: SciML → AbstractSciMLIntegrator → AbstractIntegrator → AbstractStrategy\n├─ description: SciML ODE integrator.\n│               See: https://docs.sciml.ai/DiffEqDocs\n│               Solver options: https://docs.sciml.ai/DiffEqDocs/stable/basics/common_solver_opts/\n├─ family: AbstractIntegrator\n├─ default parameter: CPU\n├─ parameters: CPU, GPU\n│\n├─ computed options for CPU: none\n│\n├─ computed options for GPU: none\n│\n└─ common options (20 options):\n   ├─ maxiters (max_iters, max_iter, maxiter, max_iterations, maxit)::Integer (default: NotProvided)\n   │  description: Maximum number of solver iterations.\n   │  \n   ├─ save_everystep::Union{Bool, Symbol} (default: auto)\n   │  description: Save the solution at every solver step. Set `true`/`false` to force, or `:auto` to resolve to `false` for point integration and `true` for trajectory integration.\n   │  \n   ├─ save_end::Bool (default: NotProvided)\n   │  description: Whether to force saving the final timepoint.\n   │  \n   ├─ d_discontinuities::AbstractVector{<:Real} (default: NotProvided)\n   │  description: Locations of discontinuities in low-order derivatives.\n   │  \n   ├─ save_start::Union{Bool, Symbol} (default: auto)\n   │  description: Save initial condition in solution. Set `true`/`false` to force, or `:auto` to resolve to `false` for point integration and `true` for trajectory integration.\n   │  \n   ├─ force_dtmin::Bool (default: NotProvided)\n   │  description: Whether to continue forcing minimum dt usage.\n   │  \n   ├─ alg (algorithm, solver)::Union{Missing, SciMLBase.AbstractDEAlgorithm} (default: Tsit5{typeof(OrdinaryDiffEqCore.trivial_limiter!), typeof(OrdinaryDiffEqCore.trivial_limiter!), FastBroadcast.Serial}(OrdinaryDiffEqCore.trivial_limiter!, OrdinaryDiffEqCore.trivial_limiter!, FastBroadcast.Serial()))\n   │  description: ODE algorithm (e.g. Tsit5(), Vern6()).\n   │  \n   ├─ saveat (save_at, save_times)::Union{Real, AbstractVector} (default: NotProvided)\n   │  description: Times at which to save the solution (Vector or range).\n   │  \n   ├─ dtmin (min_dt, dt_min)::Real (default: NotProvided)\n   │  description: Minimum step size for adaptive timestepping.\n   │  \n   ├─ progress (verbose)::Bool (default: NotProvided)\n   │  description: Whether to show progress bar.\n   │  \n   ├─ reltol (rtol, rel_tol)::Real (default: 1.0e-8)\n   │  description: Relative tolerance for the ODE solver.\n   │  \n   ├─ adaptive (adaptive_step, adaptive_stepping)::Bool (default: NotProvided)\n   │  description: Whether to use adaptive step-size control.\n   │  \n   ├─ dt (dt0, timestep)::Real (default: NotProvided)\n   │  description: Fixed step size (used when adaptive=false).\n   │  \n   ├─ save_idxs (saveindices, save_indices)::AbstractVector{<:Integer} (default: NotProvided)\n   │  description: Indices of components to save (Vector of integers).\n   │  \n   ├─ callback (callbacks, cb)::Any (default: NotProvided)\n   │  description: Callback function for event handling.\n   │  \n   ├─ tstops (t_stops, stop_times)::AbstractVector{<:Real} (default: NotProvided)\n   │  description: Extra times the solver must step to (for discontinuities).\n   │  \n   ├─ internalnorm (internal_norm, norm)::Function (default: real_norm)\n   │  description: Internal norm for adaptive step-size control. Defaults to `real_norm`, which extracts the primal (Float64) part of ForwardDiff dual numbers to ensure grid invariance (IND) when ForwardDiff is loaded. Set to `DiffEqBase.ODE_DEFAULT_NORM` to use the SciML default.\n   │  \n   ├─ abstol (atol, abs_tol)::Real (default: 1.0e-8)\n   │  description: Absolute tolerance for the ODE solver.\n   │  \n   ├─ dense::Union{Bool, Symbol} (default: auto)\n   │  description: Dense output. Set `true`/`false` to force, or `:auto` to resolve to `false` for point integration and `true` for trajectory integration.\n   │  \n   └─ dtmax (max_dt, dt_max)::Real (default: NotProvided)\n      description: Maximum step size for adaptive timestepping.",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> using OrdinaryDiffEqVerner",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> f9 = Flow(ocp, (x, p) -> p[2]; alg=Vern9(), reltol=1e-12, abstol=1e-12);",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> f9(t0, x0, [12, 6], tf)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "([-3.8459654210867653e-17, -2.1355478518691923e-16], [12.0, -6.0])",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> describe(:di)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "DifferentiationInterface (strategy)\n├─ id: :di\n├─ hierarchy: DifferentiationInterface → AbstractADBackend → AbstractStrategy\n├─ description: AD backend wrapping DifferentiationInterface.jl backends (e.g., AutoForwardDiff).\n├─ family: AbstractADBackend\n├─ default parameter: CPU\n├─ parameters: CPU, GPU\n│\n├─ computed options for CPU:\n│  └─ ad_backend (backend, ad)::ADTypes.AbstractADType (default: AutoForwardDiff() [computed])\n│     description: DifferentiationInterface.jl backend (e.g. AutoForwardDiff() on CPU).\n│\n└─ computed options for GPU:\n   └─ ad_backend (backend, ad)::ADTypes.AbstractADType (default: ADTypes.AutoMooncake() [computed])\n      description: DifferentiationInterface.jl backend for GPU execution. Default: AutoMooncake(), validated end-to-end on CuArray including through a mutating in-place RHS. AutoForwardDiff() does not work on GPU (scalar-indexes a CuArray). AutoZygote() can be selected explicitly; it was found unreliable in some device call contexts (an unexpected KernelException was observed on a non-mutating call).",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> using DifferentiationInterface: AutoForwardDiff",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> f_ad = Flow(ocp, (x, p) -> p[2]; ad_backend=AutoForwardDiff(chunksize=1));",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> f_ad(t0, x0, [12, 6], tf)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "([-4.158277980903794e-16, 5.038973481527467e-15], [12.0, -5.999999999999998])",
+     "info": "documenter-ansi"
+    },
+    {
+     "code": "julia> backend = OptimalControl.DifferentiationInterface(; ad_backend=AutoForwardDiff(chunksize=1));",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> f_di = Flow(ocp, (x, p) -> p[2]; ad_backend=backend);",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> f_di(t0, x0, [12, 6], tf)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "([-4.158277980903794e-16, 5.038973481527467e-15], [12.0, -5.999999999999998])",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [],
+   "kind": "example"
+  }
+ ],
+ "run": "53100763951",
+ "seconds": 51.3
+}

@@ -1,0 +1,383 @@
+{
+ "block_seconds": [
+  0.0,
+  0.36,
+  0.24,
+  0.09,
+  0.08,
+  0.32,
+  0.27,
+  0.11,
+  0.12,
+  2.62,
+  0.01,
+  0.29,
+  0.97,
+  0.0,
+  0.97,
+  0.01,
+  0.82,
+  1.6,
+  0.0,
+  0.58,
+  0.0,
+  0.05,
+  0.0
+ ],
+ "commit": "66f1ddaa9",
+ "date": "2027-01-01T07:12:33.021",
+ "files": {},
+ "gpu": false,
+ "julia": "1.12.7",
+ "key": "2a7962bbb1f73952976b45d9999743a2c0f527128709743c6a597f8ff4128a7d",
+ "manifest": "40b75d2c55c5",
+ "outputs": [
+  {
+   "children": [
+    {
+     "code": "using OptimalControl        # problems, Hamiltonians, flows\nusing OrdinaryDiffEqTsit5   # integrator of the flows\nusing ForwardDiff           # derivatives, to check the maximum principle",
+     "info": "julia"
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "t0, tf = 0, 1\nx0, xf = [-1, 0], [0, 0]\n\nocp = @def begin\n    t ∈ [t0, tf], time\n    x = (q, v) ∈ R², state\n    u ∈ R, control\n    x(t0) == x0\n    x(tf) == xf\n    ẋ(t) == [v(t), u(t)]\n    0.5∫(u(t)^2) → min\nend",
+     "info": "julia"
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> H = pseudo_hamiltonian(ocp)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "PseudoHamiltonian: autonomous, fixed (no variable)\n  natural call: h̃(x, p, u)\n  uniform call: h̃(t, x, p, u, v)",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> x, p, u = [1.0, 2.0], [3.0, 4.0], 0.5;",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> H(x, p, u)                  # p₁v + p₂u − u²/2 = 6 + 2 − 0.125",
+     "info": "julia-repl"
+    },
+    {
+     "code": "7.875",
+     "info": "documenter-ansi"
+    },
+    {
+     "code": "julia> H(0.0, x, p, u, nothing)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "7.875",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> pseudo_hamiltonian(ocp; p0=0)(x, p, u)   # p₁v + p₂u",
+     "info": "julia-repl"
+    },
+    {
+     "code": "8.0",
+     "info": "documenter-ansi"
+    },
+    {
+     "code": "julia> pseudo_hamiltonian(ocp; p0=1)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "ERROR: \u001b[31mIncorrectArgument\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mp0 does not have the sign of the criterion\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mGot     \u001b[0m  \u001b[33mp0 = 1 for a :min problem\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mExpected\u001b[0m  \u001b[32mp0 ≤ 0 (p0 = -1.0 in the normal case, p0 = 0 in the abnormal case)\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mContext \u001b[0m  pseudo_hamiltonian(ocp; p0, constraints)\n\u001b[2m│\u001b[0m  \u001b[1mHint    \u001b[0m  \u001b[32mThe pseudo-Hamiltonian p·f + p0·ℓ is always maximised: only the sign of p0 depends on the criterion\u001b[0m\n\u001b[2m└─\u001b[0m",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> u_max(x, p) = p[2];",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> h = hamiltonian(ocp, u_max)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "ComposedHamiltonian: autonomous, fixed (no variable)\n  natural call: h(x, p)\n  uniform call: h(t, x, p, v)",
+     "info": "documenter-ansi"
+    },
+    {
+     "code": "julia> h(x, p)                     # p₁v + p₂²/2 = 6 + 8",
+     "info": "julia-repl"
+    },
+    {
+     "code": "14.0",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "ocp_cf = @def begin\n    t ∈ [0, 1], time\n    x ∈ R, state\n    x(0) == 1\n    ẋ(t) == -x(t)\n    ∫(x(t)^2) → min\nend",
+     "info": "julia"
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> hamiltonian(ocp_cf)(2.0, 3.0)   # p·(−x) − x² = −6 − 4",
+     "info": "julia-repl"
+    },
+    {
+     "code": "-10.0",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> pseudo_hamiltonian(ocp_cf)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "ERROR: \u001b[31mPreconditionError\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mthe pseudo-Hamiltonian of a control-free problem is not defined\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mReason \u001b[0m  the problem is control-free\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mContext\u001b[0m  pseudo_hamiltonian(ocp; p0, constraints)\n\u001b[2m│\u001b[0m  \u001b[1mHint   \u001b[0m  \u001b[32mUse hamiltonian(ocp) for the Hamiltonian of a control-free problem\u001b[0m\n\u001b[2m└─\u001b[0m",
+     "info": "documenter-ansi"
+    },
+    {
+     "code": "julia> hamiltonian(ocp)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "ERROR: \u001b[31mPreconditionError\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mthe Hamiltonian of a problem with a control needs a control law\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mReason \u001b[0m  the problem has a control\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mContext\u001b[0m  hamiltonian(ocp; p0)\n\u001b[2m│\u001b[0m  \u001b[1mHint   \u001b[0m  \u001b[32mUse hamiltonian(ocp, u) with a control law u, or pseudo_hamiltonian(ocp)\u001b[0m\n\u001b[2m└─\u001b[0m",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> p0 = [12.0, 6.0];",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> f = Flow(ocp, u_max);",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> g = Flow(h);",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> f(t0, x0, p0, tf)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "([-4.158277980903794e-16, 5.038973481527467e-15], [12.0, -5.999999999999998])",
+     "info": "documenter-ansi"
+    },
+    {
+     "code": "julia> g(t0, x0, p0, tf)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "([-4.158277980903794e-16, 5.038973481527467e-15], [12.0, -5.999999999999998])",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> hamiltonian(f) === h",
+     "info": "julia-repl"
+    },
+    {
+     "code": "true",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> ∂uH(x, p, u) = ForwardDiff.derivative(w -> H(x, p, w), u);",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> ∂uH(x, p, u_max(x, p))",
+     "info": "julia-repl"
+    },
+    {
+     "code": "0.0",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "∇p_total = ForwardDiff.gradient(q -> h(x, q), p)\n∇p_partial = ForwardDiff.gradient(q -> H(x, q, u_max(x, p)), p)\n@show ∇p_total ∇p_partial",
+     "info": "julia"
+    },
+    {
+     "output": {
+      "text/plain": "∇p_total = [2.0, 4.0]\n∇p_partial = [2.0, 4.0]"
+     }
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "law(x, p) = p[2] + 1\nh_law = hamiltonian(ocp, law)\n∂uH_law = ∂uH(x, p, law(x, p))\n∇p_total = ForwardDiff.gradient(q -> h_law(x, q), p)\n∇p_partial = ForwardDiff.gradient(q -> H(x, q, law(x, p)), p)\n@show ∂uH_law ∇p_total ∇p_partial",
+     "info": "julia"
+    },
+    {
+     "output": {
+      "text/plain": "∂uH_law = -1.0\n∇p_total = [2.0, 4.0]\n∇p_partial = [2.0, 5.0]"
+     }
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "v_max = 1.2\nocp_c = @def begin\n    t ∈ [t0, tf], time\n    x = (q, v) ∈ R², state\n    u ∈ R, control\n    v(t) ≤ v_max, (v_con)\n    x(t0) == x0, (initial)\n    x(tf) == xf\n    ẋ(t) == [v(t), u(t)]\n    0.5∫(u(t)^2) → min\nend",
+     "info": "julia"
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> Hc = pseudo_hamiltonian(ocp_c; constraints=:v_con)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "ConstrainedPseudoHamiltonian: autonomous, fixed (no variable)\n  natural call: H(x, p, u, μ)\n  uniform call: H(t, x, p, u, μ, v)",
+     "info": "documenter-ansi"
+    },
+    {
+     "code": "julia> μ = 2.0;",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> Hc(x, p, u, μ) - H(x, p, u)     # μ (v_max − v) = 2 (1.2 − 2)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "-1.5999999999999996",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> pseudo_hamiltonian(ocp_c; constraints=:initial)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "ERROR: \u001b[31mIncorrectArgument\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mthe constraint :initial does not enter the Hamiltonian\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mGot     \u001b[0m  \u001b[33ma boundary constraint\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mExpected\u001b[0m  \u001b[32mthe label of a path constraint, a state box or a control box\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mContext \u001b[0m  pseudo_hamiltonian(ocp; p0, constraints)\n\u001b[2m│\u001b[0m  \u001b[1mHint    \u001b[0m  \u001b[32mBoundary constraints and bounds on the variable do not depend on time: they give the transversality conditions, not a term of the Hamiltonian\u001b[0m\n\u001b[2m└─\u001b[0m",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> μ_b(x, p) = p[1];",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> h_b = hamiltonian(ocp_c, (x, p) -> 0; multipliers=:v_con => μ_b);",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> h_b([-0.8, v_max], [38.4, 0.0])   # p₁ v_max on the arc",
+     "info": "julia-repl"
+    },
+    {
+     "code": "46.08",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> Hc_frozen = OptimalControl.freeze_multiplier(Hc, μ);",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> Hc_frozen(x, p, u) == Hc(x, p, u, μ)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "true",
+     "info": "documenter-ansi"
+    },
+    {
+     "code": "julia> OptimalControl.multiplier(h_b)([-0.8, v_max], [38.4, 0.0])   # μ_b(x, p) = p₁",
+     "info": "julia-repl"
+    },
+    {
+     "code": "38.4",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [],
+   "kind": "example"
+  }
+ ],
+ "run": "53100763951",
+ "seconds": 9.5
+}

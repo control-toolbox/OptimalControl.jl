@@ -1,0 +1,148 @@
+{
+ "block_seconds": [
+  2.43,
+  4.59,
+  3.65,
+  72.83,
+  0.05,
+  0.0,
+  180.34,
+  0.0,
+  1.66,
+  17.05,
+  0.0,
+  25.83
+ ],
+ "commit": "66f1ddaa9",
+ "date": "2027-01-01T07:27:44.140",
+ "files": {},
+ "gpu": true,
+ "julia": "1.12.7",
+ "key": "219c92e59e62e83405d6b104e5658306953e29bfd169b0d71516a80b7a9cca0f",
+ "manifest": "47ea4299fb49",
+ "outputs": [
+  {
+   "children": [
+    {
+     "code": "using OptimalControl\nusing OrdinaryDiffEqTsit5\nusing NonlinearSolve\nusing Mooncake\nusing CUDA\nusing LinearAlgebra: dot\n\nCUDA.functional()",
+     "info": "julia"
+    },
+    {
+     "output": {
+      "text/plain": "true"
+     }
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "function double_integrator(A, b)\n    return @def begin\n        t ∈ [0, 1], time\n        x ∈ R², state\n        u ∈ R, control\n        x(0) == [-1, 0]\n        x(1) == [0, 0]\n        ẋ(t) == A * x(t) + b * u(t)\n        0.5∫(u(t)^2) → min\n    end\nend\n\nA = [0.0 1.0; 0.0 0.0]\nb = [0.0, 1.0]",
+     "info": "julia"
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "t0, tf = 0.0, 1.0\nx0 = [-1.0, 0.0]\np0 = [12.0, 6.0]\n\nf_cpu = Flow(double_integrator(A, b), (x, p) -> dot(b, p))\nxf_cpu, pf_cpu = f_cpu(t0, x0, p0, tf)",
+     "info": "julia"
+    },
+    {
+     "output": {
+      "text/plain": "([-4.158277980903794e-16, 5.038973481527467e-15], [12.0, -5.999999999999998])"
+     }
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "try\n    A_d, b_d = CuArray(A), CuArray(b)\n    global f_gpu = Flow(double_integrator(A_d, b_d), (x, p) -> dot(b_d, p); method=:gpu)\n    global xf_gpu, pf_gpu = f_gpu(t0, CuArray(x0), CuArray(p0), tf)\n    println(\"x(tf) = \", xf_gpu, \" :: \", typeof(xf_gpu))\n    println(\"p(tf) = \", pf_gpu)\n    println(\"distance to the CPU flow: \", maximum(abs, Array(xf_gpu) - xf_cpu))\ncatch e\n    println(\"Exception: \", first(sprint(showerror, e), 400))\nend",
+     "info": "julia"
+    },
+    {
+     "output": {
+      "text/plain": "x(tf) = CuArray([-4.158277980903794e-16, 5.038973481527467e-15]) :: CUDACore.CuArray{Float64, 1, CUDACore.DeviceMemory}\np(tf) = CuArray([12.0, -5.999999999999998])\ndistance to the CPU flow: 0.0"
+     }
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "function shoot!(s, p0, flow)\n    xf, _ = flow(t0, CuArray(x0), CuArray(p0), tf; unsafe=true)\n    s .= Array(xf) .- [0.0, 0.0]   # target x(tf) = (0, 0)\n    return nothing\nend",
+     "info": "julia"
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "try\n    prob = NonlinearProblem(shoot!, [10.0, 5.0], f_gpu)\n    global sol = NonlinearSolve.solve(prob, NewtonRaphson(; autodiff=AutoFiniteDiff());\n                                      abstol=1e-10, reltol=1e-10)\n    println(\"retcode = \", sol.retcode)\n    println(\"p0      = \", sol.u)\ncatch e\n    println(\"Exception: \", first(sprint(showerror, e), 400))\nend",
+     "info": "julia"
+    },
+    {
+     "output": {
+      "text/plain": "retcode = Success\np0      = [12.000000000000064, 6.000000000000024]"
+     }
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> f_host = Flow(double_integrator(A, b), (x, p) -> dot(b, p); method=:gpu);",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> f_host(t0, x0, p0, tf)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "ERROR: \u001b[31mPreconditionError\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mA GPU flow (method=:gpu) was called with a host array\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mReason \u001b[0m  a flow built with method=:gpu integrates device arrays (e.g. CuArray), but the initial condition is a Vector{Float64}\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mContext\u001b[0m  flow call\n\u001b[2m│\u001b[0m  \u001b[1mHint   \u001b[0m  \u001b[32mpass device arrays (e.g. CUDA.CuArray(x0)), or build the flow without method=:gpu to integrate host arrays\u001b[0m\n\u001b[2m└─\u001b[0m",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "try\n    prob = NonlinearProblem(shoot!, [10.0, 5.0], f_gpu)\n    NonlinearSolve.solve(prob, NewtonRaphson(); abstol=1e-10, reltol=1e-10)\ncatch e\n    println(\"Exception: \", first(sprint(showerror, e), 400))\nend",
+     "info": "julia"
+    },
+    {
+     "output": {
+      "text/plain": "Exception: PreconditionError → _check_ad_eltypes, device_checks.jl:149\n│\n│  The AutoMooncake backend cannot differentiate values of type ForwardDiff.Dual{ForwardDiff.Tag{NonlinearSolveBase.NonlinearSolveTag, Float64}, Float64, 1}\n│\n│  Reason   Mooncake differentiates IEEE floats only (Float64, Float32, Float16); a ForwardDiff.Dual comes from differentiating the flow itself with ForwardDiff (nested AD), which"
+     }
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [],
+   "kind": "example"
+  },
+  {
+   "children": [],
+   "kind": "example"
+  }
+ ],
+ "run": "53100763951",
+ "seconds": 308.4
+}

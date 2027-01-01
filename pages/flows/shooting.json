@@ -1,0 +1,228 @@
+{
+ "block_seconds": [
+  0.0,
+  1.11,
+  0.02,
+  14.13,
+  0.05,
+  24.36,
+  12.01,
+  13.08,
+  0.03,
+  1.05,
+  10.04,
+  0.02,
+  0.01
+ ],
+ "commit": "66f1ddaa9",
+ "date": "2027-01-01T07:07:08.570",
+ "files": {},
+ "gpu": false,
+ "julia": "1.12.7",
+ "key": "fed4f60a4d923cdce658d34c0658fb640d43e0b20c7209763f58dabe264503d2",
+ "manifest": "40b75d2c55c5",
+ "outputs": [
+  {
+   "children": [
+    {
+     "code": "using OptimalControl\nusing OrdinaryDiffEqTsit5\nusing NonlinearSolve\nusing NLPModelsIpopt",
+     "info": "julia"
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "t0 = 0\nx0 = [-1, 0]\nxf = [0, 0]\n\nocp = @def begin\n    tf ∈ R, variable\n    t ∈ [0, tf], time\n    x = (q, v) ∈ R², state\n    u ∈ R, control\n    -1 ≤ u(t) ≤ 1\n    x(0) == x0\n    x(tf) == xf\n    ẋ(t) == [v(t), u(t)]\n    tf → min\nend\n\nf_plus = Flow(ocp, (x, p, v) -> 1; label=\"u = +1\")\nf_minus = Flow(ocp, (x, p, v) -> -1; label=\"u = -1\")",
+     "info": "julia"
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "H = pseudo_hamiltonian(ocp)   # H(x, p, u, tf) = p₁v + p₂u\n\nfunction shoot!(s, ξ, _)\n    p0, t1, tf = ξ[1:2], ξ[3], ξ[4]\n    x1, p1 = f_plus(t0, x0, p0, t1; variable=tf, unsafe=true)\n    x2, p2 = f_minus(t1, x1, p1, tf; variable=tf, unsafe=true)\n    s[1:2] = x2 - xf             # target\n    s[3] = p1[2]                 # switching function at t1\n    s[4] = H(x2, p2, -1, tf) - 1 # transversality, free final time\n    return nothing\nend",
+     "info": "julia"
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> f_blowup = Flow(VectorField(x -> x^2));",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> f_blowup(0, 10.0, 1)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "ERROR: \u001b[31mSolverFailure\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mODE integration failed\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mRetcode\u001b[0m  \u001b[33mUnstable\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mContext\u001b[0m  point call of the flow (SciML solve)\n\u001b[2m│\u001b[0m  \u001b[1mHint   \u001b[0m  \u001b[32mTry tightening tolerances (reltol, abstol) or changing the solver algorithm. To get the state reached at the failure, call the flow with `unsafe=true`.\u001b[0m\n\u001b[2m└─\u001b[0m",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> f_blowup(0, 10.0, 1; unsafe=true)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "┌ Warning: Verbosity toggle: dt_epsilon \n│  At t=0.10000000044405617, dt was forced below floating point epsilon 1.3877787807814457e-17. Aborting. There is either an error in your model specification or the true solution is unstable (or it cannot be represented in Float64 precision).\n│ \n│ Diagnostics:\n│ \n│ State Analysis:\n│   u[1] = 7.141e+15 has grown >1e6× its initial value\n│ \n│ Error Analysis:\n│   step error estimate EEst = 1.125 (a step is accepted when EEst <= 1)\n│   largest contributors to EEst = internalnorm(atmp), where atmp is the tolerance-weighted local error per state component:\n│     atmp[1] = 1.125, u[1] = 7.141e+15, uprev[1] = 6.497e+15\n└ @ DiffEqBase ~/.julia/packages/DiffEqBase/k3iSL/src/check_error.jl:44\n7.141089928711383e15",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "sol_d = solve(ocp; display=false)\n\np_d = costate(sol_d)\ntg = time_grid(sol_d)\n\np0_guess = p_d(t0)\nt1_guess = tg[findfirst(t -> p_d(t)[2] < 0, tg)]\ntf_guess = variable(sol_d)\n\nξ_guess = [p0_guess; t1_guess; tf_guess]",
+     "info": "julia"
+    },
+    {
+     "output": {
+      "text/plain": "4-element Vector{Float64}:\n 0.9999999963782972\n 0.9942579851681156\n 0.999999996378291\n 1.999999992756582"
+     }
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> prob = NonlinearProblem(shoot!, ξ_guess);",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> sol = NonlinearSolve.solve(prob, SimpleNewtonRaphson(); abstol=1e-10, reltol=1e-10);",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> sol.retcode",
+     "info": "julia-repl"
+    },
+    {
+     "code": "ReturnCode.Success = 1",
+     "info": "documenter-ansi"
+    },
+    {
+     "code": "julia> p0_s, t1_s, tf_s = sol.u[1:2], sol.u[3], sol.u[4]",
+     "info": "julia-repl"
+    },
+    {
+     "code": "([0.9999999999999999, 1.0], 1.0000000000000002, 2.0000000000000004)",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> s = zeros(4);",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> shoot!(s, sol.u, nothing)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> s",
+     "info": "julia-repl"
+    },
+    {
+     "code": "4-element Vector{Float64}:\n  3.6159184889495505e-17\n -3.306337516981224e-17\n -1.4848989349368133e-16\n  2.220446049250313e-16",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> f_bb = f_plus * (t1_s, f_minus);",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> xf_s, pf_s = f_bb(t0, x0, p0_s, tf_s; variable=tf_s);",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> xf_s",
+     "info": "julia-repl"
+    },
+    {
+     "code": "2-element Vector{Float64}:\n  3.6159184889495505e-17\n -3.306337516981224e-17",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> extremal = f_bb((t0, tf_s), x0, p0_s; variable=tf_s);",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> p₂(t) = costate(extremal)(t)[2];",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> minimum(p₂, range(t0, t1_s; length=100)[1:(end - 1)])",
+     "info": "julia-repl"
+    },
+    {
+     "code": "0.010101010101011337",
+     "info": "documenter-ansi"
+    },
+    {
+     "code": "julia> maximum(p₂, range(t1_s, tf_s; length=100)[2:end])",
+     "info": "julia-repl"
+    },
+    {
+     "code": "-0.010101010101010303",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> tf_s",
+     "info": "julia-repl"
+    },
+    {
+     "code": "2.0000000000000004",
+     "info": "documenter-ansi"
+    },
+    {
+     "code": "julia> objective(sol_d)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "1.999999992756582",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [],
+   "kind": "example"
+  }
+ ],
+ "run": "53100763951",
+ "seconds": 75.9
+}

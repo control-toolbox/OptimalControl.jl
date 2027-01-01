@@ -1,0 +1,233 @@
+{
+ "block_seconds": [
+  0.0,
+  0.0,
+  1.43,
+  0.0,
+  0.86,
+  1.47,
+  0.82,
+  0.04,
+  1.18,
+  1.03,
+  0.0,
+  0.88,
+  0.01,
+  0.59,
+  3.26
+ ],
+ "commit": "66f1ddaa9",
+ "date": "2027-01-01T07:12:23.480",
+ "files": {},
+ "gpu": false,
+ "julia": "1.12.7",
+ "key": "deea3e088a22ddf0ac3a926c0d66aacd26457c22660fb5fe05abccc535c16563",
+ "manifest": "40b75d2c55c5",
+ "outputs": [
+  {
+   "children": [
+    {
+     "code": "using OptimalControl\nusing OrdinaryDiffEqTsit5",
+     "info": "julia"
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "t0, tf = 0, 1\nx0 = [-1, 0]\np0 = [12, 6]",
+     "info": "julia"
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> h(x, p) = p[1] * x[2] + p[2]^2 / 2;",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> f_h = Flow(Hamiltonian(h));",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> xf, pf = f_h(t0, x0, p0, tf)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "([-4.158277980903794e-16, 5.038973481527467e-15], [12.0, -5.999999999999998])",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> Hv(x, p) = ([x[2], p[2]], [0, -p[1]]);",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> f_hv = Flow(HamiltonianVectorField(Hv));",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> f_hv(t0, x0, p0, tf)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "([-4.158277980903794e-16, 5.038973481527467e-15], [12.0, -5.999999999999998])",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> H(x, p, u) = p[1] * x[2] + p[2] * u - u^2 / 2;",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> law(x, p) = p[2];",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> f_hp = Flow(PseudoHamiltonian(H), DynClosedLoop(law));",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> f_hp(t0, x0, p0, tf)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "([-4.158277980903794e-16, 5.038973481527467e-15], [12.0, -5.999999999999998])",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> Hpv(x, p, u) = ([x[2], u], [0, -p[1]]);",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> f_hpv = Flow(PseudoHamiltonianVectorField(Hpv), DynClosedLoop(law));",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> f_hpv(t0, x0, p0, tf)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "([-4.158277980903794e-16, 5.038973481527467e-15], [12.0, -5.999999999999998])",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> Flow(PseudoHamiltonianVectorField(Hpv), DynClosedLoop(law); hamiltonian_type=:partial)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "ERROR: \u001b[31mIncorrectArgument\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mUnknown option provided\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mGot     \u001b[0m  \u001b[33moption :hamiltonian_type in method (:sciml, :cpu)\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mExpected\u001b[0m  \u001b[32mvalid option name for one of the strategies\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mContext \u001b[0m  route_options - unknown option validation\n\u001b[2m│\u001b[0m  \u001b[1mHint    \u001b[0m  \u001b[32mDid you mean?\u001b[0m\n\u001b[2m│\u001b[0m            \u001b[32m  - :alg (aliases: algorithm, solver) [distance: 11]\u001b[0m\n\u001b[2m│\u001b[0m            \u001b[32m  - :adaptive (aliases: adaptive_step, adaptive_stepping) [distance: 11]\u001b[0m\n\u001b[2m│\u001b[0m            \u001b[32m  - :d_discontinuities [distance: 12]\u001b[0m\n\u001b[2m│\u001b[0m            \u001b[32mIf you're confident this option exists for a specific strategy, use bypass() to skip validation:\u001b[0m\n\u001b[2m│\u001b[0m            \u001b[32m  custom_opt = route_to(<strategy_id>=bypass(<value>))\u001b[0m\n\u001b[2m└─\u001b[0m",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> f_x = Flow(VectorField((t, x) -> [x[2], 6 - 12t]; is_autonomous=false));",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> f_x(t0, x0, tf)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "2-element Vector{Float64}:\n -2.7259067227910837e-15\n -9.06882116070656e-16",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> rhs!(dx, x, p, t) = (dx[1] = -p * x[1]; nothing);",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> f_ode = Flow(ODEFunction(rhs!));",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> f_ode(0, [1.0], 1; variable=2)   # exp(-2)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "0.13533528340900092",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> f_ode(0, [1.0], 1)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "ERROR: \u001b[31mPreconditionError\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mvariable not provided for a NonFixed flow\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mReason \u001b[0m  flow depends on an extra variable parameter but none was given\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mContext\u001b[0m  call — NonFixed flow with missing variable\n\u001b[2m│\u001b[0m  \u001b[1mHint   \u001b[0m  \u001b[32mPass `variable=v` when calling the flow\u001b[0m\n\u001b[2m└─\u001b[0m",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> f_prob = Flow(ODEProblem(rhs!, [1.0], (0.0, 1.0), 2.0));",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> f_prob(0, [1.0], 1; variable=2)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "1-element Vector{Float64}:\n 0.13533528340900092",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  }
+ ],
+ "run": "53100763951",
+ "seconds": 11.6
+}

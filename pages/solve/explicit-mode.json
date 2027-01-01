@@ -1,0 +1,222 @@
+{
+ "block_seconds": [
+  0.37,
+  22.81,
+  29.11,
+  0.6,
+  32.71,
+  0.01,
+  0.15,
+  0.57,
+  0.05,
+  0.37
+ ],
+ "commit": "66f1ddaa9",
+ "date": "2027-01-01T07:09:32.742",
+ "files": {},
+ "gpu": false,
+ "julia": "1.12.7",
+ "key": "ca66c44098645e8e58b5fe4a6b1afa317f9169091fa299368dbf3d8c437ed8e6",
+ "manifest": "40b75d2c55c5",
+ "outputs": [
+  {
+   "children": [
+    {
+     "code": "using OptimalControl\nusing NLPModelsIpopt\n\nt0 = 0\ntf = 1\nx0 = [-1, 0]\n\nocp = @def begin\n    t ∈ [t0, tf], time\n    x = (q, v) ∈ R², state\n    u ∈ R, control\n    x(t0) == x0\n    x(tf) == [0, 0]\n    ẋ(t) == [v(t), u(t)]\n    0.5∫(u(t)^2) → min\nend",
+     "info": "julia"
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> discretizer = OptimalControl.Collocation(grid_size=100, scheme=:trapeze)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "\u001b[1;34mCollocation\u001b[0m (instance, id=\u001b[33m:collocation\u001b[0m)\n\u001b[2m├─ \u001b[0m\u001b[1;34mgrid_size\u001b[0m = \u001b[32m100\u001b[0m  [\u001b[90muser\u001b[0m]\n\u001b[2m├─ \u001b[0m\u001b[1;34mscheme\u001b[0m = \u001b[32mtrapeze\u001b[0m  [\u001b[90muser\u001b[0m]\n\u001b[2m└─ \u001b[0m\u001b[1;34mtime_grid\u001b[0m = \u001b[32mnothing\u001b[0m  [\u001b[90mdefault\u001b[0m]\n\u001b[90mTip: use describe(Collocation) to see all available options.\u001b[0m",
+     "info": "documenter-ansi"
+    },
+    {
+     "code": "julia> modeler = OptimalControl.ADNLP(backend=:optimized)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "\u001b[1;34mADNLP{CPU}\u001b[0m (instance, id=\u001b[33m:adnlp\u001b[0m)\n\u001b[2m└─ \u001b[0m\u001b[1;34mbackend\u001b[0m = \u001b[32moptimized\u001b[0m  [\u001b[90muser\u001b[0m]\n\u001b[90mTip: use describe(ADNLP{CPU}) to see all available options.\u001b[0m",
+     "info": "documenter-ansi"
+    },
+    {
+     "code": "julia> solver = OptimalControl.Ipopt(max_iter=1000, print_level=0)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "\u001b[1;34mIpopt{CPU}\u001b[0m (instance, id=\u001b[33m:ipopt\u001b[0m)\n\u001b[2m├─ \u001b[0m\u001b[1;34mmax_iter\u001b[0m = \u001b[32m1000\u001b[0m  [\u001b[90muser\u001b[0m]\n\u001b[2m├─ \u001b[0m\u001b[1;34mtol\u001b[0m = \u001b[32m1.0e-8\u001b[0m  [\u001b[90mdefault\u001b[0m]\n\u001b[2m├─ \u001b[0m\u001b[1;34mmultipliers\u001b[0m = \u001b[32mnormalized\u001b[0m  [\u001b[90mdefault\u001b[0m]\n\u001b[2m├─ \u001b[0m\u001b[1;34mmu_strategy\u001b[0m = \u001b[32madaptive\u001b[0m  [\u001b[90mdefault\u001b[0m]\n\u001b[2m├─ \u001b[0m\u001b[1;34mlinear_solver\u001b[0m = \u001b[32mmumps\u001b[0m  [\u001b[90mdefault\u001b[0m]\n\u001b[2m├─ \u001b[0m\u001b[1;34msb\u001b[0m = \u001b[32myes\u001b[0m  [\u001b[90mdefault\u001b[0m]\n\u001b[2m└─ \u001b[0m\u001b[1;34mprint_level\u001b[0m = \u001b[32m0\u001b[0m  [\u001b[90muser\u001b[0m]\n\u001b[90mTip: use describe(Ipopt{CPU}) to see all available options.\u001b[0m",
+     "info": "documenter-ansi"
+    },
+    {
+     "code": "julia> sol = solve(ocp; discretizer=discretizer, modeler=modeler, solver=solver);",
+     "info": "julia-repl"
+    },
+    {
+     "code": "▫ This is OptimalControl 3.1.0, solving with: \u001b[1;36mcollocation\u001b[0m → \u001b[1;36madnlp\u001b[0m → \u001b[1;36mipopt\u001b[0m (\u001b[1;35mcpu\u001b[0m)\n\n  📦 Configuration:\n   ├─ \u001b[1;39mDiscretizer\u001b[0m: \u001b[1;36mcollocation\u001b[0m (grid_size = 100, scheme = trapeze)\n   ├─ \u001b[1;39mModeler\u001b[0m: \u001b[1;36madnlp\u001b[0m (backend = optimized)\n   └─ \u001b[1;39mSolver\u001b[0m: \u001b[1;36mipopt\u001b[0m (max_iter = 1000, print_level = 0)",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> first(methods())  # what a bare solve(ocp) completes to",
+     "info": "julia-repl"
+    },
+    {
+     "code": "(:collocation, :adnlp, :ipopt, :cpu)",
+     "info": "documenter-ansi"
+    },
+    {
+     "code": "julia> sol = solve(\n           ocp;\n           solver=OptimalControl.Ipopt(max_iter=2000, print_level=0),\n           display=true,\n       );",
+     "info": "julia-repl"
+    },
+    {
+     "code": "▫ This is OptimalControl 3.1.0, solving with: \u001b[1;36mcollocation\u001b[0m → \u001b[1;36madnlp\u001b[0m → \u001b[1;36mipopt\u001b[0m (\u001b[1;35mcpu\u001b[0m)\n\n  📦 Configuration:\n   ├─ \u001b[1;39mDiscretizer\u001b[0m: \u001b[1;36mcollocation\u001b[0m\n   ├─ \u001b[1;39mModeler\u001b[0m: \u001b[1;36madnlp\u001b[0m\n   └─ \u001b[1;39mSolver\u001b[0m: \u001b[1;36mipopt\u001b[0m (max_iter = 2000, print_level = 0)",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> sol = solve(ocp;\n           discretizer=OptimalControl.Collocation(grid_size=200, scheme=:trapeze),\n           solver=OptimalControl.Ipopt(max_iter=100, print_level=0),\n           display=false,\n       );",
+     "info": "julia-repl"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> discretizer = OptimalControl.Collocation(grid_size=50, scheme=:gauss_legendre_2);",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> modeler = OptimalControl.ADNLP(backend=:optimized);",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> solver = OptimalControl.Ipopt(\n           max_iter=100,\n           tol=1e-10,\n           acceptable_tol=1e-8,\n           print_level=0,\n       );",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> sol = solve(ocp; discretizer=discretizer, modeler=modeler, solver=solver);",
+     "info": "julia-repl"
+    },
+    {
+     "code": "▫ This is OptimalControl 3.1.0, solving with: \u001b[1;36mcollocation\u001b[0m → \u001b[1;36madnlp\u001b[0m → \u001b[1;36mipopt\u001b[0m (\u001b[1;35mcpu\u001b[0m)\n\n  📦 Configuration:\n   ├─ \u001b[1;39mDiscretizer\u001b[0m: \u001b[1;36mcollocation\u001b[0m (grid_size = 50, scheme = gauss_legendre_2)\n   ├─ \u001b[1;39mModeler\u001b[0m: \u001b[1;36madnlp\u001b[0m (backend = optimized)\n   └─ \u001b[1;39mSolver\u001b[0m: \u001b[1;36mipopt\u001b[0m\n     acceptable_tol = 1.0e-8, max_iter = 100, print_level = 0, … (+1)",
+     "info": "documenter-ansi"
+    },
+    {
+     "code": "julia> objective(sol)   # the exact value is 6",
+     "info": "julia-repl"
+    },
+    {
+     "code": "6.000000000000005",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "solver = OptimalControl.Ipopt(\n    max_iter=500,\n    print_level=0,\n    mumps_print_level=bypass(1),\n)",
+     "info": "julia"
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> solve(\n           ocp;\n           discretizer=OptimalControl.Collocation(),\n           backend=:generic,\n           display=false,\n       )",
+     "info": "julia-repl"
+    },
+    {
+     "code": "ERROR: \u001b[31mIncorrectArgument\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mStrategy option cannot be passed directly to solve in explicit mode\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mGot     \u001b[0m  \u001b[33moption `backend` for modeler\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mExpected\u001b[0m  \u001b[32moptions accepted by the solve action or explicit component instances\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mContext \u001b[0m  solve explicit option validation\n\u001b[2m│\u001b[0m  \u001b[1mHint    \u001b[0m  \u001b[32mConstruct ADNLP with backend=... and pass it as `modeler` to solve\u001b[0m\n\u001b[2m└─\u001b[0m",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> solve(\n           ocp, :adnlp, :ipopt;\n           discretizer=OptimalControl.Collocation(),\n           display=false,\n       )",
+     "info": "julia-repl"
+    },
+    {
+     "code": "ERROR: \u001b[31mIncorrectArgument\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mCannot mix explicit components with symbolic description\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mGot     \u001b[0m  \u001b[33mexplicit components + symbolic description (:adnlp, :ipopt)\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mExpected\u001b[0m  \u001b[32meither explicit components OR symbolic description\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mContext \u001b[0m  solve function call\n\u001b[2m│\u001b[0m  \u001b[1mHint    \u001b[0m  \u001b[32mUse either solve(ocp; discretizer=..., modeler=..., solver=...) OR solve(ocp, :collocation, :adnlp, :ipopt)\u001b[0m\n\u001b[2m└─\u001b[0m",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> solver = OptimalControl.Ipopt(max_iter=1000, tol=1e-6, print_level=0)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "\u001b[1;34mIpopt{CPU}\u001b[0m (instance, id=\u001b[33m:ipopt\u001b[0m)\n\u001b[2m├─ \u001b[0m\u001b[1;34mmax_iter\u001b[0m = \u001b[32m1000\u001b[0m  [\u001b[90muser\u001b[0m]\n\u001b[2m├─ \u001b[0m\u001b[1;34mtol\u001b[0m = \u001b[32m1.0e-6\u001b[0m  [\u001b[90muser\u001b[0m]\n\u001b[2m├─ \u001b[0m\u001b[1;34mmultipliers\u001b[0m = \u001b[32mnormalized\u001b[0m  [\u001b[90mdefault\u001b[0m]\n\u001b[2m├─ \u001b[0m\u001b[1;34mmu_strategy\u001b[0m = \u001b[32madaptive\u001b[0m  [\u001b[90mdefault\u001b[0m]\n\u001b[2m├─ \u001b[0m\u001b[1;34mlinear_solver\u001b[0m = \u001b[32mmumps\u001b[0m  [\u001b[90mdefault\u001b[0m]\n\u001b[2m├─ \u001b[0m\u001b[1;34msb\u001b[0m = \u001b[32myes\u001b[0m  [\u001b[90mdefault\u001b[0m]\n\u001b[2m└─ \u001b[0m\u001b[1;34mprint_level\u001b[0m = \u001b[32m0\u001b[0m  [\u001b[90muser\u001b[0m]\n\u001b[90mTip: use describe(Ipopt{CPU}) to see all available options.\u001b[0m",
+     "info": "documenter-ansi"
+    },
+    {
+     "code": "julia> opts = options(solver);",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> is_user(opts, :max_iter)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "true",
+     "info": "documenter-ansi"
+    },
+    {
+     "code": "julia> is_default(opts, :mu_strategy)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "true",
+     "info": "documenter-ansi"
+    },
+    {
+     "code": "julia> opts[:max_iter]",
+     "info": "julia-repl"
+    },
+    {
+     "code": "1000",
+     "info": "documenter-ansi"
+    },
+    {
+     "code": "julia> collect(keys(opts))",
+     "info": "julia-repl"
+    },
+    {
+     "code": "7-element Vector{Symbol}:\n :max_iter\n :tol\n :multipliers\n :mu_strategy\n :linear_solver\n :sb\n :print_level",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  }
+ ],
+ "run": "53100763951",
+ "seconds": 86.7
+}

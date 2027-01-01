@@ -1,0 +1,45 @@
+{
+ "block_seconds": [
+  77.36,
+  57.28
+ ],
+ "commit": "66f1ddaa9",
+ "date": "2027-01-01T07:04:02.537",
+ "files": {},
+ "gpu": false,
+ "julia": "1.12.7",
+ "key": "e979e72958cb4964fda1197198728066bcc1b53033608cc254ae3c5ea4010fae",
+ "manifest": "40b75d2c55c5",
+ "outputs": [
+  {
+   "children": [
+    {
+     "code": "using OptimalControl.quOC, MadNLP\nqu = @def begin\n    t ∈ [0, 20], time\n    ψ ∈ C² ⊗ C², state\n    u ∈ R², control\n    (X, Y, Z) = spin_matrices, operators\n    ψ(0) == [1, 0, 0, 0]\n    ψ̇(t) == -im * (Z₁*Z₂ + u₁(t)*(X₁ + X₂) + u₂(t)*(Y₁ + Y₂)) * ψ(t)\n    -ones(2) ≤ u(t) ≤ ones(2)\n    transfer_infidelity(ψ(20), [1, 0, 0, 1] / √2) → min\nend\nautotune(qu; N = 100)",
+     "info": "julia"
+    },
+    {
+     "output": {
+      "text/plain": "quOC options: n = 4, 1 column, device :cpu, 1 block(s) of columns\n  solver            :madnlp                                  default\n  substeps          1                                        s = 1, doubled while Δ > refine_tol, up to max_doublings, warm-started\n  composition       :bm4                                     default: BM4, of order 4\n  device            :cpu                                     the user's choice\n  max_time          Inf                                      default: no limit\n  lbfgs_history     100                                      default: 100\n  lbfgs_init        :scalar2                                 default: :scalar2\n  lbfgs_init_value  0.882301447735376                        B0 = I on MadNLP's scaled problem at the start\n  lbfgs_reset       :auto                                    the diagonal set to 1 when the memory has been empty at 10 iterations in a row\n  barrier           :quality_function                        :monotone for a minimum time or a constraint at the final time, and for a gate without constraints up to n = 192, else the quality function\n  linear_solver     :ldl                                     LDLSolver\n  mu_init           0.1                                      default: 0.1\n  multistart        1                                        default: off\n  retry             :multistart                              a multistart from the seeded starts if the solve ends unconverged with g > retry_tol\n  stall_window      500                                      the first solve of the retry stops on a stall over retry_after\n  layout            candidate = 1, L = 2, family = standard  the cheapest candidate by the cost model, tie-break none\n  threaded          false                                    blocks of columns when they pay (more than one thread, ncol ≥ 4, n ncol large enough)\nThe other options have their default value; option_table() describes them all."
+     }
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "sol = solve(qu; N = 100, display = false)\ne = propagate_exact(sol)\n(objective(sol), transfer_infidelity(e.q[end], [1, 0, 0, 1] / √2))",
+     "info": "julia"
+    },
+    {
+     "output": {
+      "text/plain": "(2.2537527399890678e-14, 6.772360450213455e-15)"
+     }
+    }
+   ],
+   "kind": "example"
+  }
+ ],
+ "run": "53100763951",
+ "seconds": 134.7
+}

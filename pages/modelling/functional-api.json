@@ -1,0 +1,461 @@
+{
+ "block_seconds": [
+  0.43,
+  3.79,
+  0.0,
+  0.0,
+  0.61,
+  0.11,
+  37.38,
+  0.02,
+  0.31,
+  0.07,
+  0.0,
+  0.0,
+  0.4,
+  0.63,
+  46.2,
+  0.0,
+  0.0,
+  0.0,
+  1.51,
+  0.16,
+  49.12,
+  0.01,
+  0.0,
+  0.0,
+  0.2,
+  0.12,
+  45.21,
+  0.0,
+  0.0,
+  0.0,
+  0.25,
+  0.13,
+  36.57,
+  0.0,
+  0.0,
+  1.02,
+  0.31,
+  42.93,
+  0.0,
+  0.0,
+  0.0,
+  0.35,
+  0.16,
+  53.7,
+  0.0,
+  0.13,
+  0.11
+ ],
+ "commit": "66f1ddaa9",
+ "date": "2027-01-01T06:56:51.179",
+ "files": {},
+ "gpu": false,
+ "julia": "1.12.7",
+ "key": "ebce28b4edaf8b95173ad3432ade13a733aa994f6870c669a949a68c2a878706",
+ "manifest": "40b75d2c55c5",
+ "outputs": [
+  {
+   "kind": "setup"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> solve(ocp, :collocation, :exa, :ipopt)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "▫ This is OptimalControl 3.1.0, solving with: \u001b[1;36mcollocation\u001b[0m → \u001b[1;36mexa\u001b[0m → \u001b[1;36mipopt\u001b[0m (\u001b[1;35mcpu\u001b[0m)\n\n  📦 Configuration:\n   ├─ \u001b[1;39mDiscretizer\u001b[0m: \u001b[1;36mcollocation\u001b[0m\n   ├─ \u001b[1;39mModeler\u001b[0m: \u001b[1;36mexa\u001b[0m (backend = nothing [cpu-dependent])\n   └─ \u001b[1;39mSolver\u001b[0m: \u001b[1;36mipopt\u001b[0m\n\n▫ ERROR: \u001b[31mPreconditionError\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mThe :exa modeler is not available for this model\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mReason \u001b[0m  this Model was built with the functional (macro-free) API (PreModel + time!/state!/control!/variable!/dynamics!/objective!/constraint! + build), which does not generate the Exa builder required by the Exa (:exa) modeler\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mContext\u001b[0m  get_build_examodel called on a Model built without an Exa builder\n\u001b[2m│\u001b[0m  \u001b[1mHint   \u001b[0m  \u001b[32meither choose another modeler, e.g. ADNLP (:adnlp), or define the optimal control problem with the @def macro so that the Exa builder is generated\u001b[0m\n\u001b[2m└─\u001b[0m",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "kind": "setup"
+  },
+  {
+   "children": [
+    {
+     "code": "t0 = 0.0; tf = 1.0; x0 = [-1.0, 0.0]; xf = [0.0, 0.0]",
+     "info": "julia"
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "ocp_macro = @def begin\n\n    t ∈ [t0, tf], time\n    x = (q, v) ∈ R², state\n    u ∈ R, control\n\n    x(t0) == x0\n    x(tf) == xf\n\n    ẋ(t) == [v(t), u(t)]\n\n    0.5∫( u(t)^2 ) → min\n\nend",
+     "info": "julia"
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "# the functions of the problem: dynamics, boundary, cost integrand\nfunction f_energy!(dx, t, x, u, v)\n    dx[1] = x[2]\n    dx[2] = u\n    return nothing\nend\nfunction boundary_energy!(b, x0_, xf_, v)\n    b[1] = x0_[1] - x0[1]\n    b[2] = x0_[2] - x0[2]\n    b[3] = xf_[1] - xf[1]\n    b[4] = xf_[2] - xf[2]\n    return nothing\nend\nlagrange_energy(t, x, u, v) = 0.5 * u^2\n\n# then the model, built one component at a time\npre = OptimalControl.PreModel()\ntime!(pre; t0=t0, tf=tf)\nstate!(pre, 2, \"x\", [\"q\", \"v\"]) # state \"x\", components \"q\" and \"v\"\ncontrol!(pre, 1)\ndynamics!(pre, f_energy!)\nconstraint!(pre,\n    :boundary;\n    f=boundary_energy!,\n    lb=zeros(4), ub=zeros(4),\n    label=:endpoint\n)\nobjective!(pre, :min; lagrange=lagrange_energy)\ntime_dependence!(pre; autonomous=true)\nocp_func = build(pre)",
+     "info": "julia"
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "sol_macro = solve(ocp_macro; display=false)\nsol_func = solve(ocp_func; display=false)\n\nprintln(\n    \"Macro: objective = \", objective(sol_macro),\n    \", iterations = \", iterations(sol_macro),\n)\nprintln(\n    \"Functional API: objective = \", objective(sol_func),\n    \", iterations = \", iterations(sol_func),\n)",
+     "info": "julia"
+    },
+    {
+     "output": {
+      "text/plain": "Macro: objective = 6.000096001536025, iterations = 1\nFunctional API: objective = 6.000096001536025, iterations = 1"
+     }
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "definition(ocp_macro)",
+     "info": "julia"
+    },
+    {
+     "output": {
+      "text/plain": "\u001b[1mAbstract definition:\n\n\u001b[0m    t ∈ [t0, tf], time\n    x = ((q, v) ∈ R², state)\n    u ∈ R, control\n    x(t0) == x0\n    x(tf) == xf\n    ẋ(t) == [v(t), u(t)]\n    0.5 * ∫(u(t) ^ 2) → min\n"
+     }
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "has_abstract_definition(ocp_func)",
+     "info": "julia"
+    },
+    {
+     "output": {
+      "text/plain": "false"
+     }
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "kind": "setup"
+  },
+  {
+   "children": [
+    {
+     "code": "t0 = 0.0; x0 = [-1.0, 0.0]; xf = [0.0, 0.0]",
+     "info": "julia"
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "ocp_macro = @def begin\n\n    tf ∈ R, variable\n    t ∈ [t0, tf], time\n    x = (q, v) ∈ R², state\n    u ∈ R, control\n\n    -1 ≤ u(t) ≤ 1\n\n    x(t0) == x0\n    x(tf) == xf\n\n    ẋ(t) == [v(t), u(t)]\n\n    tf → min\n\nend",
+     "info": "julia"
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "# the functions of the problem\nfunction f_time!(dx, t, x, u, v)\n    dx[1] = x[2]\n    dx[2] = u\n    return nothing\nend\nfunction boundary_time!(b, x0_, xf_, v)\n    b[1] = x0_[1] - x0[1]\n    b[2] = x0_[2] - x0[2]\n    b[3] = xf_[1] - xf[1]\n    b[4] = xf_[2] - xf[2]\n    return nothing\nend\n\n# then the model, built one component at a time\npre = OptimalControl.PreModel()\nvariable!(pre, 1, \"tf\")            # free final time — before time!\ntime!(pre; t0=t0, indf=1)          # tf is variable 1\nstate!(pre, 2, \"x\", [\"q\", \"v\"])\ncontrol!(pre, 1)\ndynamics!(pre, f_time!)\nconstraint!(pre,\n    :boundary; f=boundary_time!,\n    lb=zeros(4), ub=zeros(4), label=:endpoint\n)\nconstraint!(pre, :control; rg=1:1, lb=[-1.0], ub=[1.0], label=:u_box)\nobjective!(pre, :min; mayer=(x0_, xf_, v) -> v)\ntime_dependence!(pre; autonomous=true)\nocp_func = build(pre)",
+     "info": "julia"
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "sol_macro = solve(ocp_macro; grid_size=20, display=false)\nsol_func = solve(ocp_func; grid_size=20, display=false)\nprintln(\n    \"objective: macro = \", objective(sol_macro),\n    \", functional = \", objective(sol_func),\n)",
+     "info": "julia"
+    },
+    {
+     "output": {
+      "text/plain": "objective: macro = 1.9999999910260198, functional = 1.9999999910260198"
+     }
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [],
+   "kind": "example"
+  },
+  {
+   "kind": "setup"
+  },
+  {
+   "children": [
+    {
+     "code": "λ_true = 0.5\nx_true(t) = 2 * exp(λ_true * t)\ndata(t) = x_true(t) + 0.2 * sin(4π * t)\n\nt0 = 0.0; tf = 2.0; x0 = 2.0",
+     "info": "julia"
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "ocp_macro = @def begin\n\n    λ ∈ R, variable\n    t ∈ [t0, tf], time\n    x ∈ R, state\n\n    x(t0) == x0\n\n    ẋ(t) == λ * x(t)\n\n    ∫( (x(t) - data(t))^2 ) → min\n\nend",
+     "info": "julia"
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "# the functions of the problem\nfunction f_cf!(dx, t, x, u, v)\n    dx[1] = v * x  # v: the scalar variable λ; x: the scalar state\n    return nothing\nend\nfunction boundary_cf!(b, x0_, xf_, v)\n    b[1] = x0_ - x0        # 1-D state ⇒ x0_ is a scalar\n    return nothing\nend\n\n# then the model, built one component at a time\npre = OptimalControl.PreModel()\nvariable!(pre, 1, \"λ\")\ntime!(pre; t0=t0, tf=tf)\nstate!(pre, 1, \"x\")\n# no control! — this problem is control-free\ndynamics!(pre, f_cf!)\nobjective!(pre, :min; lagrange=(t, x, u, v) -> (x - data(t))^2)\nconstraint!(pre,\n    :boundary; f=boundary_cf!, lb=[0.0], ub=[0.0], label=:ic\n)\ntime_dependence!(pre; autonomous=false)   # data(t) depends on t\nocp_func = build(pre)",
+     "info": "julia"
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "sol_macro = solve(ocp_macro; grid_size=20, display=false)\nsol_func = solve(ocp_func; grid_size=20, display=false)\nprintln(\n    \"estimated λ: macro = \", variable(sol_macro),\n    \", functional = \", variable(sol_func),\n)",
+     "info": "julia"
+    },
+    {
+     "output": {
+      "text/plain": "estimated λ: macro = 0.49607789566614496, functional = 0.49607789566614496"
+     }
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [],
+   "kind": "example"
+  },
+  {
+   "kind": "setup"
+  },
+  {
+   "children": [
+    {
+     "code": "λ_true = 0.5\nx_true(t) = 2 * exp(λ_true * t)\ndata(t) = x_true(t) + 0.2 * sin(4π * t)\n\nt0 = 0.0; tf = 2.0; x0 = 2.0",
+     "info": "julia"
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "ocp_macro = @def begin\n\n    λ ∈ R, variable\n    t ∈ [t0, tf], time\n    x ∈ R, state\n    u ∈ R, control\n\n    x(t0) == x0\n\n    ẋ(t) == λ * x(t) + u(t)\n\n    ∫( (x(t) - data(t))^2 + 0.5u(t)^2 ) → min\n\nend",
+     "info": "julia"
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "# the functions of the problem\nfunction f_cv!(dx, t, x, u, v)\n    dx[1] = v * x + u\n    return nothing\nend\nfunction boundary_cv!(b, x0_, xf_, v)\n    b[1] = x0_ - x0\n    return nothing\nend\n\n# then the model, built one component at a time\npre = OptimalControl.PreModel()\nvariable!(pre, 1, \"λ\")\ntime!(pre; t0=t0, tf=tf)\nstate!(pre, 1, \"x\")\ncontrol!(pre, 1)\ndynamics!(pre, f_cv!)\nobjective!(pre, :min;\n    lagrange=(t, x, u, v) -> (x - data(t))^2 + 0.5 * u^2,\n)\nconstraint!(pre,\n    :boundary; f=boundary_cv!, lb=[0.0], ub=[0.0], label=:ic\n)\ntime_dependence!(pre; autonomous=false)\nocp_func = build(pre)",
+     "info": "julia"
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "sol_macro = solve(ocp_macro; grid_size=20, display=false)\nsol_func = solve(ocp_func; grid_size=20, display=false)\nprintln(\n    \"objective: macro = \", objective(sol_macro),\n    \", functional = \", objective(sol_func),\n)",
+     "info": "julia"
+    },
+    {
+     "output": {
+      "text/plain": "objective: macro = 0.03869829283130771, functional = 0.03869829283130771"
+     }
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [],
+   "kind": "example"
+  },
+  {
+   "kind": "setup"
+  },
+  {
+   "children": [
+    {
+     "code": "t0 = 0.0; tf = 2.0; x0 = 1.0; xf = 0.5",
+     "info": "julia"
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "ocp_macro = @def begin\n\n    t ∈ [t0, tf], time\n    x ∈ R, state\n    u ∈ R, control\n\n    -1 ≤ u(t) ≤ 1\n\n    x(t0) == x0\n    x(tf) == xf\n\n    ẋ(t) == u(t)\n\n    ∫( x(t)^2 ) → min\n\nend",
+     "info": "julia"
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "# the functions of the problem\nfunction f_turnpike!(dx, t, x, u, v)\n    dx[1] = u             # x, u both scalars\n    return nothing\nend\nfunction boundary_turnpike!(b, x0_, xf_, v)\n    b[1] = x0_ - x0       # 1-D state ⇒ x0_, xf_ are scalars\n    b[2] = xf_ - xf\n    return nothing\nend\n\n# then the model, built one component at a time\npre = OptimalControl.PreModel()\ntime!(pre; t0=t0, tf=tf)\nstate!(pre, 1, \"x\")\ncontrol!(pre, 1)\ndynamics!(pre, f_turnpike!)\nconstraint!(pre,\n    :boundary; f=boundary_turnpike!,\n    lb=zeros(2), ub=zeros(2), label=:endpoint\n)\nconstraint!(pre, :control; rg=1:1, lb=[-1], ub=[1], label=:u_box)\nobjective!(pre, :min; lagrange=(t, x, u, v) -> x^2)\ntime_dependence!(pre; autonomous=true)\nocp_func = build(pre)",
+     "info": "julia"
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "sol_macro = solve(ocp_macro; grid_size=100, display=false)\nsol_func = solve(ocp_func; grid_size=100, display=false)\nprintln(\n    \"objective: macro = \", objective(sol_macro),\n    \", functional = \", objective(sol_func),\n)",
+     "info": "julia"
+    },
+    {
+     "output": {
+      "text/plain": "objective: macro = 0.3749500107307793, functional = 0.3749500107307793"
+     }
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [],
+   "kind": "example"
+  },
+  {
+   "kind": "setup"
+  },
+  {
+   "children": [
+    {
+     "code": "ocp_macro = @def begin\n\n    tf ∈ R, variable\n    t ∈ [0, tf], time\n    q = (x, y, θ) ∈ R³, state\n    u ∈ R, control\n\n    -1 ≤ u(t) ≤ 1\n    -π / 2 ≤ θ(t) ≤ π / 2\n\n    x(0) == 0\n    y(0) == 0\n    x(tf) == 1\n    y(tf) == 0\n\n    ∂(q)(t) == [cos(θ(t)), sin(θ(t)) + x(t), u(t)]\n\n    tf → min\n\nend",
+     "info": "julia"
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "# the functions of the problem\nfunction f_singular!(dq, t, q, u, v)\n    dq[1] = cos(q[3])\n    dq[2] = sin(q[3]) + q[1]\n    dq[3] = u\n    return nothing\nend\nfunction boundary_singular!(b, q0, qf, v)\n    b[1] = q0[1]          # x(0) = 0\n    b[2] = q0[2]          # y(0) = 0\n    b[3] = qf[1] - 1.0    # x(tf) = 1\n    b[4] = qf[2]          # y(tf) = 0\n    return nothing\nend\n\n# then the model, built one component at a time\npre = OptimalControl.PreModel()\nvariable!(pre, 1, \"tf\")\ntime!(pre; t0=0.0, indf=1)\nstate!(pre, 3, \"q\", [\"x\", \"y\", \"θ\"])\ncontrol!(pre, 1)\ndynamics!(pre, f_singular!)\nconstraint!(pre,\n    :boundary; f=boundary_singular!,\n    lb=zeros(4), ub=zeros(4), label=:endpoint\n)\nconstraint!(pre, :control; rg=1:1, lb=[-1], ub=[1], label=:u_box)\nconstraint!(pre, :state; rg=3:3, lb=[-π/2], ub=[π/2], label=:θ_box)\nobjective!(pre, :min; mayer=(q0, qf, v) -> v)\ntime_dependence!(pre; autonomous=true)\nocp_func = build(pre)",
+     "info": "julia"
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "sol_macro = solve(ocp_macro; grid_size=50, display=false)\nsol_func = solve(ocp_func; grid_size=50, display=false)\nprintln(\n    \"objective: macro = \", objective(sol_macro),\n    \", functional = \", objective(sol_func),\n)",
+     "info": "julia"
+    },
+    {
+     "output": {
+      "text/plain": "objective: macro = 1.149732813941868, functional = 1.149732813941868"
+     }
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [],
+   "kind": "example"
+  },
+  {
+   "kind": "setup"
+  },
+  {
+   "children": [
+    {
+     "code": "t0 = 0.0; tf = 1.0; x0 = [-1.0, 0.0]; xf = [0.0, 0.0]; VMAX = 1.2",
+     "info": "julia"
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "ocp_macro = @def begin\n\n    t ∈ [t0, tf], time\n    x = (q, v) ∈ R², state\n    u ∈ R, control\n\n    x(t0) == x0\n    x(tf) == xf\n\n    v(t) ≤ VMAX, (vmax)\n\n    ẋ(t) == [v(t), u(t)]\n\n    0.5∫( u(t)^2 ) → min\n\nend",
+     "info": "julia"
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "# the functions of the problem\nfunction f_sc!(dx, t, x, u, v)\n    dx[1] = x[2]\n    dx[2] = u\n    return nothing\nend\nfunction boundary_sc!(b, x0_, xf_, v)\n    b[1] = x0_[1] - x0[1]\n    b[2] = x0_[2] - x0[2]\n    b[3] = xf_[1] - xf[1]\n    b[4] = xf_[2] - xf[2]\n    return nothing\nend\n\n# then the model, built one component at a time\npre = OptimalControl.PreModel()\ntime!(pre; t0=t0, tf=tf)\nstate!(pre, 2, \"x\", [\"q\", \"v\"])\ncontrol!(pre, 1)\ndynamics!(pre, f_sc!)\nconstraint!(pre,\n    :boundary; f=boundary_sc!,\n    lb=zeros(4), ub=zeros(4), label=:endpoint\n)\nconstraint!(pre, :state; rg=2:2, lb=[-Inf], ub=[VMAX], label=:vmax)\nobjective!(pre, :min; lagrange=(t, x, u, v) -> 0.5 * u^2)\ntime_dependence!(pre; autonomous=true)\nocp_func = build(pre)",
+     "info": "julia"
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "sol_macro = solve(ocp_macro; grid_size=50, display=false)\nsol_func = solve(ocp_func; grid_size=50, display=false)\nprintln(\n    \"objective: macro = \", objective(sol_macro),\n    \", functional = \", objective(sol_func),\n)",
+     "info": "julia"
+    },
+    {
+     "output": {
+      "text/plain": "objective: macro = 7.692307468707568, functional = 7.692307468707568"
+     }
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "u_macro = control(sol_macro)\nu_func  = control(sol_func)\nu_macro(t0), u_func(t0)",
+     "info": "julia"
+    },
+    {
+     "output": {
+      "text/plain": "(5.976095617529879, 5.976095617529879)"
+     }
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "u_macro(t0) isa Real, u_func(t0) isa Real",
+     "info": "julia"
+    },
+    {
+     "output": {
+      "text/plain": "(true, true)"
+     }
+    }
+   ],
+   "kind": "example"
+  }
+ ],
+ "run": "53100763951",
+ "seconds": 322.6
+}

@@ -1,0 +1,64 @@
+{
+ "block_seconds": [
+  0.0,
+  1.75,
+  0.0
+ ],
+ "commit": "66f1ddaa9",
+ "date": "2027-01-01T07:12:38.613",
+ "files": {},
+ "gpu": false,
+ "julia": "1.12.7",
+ "key": "92295a50410ea8fa7c7b44f93a7f92a4302f1c152ab9d0b4e7e55c1970d10c6f",
+ "manifest": "40b75d2c55c5",
+ "outputs": [
+  {
+   "children": [
+    {
+     "code": "using OptimalControl",
+     "info": "julia"
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> X(x) = [x[2], -x[1]];",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> Y(x) = [x[1]^2, x[2]^2];",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> x, p = [1.0, 2.0], [3.0, 4.0];",
+     "info": "julia-repl"
+    },
+    {
+     "code": "julia> Poisson(Lift(X), Lift(Y))(x, p)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "-12.0",
+     "info": "documenter-ansi"
+    },
+    {
+     "code": "julia> Lift(ad(X, Y))(x, p)",
+     "info": "julia-repl"
+    },
+    {
+     "code": "-12.0",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [],
+   "kind": "example"
+  }
+ ],
+ "run": "53100763951",
+ "seconds": 1.8
+}

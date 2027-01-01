@@ -1,0 +1,474 @@
+{
+ "block_seconds": [
+  0.0,
+  0.25,
+  0.6,
+  55.05,
+  0.11,
+  0.19,
+  0.11,
+  0.12,
+  0.1,
+  0.11,
+  0.11,
+  0.22,
+  0.13,
+  0.19,
+  1.39,
+  0.57,
+  0.15,
+  0.15,
+  0.15,
+  0.17,
+  0.22,
+  0.21,
+  2.72,
+  0.48,
+  1.08,
+  0.28,
+  0.48,
+  0.46,
+  0.44,
+  0.9,
+  0.16,
+  0.15,
+  0.59,
+  0.08,
+  0.17,
+  0.6,
+  0.29,
+  0.08,
+  1.5,
+  0.1,
+  0.1,
+  0.07,
+  1.09
+ ],
+ "commit": "66f1ddaa9",
+ "date": "2027-01-01T07:06:41.534",
+ "files": {},
+ "gpu": false,
+ "julia": "1.12.7",
+ "key": "ac5a070c05ee70f9b89f77841df5c7958d7b3b0da6624c6d76be53adecabd9ba",
+ "manifest": "40b75d2c55c5",
+ "outputs": [
+  {
+   "kind": "setup"
+  },
+  {
+   "children": [
+    {
+     "code": "ocp_unicode = @def begin\n    t ∈ [0, 1], time\n    x ∈ R², state\n    u ∈ R, control\n    -1 ≤ u(t) ≤ 1\n    x(0) == [-1, 0]\n    x(1) == [0, 0]\n    ẋ(t) == [x₂(t), u(t)]\n    ∫(0.5u(t)^2) → min\nend",
+     "info": "julia"
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "ocp_ascii = @def begin\n    t in [0, 1], time\n    x in R^2, state\n    u in R, control\n    -1 <= u(t) <= 1\n    x(0) == [-1, 0]\n    x(1) == [0, 0]\n    derivative(x)(t) == [x2(t), u(t)]\n    integral(0.5u(t)^2) => min\nend",
+     "info": "julia"
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "@def begin\n    v ∈ R², variable\n    # ...\nend",
+     "info": "julia"
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "@def begin\n    v = (a, b) ∈ R², variable\n    # ...\nend",
+     "info": "julia"
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "@def begin\n    v ∈ R, variable\n    # ...\nend",
+     "info": "julia"
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "t0 = 1\ntf = 5\n@def begin\n    t ∈ [t0, tf], time\n    # ...\nend",
+     "info": "julia"
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "@def begin\n    v = (T, λ) ∈ R², variable\n    t ∈ [0, T], time\n    # ...\nend",
+     "info": "julia"
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "@def begin\n    # ...\n    x ∈ R⁴, state\n    # ...\nend",
+     "info": "julia"
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "@def begin\n    # ...\n    x = (q₁, q₂, v₁, v₂) ∈ R⁴, state\n    # ...\nend",
+     "info": "julia"
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "n = 3\n@def begin\n    # ...\n    x ∈ R^n, state\n    # ...\nend",
+     "info": "julia"
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "@def begin\n    # ...\n    u ∈ R², control\n    # ...\nend",
+     "info": "julia"
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "@def begin\n    # ...\n    u = (α, β) ∈ R², control\n    # ...\nend",
+     "info": "julia"
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "@def begin\n    λ ∈ R, variable                 # parameter to estimate\n    t ∈ [0, 10], time\n    x ∈ R, state\n    x(0) == 2.0\n    ẋ(t) == λ * x(t)                # dynamics depends on λ\n    ∫((x(t) - data(t))^2) → min     # fit to observed data\nend",
+     "info": "julia"
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "@def begin\n    ω ∈ R, variable                 # pulsation to optimise\n    t ∈ [0, 1], time\n    x = (q, v) ∈ R², state\n    q(0) == 1.0\n    v(0) == 0.0\n    q(1) == 0.0                     # final condition\n    ẋ(t) == [v(t), -ω^2 * q(t)]     # harmonic oscillator\n    ω^2 → min                       # minimise pulsation\nend",
+     "info": "julia"
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "@def begin\n    t ∈ [0, 1], time\n    x ∈ R², state\n    u ∈ R, control\n    ∂(x)(t) == [x₂(t), u(t)]\n    ∫(u(t)^2) → min\nend",
+     "info": "julia"
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "@def begin\n    t ∈ [0, 1], time\n    x ∈ R², state\n    u ∈ R, control\n    ẋ(t) == [x₂(t), u(t)]\n    ∫(u(t)^2) → min\nend",
+     "info": "julia"
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "@def begin\n    t ∈ [0, 1], time\n    x ∈ R², state\n    u ∈ R, control\n    derivative(x)(t) == [x₂(t), u(t)]\n    ∫(u(t)^2) → min\nend",
+     "info": "julia"
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "ocp = @def begin\n    t ∈ [0, 1], time\n    x ∈ R², state\n    u ∈ R, control\n    ẋ(t) == F₀(x(t)) + u(t) * F₁(x(t))\n    ∫(u(t)^2) → min\nend\n\nF₀(x) = [x[2], 0]\nF₁(x) = [0, 1]",
+     "info": "julia"
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "damped_integrator = @def begin\n    tf ∈ R, variable\n    t ∈ [0, tf], time\n    x = (q, v) ∈ R², state\n    u ∈ R, control\n    q̇ = v(t)\n    v̇ = u(t) - c(t) * v(t)\n    ẋ(t) == [q̇, v̇]\n    ∫(u(t)^2) → min\nend",
+     "info": "julia"
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "damped_integrator = @def begin\n    tf ∈ R, variable\n    t ∈ [0, tf], time\n    x = (q, v) ∈ R², state\n    u ∈ R, control\n    ∂(q)(t) == v(t)\n    ∂(v)(t) == u(t) - c(t) * v(t)\n    ∫(u(t)^2) → min\nend",
+     "info": "julia"
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "@def begin\n    tf ∈ R, variable\n    t ∈ [0, tf], time\n    x ∈ R², state\n    u ∈ R, control\n    x(0) == [-1, 0]\n    x(tf) == [0, 0]\n    ẋ(t) == [x₂(t), u(t)]\n    tf ≥ 0\n    x₂(t) ≤ 1\n    0.1 ≤ u(t)^2 ≤ 1\n    tf → min\nend",
+     "info": "julia"
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "@def begin\n    tf ∈ R, variable\n    t ∈ [0, tf], time\n    x ∈ R², state\n    u ∈ R, control\n    x(0) == [-1, 0]\n    x(tf) == [0, 0]\n    ẋ(t) == [x₂(t), u(t)]\n    tf >= 0\n    x₂(t) <= 1\n    0.1 ≤ u(t)^2 <= 1\n    tf → min\nend",
+     "info": "julia"
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> @def begin\n           t ∈ [0, 2], time\n           x ∈ R², state\n           u ∈ R, control\n           x(0) == [-1, 0]\n           x(2) == [0, 0]\n           ẋ(t) == [x₂(t), u(t)]\n           1 ≤ x₂(t)\n           -1 ≤ u(t) ≤ 1\n       end",
+     "info": "julia-repl"
+    },
+    {
+     "code": "ERROR: \u001b[31mParsingError\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mLine 7: 1 ≤ x₂(t)\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mThe upper bound `x₂(t)` of this constraint depends on the state; a bound is evaluated once, when the model is built, so it cannot depend on the variable, the state, the control or the time\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mHint\u001b[0m  \u001b[32mput the expression that depends on the state first: write `x₂(t) ≥ 1`\u001b[0m\n\u001b[2m└─\u001b[0m",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> @def begin\n           v ∈ R, variable\n           t ∈ [0, 1], time\n           x ∈ R², state\n           u ∈ R, control\n           -1 ≤ v ≤ 1\n           x₁(0) == -1\n           x₂(0) == v # wrong: the bound v depends on the variable\n           x(1) == [0, 0]\n           ẋ(t) == [x₂(t), u(t)]\n           ∫(0.5u(t)^2) → min\n       end",
+     "info": "julia-repl"
+    },
+    {
+     "code": "ERROR: \u001b[31mParsingError\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mLine 7: x₂(0) == v\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mThe lower bound `v` of this constraint depends on the variable; a bound is evaluated once, when the model is built, so it cannot depend on the variable, the state, the control or the time\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mHint\u001b[0m  \u001b[32mmove the term to the constrained side: write `x₂(0) - v == 0`\u001b[0m\n\u001b[2m└─\u001b[0m",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "@def begin\n    v ∈ R, variable\n    t ∈ [0, 1], time\n    x ∈ R², state\n    u ∈ R, control\n    -1 ≤ v ≤ 1\n    x₁(0) == -1\n    x₂(0) - v == 0 # OK: this side may involve the variable\n    x(1) == [0, 0]\n    ẋ(t) == [x₂(t), u(t)]\n    ∫(0.5u(t)^2) → min\nend",
+     "info": "julia"
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "@def begin\n    t ∈ [0, 1], time\n    x = (q, v) ∈ R², state\n    u ∈ R, control\n    0 ≤ q(t) ≤ 2, (q_wide)\n    1 ≤ q(t) ≤ 3, (q_tight)\n    ẋ(t) == [v(t), u(t)]\n    ∫(u(t)^2) → min\nend",
+     "info": "julia"
+    },
+    {
+     "output": {
+      "text/plain": "┌ Warning: Multiple bound declarations for state component 1 (labels: q_wide, q_tight). Intersection applied: effective lb = 1.0, effective ub = 2.0.\n└ @ CTModels.Building"
+     }
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> @def begin\n           t ∈ [0, 1], time\n           x = (q, v) ∈ R², state\n           u ∈ R, control\n           0 ≤ q(t) ≤ 1, (low)\n           2 ≤ q(t) ≤ 3, (high) # max(lbs)=2 > min(ubs)=1 ⇒ IncorrectArgument\n           ẋ(t) == [v(t), u(t)]\n           ∫(u(t)^2) → min\n       end",
+     "info": "julia-repl"
+    },
+    {
+     "code": "ERROR: \u001b[31mIncorrectArgument\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mEmpty feasible set for state component 1\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mGot     \u001b[0m  \u001b[33mmax(lbs)=2.0 > min(ubs)=1.0\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mExpected\u001b[0m  \u001b[32mmax(lbs) ≤ min(ubs)\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mContext \u001b[0m  _dedup_box_constraints! - infeasibility check\n\u001b[2m│\u001b[0m  \u001b[1mHint    \u001b[0m  \u001b[32mCheck the declared bounds for labels low, high.\u001b[0m\n\u001b[2m└─\u001b[0m",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> @def begin\n           tf ∈ R, variable\n           t ∈ [0, tf], time\n           x = (q, v) ∈ R², state\n           u ∈ R, control\n           tf ≥ 0\n           -1 ≤ u(t) ≤ 1\n           q(0) == 1\n           v(0) == 2\n           q(tf) == 0\n           v(tf) == 0\n           0 ≤ q(t) ≤ 5\n          -2 ≤ v(t) ≤ 3\n           ẋ(t) == [v(t), u(t)]\n           tf → min\n       end",
+     "info": "julia-repl"
+    },
+    {
+     "code": "\u001b[1mAbstract definition:\n\n\u001b[0m    tf ∈ R, variable\n    t ∈ [0, tf], time\n    x = ((q, v) ∈ R², state)\n    u ∈ R, control\n    tf ≥ 0\n    -1 ≤ u(t) ≤ 1\n    q(0) == 1\n    v(0) == 2\n    q(tf) == 0\n    v(tf) == 0\n    0 ≤ q(t) ≤ 5\n    -2 ≤ v(t) ≤ 3\n    ẋ(t) == [v(t), u(t)]\n    tf → min\n\n\u001b[1mThe (autonomous) optimal control problem is of the form:\n\u001b[0m\n\u001b[33m    minimize  \u001b[0mJ(x, u, tf) = g(x(0), x(tf), tf)\n\n\u001b[33m    subject to\n\u001b[0m\n        ẋ(t) = f(x(t), u(t), tf), t in [0, tf] a.e.,\n\n        ϕ₋ ≤ ϕ(x(0), x(tf), tf) ≤ ϕ₊,\n        x₋ ≤ x(t) ≤ x₊,\n        u₋ ≤ u(t) ≤ u₊,\n        v₋ ≤ tf ≤ v₊,\n\n    where x(t) = (q(t), v(t)) ∈ R², u(t) ∈ R and tf ∈ R.",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "@def begin\n    t ∈ [0, 1], time\n    x = (q, v) ∈ R², state\n    u ∈ R, control\n    # ...\n    0.5∫(q(t) + u(t)^2) → min\nend",
+     "info": "julia"
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "@def begin\n    t ∈ [0, 1], time\n    x = (q, v) ∈ R², state\n    u ∈ R, control\n    # ...\n    0.5integral(q(t) + u(t)^2) → min\nend",
+     "info": "julia"
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "@def begin\n    w = (t0, tf) ∈ R², variable\n    t ∈ [t0, tf], time\n    x = (q, v) ∈ R², state\n    u ∈ R, control\n    # ...\n    (tf - t0) + 0.5∫(c(t) * u(t)^2) → min\nend",
+     "info": "julia"
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> @def begin\n           w = (t0, tf) ∈ R², variable\n           t ∈ [t0, tf], time\n           x = (q, v) ∈ R², state\n           u ∈ R, control\n           ẋ(t) == [v(t), u(t)]\n           (tf - t0) + q(tf) + 0.5∫(c(t) * u(t)^2) → min\n       end",
+     "info": "julia-repl"
+    },
+    {
+     "code": "ERROR: \u001b[31mParsingError\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mLine 6: (tf - t0) + q(tf) + 0.5 * ∫(c(t) * u(t) ^ 2) → min\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mbad objective declaration resulting in a Mayer term with trailing ∫\u001b[0m\n\u001b[2m└─\u001b[0m",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "@def begin\n    w = (t0, tf) ∈ R², variable\n    t ∈ [t0, tf], time\n    x = (q, v) ∈ R², state\n    u ∈ R, control\n    ẋ(t) == [v(t), u(t)]\n    ((tf - t0) + q(tf)) + 0.5∫(c(t) * u(t)^2) → min\nend",
+     "info": "julia"
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "@def begin\n    t ∈ [0, 1], time\n    x ∈ R², state\n    u ∈ R, control\n    F₀ = [x₂(t), 0]\n    F₁ = [0, 1]\n    ẋ(t) == F₀ + u(t) * F₁\n    ∫(u(t)^2) → min\nend",
+     "info": "julia"
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> @def damped_integrator begin\n           tf ∈ R, variable\n           t ∈ [0, tf], time\n           x = (q, v) ∈ R², state\n           u ∈ R, control\n           q̇ = v(t)\n           v̇ = u(t) - c(t) * v(t)\n           ẋ(t) == [q̇, v̇]\n           ∫(u(t)^2) → min\n       end true;",
+     "info": "julia-repl"
+    },
+    {
+     "code": "variable: tf, dim: 1\ntime: t, initial time: 0, final time: tf\nstate: x, dim: 2\ncontrol: u, dim: 1\nalias: q̇ = (x[2])(t)\nalias: v̇ = u(t) - c(t) * (x[2])(t)\ndynamics: ∂(x)(t) == [(x[2])(t), u(t) - c(t) * (x[2])(t)]\nobjective (Lagrange): ∫(u(t) ^ 2) → min",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> double_integrator = @def begin\n           tf ∈ R, variable\n           t ∈ [0, tf], time\n           x = (q, v) ∈ R², state\n           u ∈ R, control\n           q̇ = v(t)\n           v̇ = u(t)\n           ẋ(t) = [q̇, v̇]\n           tf → min\n       end",
+     "info": "julia-repl"
+    },
+    {
+     "code": "ERROR: \u001b[31mParsingError\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mLine 7: ẋ(t) = [q̇, v̇]\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1m`=` defines an alias, which is a name without arguments; an equation or a constraint is written with `==`\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mHint\u001b[0m  \u001b[32mwrite `ẋ(t) == [q̇, v̇]`\u001b[0m\n\u001b[2m└─\u001b[0m",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "damped_integrator = @def begin\n    tf ∈ R, variable\n    t ∈ [0, tf], time\n    x = (q, v) ∈ R², state\n    u ∈ R, control\n    tf ≥ 0, (1)\n    q(0) == 2, (♡)\n    q̇ = v(t)\n    v̇ = u(t) - c(t) * v(t)\n    ẋ(t) == [q̇, v̇]\n    x(t).^2  ≤ [1, 2], (state_con)\n    ∫(u(t)^2) → min\nend",
+     "info": "julia"
+    }
+   ],
+   "kind": "example"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> @def begin\n           t ∈ [0, 1], time\n           x ∈ R, state\n           u = (z,) ∈ R, control\n           ẋ(t) == z(t)\n           ∫(z(t)^2) → min\n       end",
+     "info": "julia-repl"
+    },
+    {
+     "code": "ERROR: \u001b[31mParsingError\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mLine 3: u = ((z,) ∈ R, control)\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1minvalid control declaration: named components need a domain `R^n` with n ≥ 2, but the domain here is `R`\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mHint\u001b[0m  \u001b[32mdeclare a one-dimensional control as `u ∈ R, control`, or name the components of an n-dimensional one, n ≥ 2, as `u = (name₁, …, nameₙ) ∈ R^n, control`\u001b[0m\n\u001b[2m└─\u001b[0m",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> @def begin\n           t ∈ [0, 1], time\n           x ∈ R², state\n           u ∈ R, control\n           ẋ(t) == [x₂(t), u]\n           ∫(u(t)^2) → min\n       end",
+     "info": "julia-repl"
+    },
+    {
+     "code": "ERROR: \u001b[31mParsingError\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mLine 4: ẋ(t) == [x₂(t), u]\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mThe control `u` is used here without being evaluated at a time; a control is a function of time\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mHint\u001b[0m  \u001b[32mwrite `u(t)` for its value at the time `t`\u001b[0m\n\u001b[2m└─\u001b[0m",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [
+    {
+     "code": "julia> @def begin\n           t ∈ [0, 1], time\n           x ∈ R, state\n           u ∈ R, control\n           u(0) == 1\n           ẋ(t) == u(t)\n           ∫(u(t)^2) → min\n       end",
+     "info": "julia-repl"
+    },
+    {
+     "code": "ERROR: \u001b[31mParsingError\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mLine 4: u(0) == 1\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mThe control `u` is evaluated at `0`, which is not the time `t`; a control is only evaluated at the time `t`\u001b[0m\n\u001b[2m│\u001b[0m\n\u001b[2m│\u001b[0m  \u001b[1mHint\u001b[0m  \u001b[32mwrite `u(t)`\u001b[0m\n\u001b[2m└─\u001b[0m",
+     "info": "documenter-ansi"
+    }
+   ],
+   "kind": "repl"
+  },
+  {
+   "children": [],
+   "kind": "example"
+  }
+ ],
+ "run": "53100763951",
+ "seconds": 72.2
+}
