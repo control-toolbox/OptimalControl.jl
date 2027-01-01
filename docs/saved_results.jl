@@ -32,10 +32,13 @@ const BRANCH = "docs-results"
 const STORE = joinpath(@__DIR__, ".results")
 const SETUP = joinpath(@__DIR__, "page_setup.jl")
 # These files change the results of every page.
-const HELPERS = [SETUP; sort!([
-    joinpath(dir, f) for (dir, _, files) in walkdir(joinpath(@__DIR__, "..", "src")) for
-    f in files if endswith(f, ".jl")
-])]
+const HELPERS = [
+    SETUP;
+    sort!([
+        joinpath(dir, f) for (dir, _, files) in walkdir(joinpath(@__DIR__, "..", "src")) for
+        f in files if endswith(f, ".jl")
+    ])
+]
 const REPOSITORY = "control-toolbox/OptimalControl.jl"
 const GB_PER_WORKER = 4      # measured without a GPU: up to 3.5 GB, on GitHub (16 GB)
 
@@ -52,8 +55,9 @@ function runner(node::Node)
     k = findfirst(((regex, _),) -> occursin(regex, node.element.info), RUNNERS)
     return k === nothing ? nothing : RUNNERS[k].second
 end
-is_meta(node::Node) =
-    node.element isa MarkdownAST.CodeBlock && startswith(node.element.info, "@meta")
+function is_meta(node::Node)
+    return node.element isa MarkdownAST.CodeBlock && startswith(node.element.info, "@meta")
+end
 
 # The blocks that Documenter runs, in its order: it looks inside these containers only.
 const CONTAINERS = Union{
@@ -189,12 +193,14 @@ function run_page(name, root, source, format)
             push!(outputs, node_to_json(node))
             push!(seconds, round(s; digits=2))
         end
-        Documenter.clear_modules!(page.globals.meta)
+        return Documenter.clear_modules!(page.globals.meta)
     end
     files = Dict{String,String}()     # the figures of the gallery saved by the page
     for (dir, _, names) in walkdir(Main.GALLERY_STAGING), f in names
         path = joinpath(dir, f)
-        files[replace(relpath(path, Main.GALLERY_STAGING), '\\' => '/')] = read(path, String)
+        files[replace(relpath(path, Main.GALLERY_STAGING), '\\' => '/')] = read(
+            path, String
+        )
         rm(path)
     end
     return (;
@@ -218,7 +224,8 @@ of_pull_request() = event() == "pull_request"    # also a run started by a label
 # the pull request of a release (branch `release/...`).
 function ci_mode()
     is_ci() || return "auto"
-    all = startswith(ref_name(), "release/") ||
+    all =
+        startswith(ref_name(), "release/") ||
         event() == "schedule" ||
         (event() == "workflow_dispatch" && ref_name() == "main")
     return all ? "all" : "auto"
@@ -256,13 +263,15 @@ end
 
 # In mode `all`, a page that uses the GPU is also run where there is none, as a test: the
 # results from a GPU in store stay the ones shown.
-keeps_gpu_results(saved, code::PageCode, gpu) =
-    saved !== nothing && saved["key"] == code.key && code.gpu && !gpu && saved["gpu"]
+function keeps_gpu_results(saved, code::PageCode, gpu)
+    return saved !== nothing && saved["key"] == code.key && code.gpu && !gpu && saved["gpu"]
+end
 
 # ── Store ────────────────────────────────────────────────────────────────────────────────
 
-path_of(name, store=STORE) =
-    joinpath(store, "pages", replace(name, '\\' => '/', r"\.md$" => "") * ".json")
+function path_of(name, store=STORE)
+    return joinpath(store, "pages", replace(name, '\\' => '/', r"\.md$" => "") * ".json")
+end
 function load(name)
     file = path_of(name)
     isfile(file) || return nothing
@@ -315,7 +324,7 @@ function fetch_branch(dir)
     mktempdir() do tmp
         env = ["GIT_INDEX_FILE" => joinpath(tmp, "index")]
         git("read-tree", commit; env)
-        git("checkout-index", "--all", "--force", "--prefix=$(mkpath(dir))/"; env)
+        return git("checkout-index", "--all", "--force", "--prefix=$(mkpath(dir))/"; env)
     end
     return commit
 end
@@ -338,7 +347,8 @@ function fetch_store(codes)
                 cp(theirs, path_of(name); force=true)
             end
         end
-        isdir(joinpath(dir, "manifests")) && for f in readdir(joinpath(dir, "manifests"))
+        return isdir(joinpath(dir, "manifests")) &&
+               for f in readdir(joinpath(dir, "manifests"))
             target = joinpath(mkpath(joinpath(STORE, "manifests")), f)
             isfile(target) || cp(joinpath(dir, "manifests", f), target)
         end
@@ -373,7 +383,7 @@ function publish(names, pages)
                 message = "Results of the documentation, commit $(this_commit())"
                 commit = git("commit-tree", tree, "-m", message; env)
                 lease = "--force-with-lease=refs/heads/$BRANCH:$(something(parent, ""))"
-                git("push", "--quiet", lease, "origin", "$commit:refs/heads/$BRANCH")
+                return git("push", "--quiet", lease, "origin", "$commit:refs/heads/$BRANCH")
             end
             @info "SavedResults: $(length(names)) page(s) published on `$BRANCH`"
             return nothing
@@ -545,10 +555,12 @@ end
 # of `NestedExpanderPipeline`, to reach the blocks inside lists and admonitions too.
 abstract type SavedBlocks <: Documenter.Expanders.NestedExpanderPipeline end
 Documenter.Selectors.order(::Type{SavedBlocks}) = 2.5
-Documenter.Selectors.matcher(::Type{SavedBlocks}, node, page, doc) =
-    runner(node) !== nothing && haskey(SAVED, page)
-Documenter.Selectors.runner(::Type{SavedBlocks}, node, page, doc) =
-    show_saved!(node, popfirst!(SAVED[page]))
+function Documenter.Selectors.matcher(::Type{SavedBlocks}, node, page, doc)
+    return runner(node) !== nothing && haskey(SAVED, page)
+end
+function Documenter.Selectors.runner(::Type{SavedBlocks}, node, page, doc)
+    return show_saved!(node, popfirst!(SAVED[page]))
+end
 
 # ── Table of the page "About" ────────────────────────────────────────────────────────────
 
