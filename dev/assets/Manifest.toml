@@ -253,9 +253,9 @@ version = "1.2.0"
 
 [[deps.BracketingNonlinearSolve]]
 deps = ["ADTypes", "CommonSolve", "ConcreteStructs", "DifferentiationInterface", "FiniteDiff", "NonlinearSolveBase", "PrecompileTools", "Reexport", "SciMLBase", "SciMLLogging"]
-git-tree-sha1 = "4ba31e8e2a3b9d59db38d59df6e840f6e0b1bdd2"
+git-tree-sha1 = "9283914fb367c4aa77f9fad404c4dd681027a5b3"
 uuid = "70df07ce-3d50-431d-a3e7-ca6ddb60ac1e"
-version = "1.17.0"
+version = "1.17.1"
 weakdeps = ["ChainRulesCore", "ForwardDiff"]
 
     [deps.BracketingNonlinearSolve.extensions]
@@ -373,9 +373,9 @@ weakdeps = ["LinearAlgebra", "SparseArrays", "StaticArrays"]
 
 [[deps.CTQuantum]]
 deps = ["ADTypes", "Atomix", "CTBase", "CommonSolve", "DifferentiationInterface", "FastLapackInterface", "ForwardDiff", "KernelAbstractions", "LinearAlgebra", "NLPModels", "OptimalControlModels", "Random"]
-git-tree-sha1 = "b0ac77cc6b4091db473de276bfd8f3680453b1bb"
+git-tree-sha1 = "3ec7a24d8a0d2df4b10d502e66abd2062154d450"
 uuid = "c102b6d6-c28e-4a60-9c08-64ea04b25675"
-version = "0.1.1"
+version = "0.1.2"
 weakdeps = ["CUDA", "MadNLP", "Makie", "Mooncake", "NLPModelsIpopt", "Plots"]
 
     [deps.CTQuantum.extensions]
@@ -1737,9 +1737,9 @@ version = "4.3.1"
 
 [[deps.LHLFactorization]]
 deps = ["LinearAlgebra", "PrecompileTools"]
-git-tree-sha1 = "9131297f077a493b52da5cd188de83703fbce152"
+git-tree-sha1 = "3322e64b297373813ea2897cad3fe198f971e329"
 uuid = "2faa5264-e118-4071-8864-e10559f68c7c"
-version = "2.6.1"
+version = "2.6.2"
 
     [deps.LHLFactorization.extensions]
     LHLFactorizationPolyesterExt = "Polyester"
@@ -1961,9 +1961,9 @@ version = "2.14.4"
 
 [[deps.LinearSolve]]
 deps = ["AMD", "Accessors", "ArrayInterface", "ConcreteStructs", "DocStringExtensions", "EnumX", "GPUArraysCore", "InteractiveUtils", "Krylov", "LHLFactorization", "Libdl", "LinearAlgebra", "MKL_jll", "Markdown", "OpenBLAS_jll", "PrecompileTools", "Preferences", "PureKLU", "RecursiveArrayTools", "Reexport", "SciMLBase", "SciMLLogging", "SciMLOperators", "SciMLStructures", "SparseArrays", "SparseColumnPivotedQR", "SpecializedDeepcopy", "StaticArrays", "StaticArraysCore"]
-git-tree-sha1 = "b35ca6a30e43c4e8c59cf72806a6b03fe90c37c2"
+git-tree-sha1 = "6c82c4ffdfb9168df90a61ce2a1bb3ca8ece59dc"
 uuid = "7ed4a6bd-45f5-4d41-b270-4a48e9bafcae"
-version = "5.26.16"
+version = "5.26.18"
 
     [deps.LinearSolve.extensions]
     LinearSolveAMDGPUExt = "AMDGPU"
@@ -2259,9 +2259,9 @@ version = "1.11.0"
 
 [[deps.Mooncake]]
 deps = ["ADTypes", "ChainRulesCore", "DispatchDoctor", "ExprTools", "LinearAlgebra", "MistyClosures", "PrecompileTools", "Random", "Test"]
-git-tree-sha1 = "1da7511c94e304b95ece3e125edf46934d571abe"
+git-tree-sha1 = "b80c4caf1674966494b7236b62a925904f045a56"
 uuid = "da2b9cff-9c12-43a0-ae48-6db2b0edb7d6"
-version = "0.5.83"
+version = "0.5.84"
 
     [deps.Mooncake.extensions]
     MooncakeAllocCheckExt = "AllocCheck"
@@ -2437,9 +2437,9 @@ version = "4.33.2"
 
 [[deps.NonlinearSolveBase]]
 deps = ["ADTypes", "Accessors", "Adapt", "ArrayInterface", "CommonSolve", "Compat", "ConcreteStructs", "DifferentiationInterface", "EnumX", "EnzymeCore", "FastClosures", "FunctionWrappers", "FunctionWrappersWrappers", "LinearAlgebra", "LogExpFunctions", "Markdown", "MaybeInplace", "PreallocationTools", "PrecompileTools", "Preferences", "Printf", "RecursiveArrayTools", "RespecializeParams", "SciMLBase", "SciMLJacobianOperators", "SciMLLogging", "SciMLOperators", "SciMLStructures", "StaticArraysCore", "SymbolicIndexingInterface", "TimerOutputs"]
-git-tree-sha1 = "09cc48dd49a846970f33f20488753349ee19ecdf"
+git-tree-sha1 = "a12b49deb0c6f8a0e4a4f63e9228e06e9d8bf864"
 uuid = "be0214bd-f91f-a760-ac4e-3421ce2b2da0"
-version = "2.60.0"
+version = "2.60.1"
 
     [deps.NonlinearSolveBase.extensions]
     NonlinearSolveBaseBandedMatricesExt = "BandedMatrices"
@@ -2572,7 +2572,7 @@ version = "0.5.6+0"
 
 [[deps.OptimalControl]]
 deps = ["ADNLPModels", "CTBase", "CTDirect", "CTFlows", "CTLie", "CTModels", "CTParser", "CTQuantum", "CTSolvers", "CommonSolve", "DifferentiationInterface", "DocStringExtensions", "ExaModels", "ForwardDiff", "LinearAlgebra", "RecipesBase", "Reexport"]
-path = "/projects/ctb/gha-runner/_work/OptimalControl.jl/OptimalControl.jl"
+path = "/home/runner/work/OptimalControl.jl/OptimalControl.jl"
 uuid = "5f98b655-cc9a-415a-b60e-744165666948"
 version = "3.1.0"
 
@@ -2646,9 +2646,9 @@ version = "2.12.1"
 
 [[deps.OrdinaryDiffEqRosenbrock]]
 deps = ["ADTypes", "ArrayInterface", "DiffEqBase", "DifferentiationInterface", "FastBroadcast", "FiniteDiff", "ForwardDiff", "LinearAlgebra", "LinearSolve", "MacroTools", "MuladdMacro", "OrdinaryDiffEqCore", "OrdinaryDiffEqDifferentiation", "OrdinaryDiffEqRosenbrockTableaus", "PrecompileTools", "Preferences", "RecursiveArrayTools", "Reexport", "SciMLBase"]
-git-tree-sha1 = "dc3568190769c1bdb570ee5f742ec6729faf4618"
+git-tree-sha1 = "62367bab9c2520afbe571acbc44e3905635390b3"
 uuid = "43230ef6-c299-4910-a778-202eb28ce4ce"
-version = "2.9.6"
+version = "2.9.7"
 
 [[deps.OrdinaryDiffEqRosenbrockTableaus]]
 git-tree-sha1 = "3bfa24acc7cd4bf92f1a2f84ac7b126522ef74af"
@@ -2784,9 +2784,9 @@ version = "0.1.2"
 
 [[deps.PreallocationTools]]
 deps = ["Adapt", "ArrayInterface", "PrecompileTools", "SciMLPublic"]
-git-tree-sha1 = "002c1ad269cc229e64564df3325f067bd27815a7"
+git-tree-sha1 = "675eb5787d2f4732f2daba1445f78c81e5efc65d"
 uuid = "d236fae5-4411-538c-8e31-a6e3d9e00b46"
-version = "1.8.0"
+version = "1.8.1"
 weakdeps = ["EnzymeCore", "ForwardDiff", "ReverseDiff", "SparseArrays"]
 
     [deps.PreallocationTools.extensions]
@@ -2901,9 +2901,9 @@ version = "6.10.2+1"
 
 [[deps.QuadGK]]
 deps = ["DataStructures", "LinearAlgebra"]
-git-tree-sha1 = "5e8e8b0ab68215d7a2b14b9921a946fee794749e"
+git-tree-sha1 = "3385a3df365823c5c1ba5c27ef423157c4dc639c"
 uuid = "1fd47b50-473d-5c70-9696-f719f8f3bcdc"
-version = "2.11.3"
+version = "2.11.4"
 
     [deps.QuadGK.extensions]
     QuadGKEnzymeExt = "Enzyme"
@@ -2968,9 +2968,9 @@ version = "0.6.12"
 
 [[deps.RecursiveArrayTools]]
 deps = ["Adapt", "ArrayInterface", "GPUArraysCore", "LinearAlgebra", "PrecompileTools", "RecipesBase", "SciMLPublic", "SciMLStructures", "StaticArraysCore", "SymbolicIndexingInterface"]
-git-tree-sha1 = "0b2054259d355ad5fd884bb20d4023c503bcde12"
+git-tree-sha1 = "39e448979173cc841d004f71e0b88ae783bce75b"
 uuid = "731186ca-8d62-57ce-b412-fbd966d074cd"
-version = "4.8.1"
+version = "4.8.2"
 
     [deps.RecursiveArrayTools.extensions]
     RecursiveArrayToolsCUDAExt = "CUDA"
@@ -3146,9 +3146,9 @@ version = "2025.9.18+1"
 
 [[deps.SciMLBase]]
 deps = ["ADTypes", "Accessors", "Adapt", "ArrayInterface", "CommonSolve", "ConstructionBase", "Distributed", "DocStringExtensions", "EnumX", "FindFirstFunctions", "FunctionWrappersWrappers", "IteratorInterfaceExtensions", "LinearAlgebra", "Logging", "LoggingExtras", "Markdown", "PreallocationTools", "PrecompileTools", "Preferences", "Printf", "Random", "RecipesBase", "RecursiveArrayTools", "RuntimeGeneratedFunctions", "SciMLLogging", "SciMLOperators", "SciMLPublic", "SciMLStructures", "StaticArraysCore", "Statistics", "SymbolicIndexingInterface"]
-git-tree-sha1 = "e510099f534afa762e2e335d15b39e62cf169f83"
+git-tree-sha1 = "30c9079769bd4829fb86dda90b02fb0b47f73086"
 uuid = "0bca4576-84f4-4d90-8ffe-ffa030f20462"
-version = "3.65.0"
+version = "3.66.0"
 
     [deps.SciMLBase.extensions]
     SciMLBaseChainRulesCoreExt = "ChainRulesCore"
@@ -3218,9 +3218,9 @@ weakdeps = ["Tracy"]
 
 [[deps.SciMLOperators]]
 deps = ["Accessors", "Adapt", "ArrayInterface", "DocStringExtensions", "LinearAlgebra", "PrecompileTools", "SciMLPublic"]
-git-tree-sha1 = "6c4ed4c4d1e6740186a6c75b949d90d8bb25a287"
+git-tree-sha1 = "8dd1b8e8a7af22032e24bca62795ecb40059efcf"
 uuid = "c0aeaf25-5076-4817-a8d5-81caf7dfa961"
-version = "1.32.2"
+version = "1.32.3"
 
     [deps.SciMLOperators.extensions]
     SciMLOperatorsDifferentiationInterfaceExt = ["ADTypes", "DifferentiationInterface"]
